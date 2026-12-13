@@ -1,0 +1,9 @@
+'LiebTransitive.Audit.spec_gate_a9_pot_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebTransitive.Audit.spec_gate_an_pot_counterexample_all_ge_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LiebTransitive.Audit.spec_gate_lieb_transitive_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebTransitive.Audit.verified_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebTransitive.a9_pot_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebTransitive.an_pot_counterexample_all_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiebTransitive.lieb_transitive_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

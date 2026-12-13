@@ -1,0 +1,168 @@
+{
+  "archive_sha256": "751d3429a96e299cb6a148602a4715aa3d21456cdee3681bb5bde87c272c865d",
+  "axioms": {
+    "LiebTransitive.Audit.spec_gate_a9_pot_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.Audit.spec_gate_an_pot_counterexample_all_ge_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.Audit.spec_gate_lieb_transitive_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.a9_pot_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.an_pot_counterexample_all_ge_9": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LiebTransitive.lieb_transitive_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 6.53,
+    "warnings": 0
+  },
+  "elapsed_seconds": 304.26,
+  "explicit_audit_targets": [
+    "LiebTransitive.Audit.spec_gate_a9_pot_counterexample",
+    "LiebTransitive.Audit.spec_gate_an_pot_counterexample_all_ge_9",
+    "LiebTransitive.Audit.spec_gate_lieb_transitive_reduction",
+    "LiebTransitive.Audit.verified_bundle",
+    "LiebTransitive.a9_pot_counterexample",
+    "LiebTransitive.an_pot_counterexample_all_ge_9",
+    "LiebTransitive.lieb_transitive_reduction"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 259720632,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 956,
+      "def": 8794,
+      "opaque": 30,
+      "quot": 4,
+      "recs": 868,
+      "thm": 28963,
+      "types": 866
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 4848239,
+    "seconds": 37.55,
+    "sha256": "7f330af818e8ca42e64ddeee79bb48229a05d38a7f8447f387ac8e8d2d948712",
+    "targets": [
+      "LiebTransitive.Audit.spec_gate_a9_pot_counterexample",
+      "LiebTransitive.Audit.spec_gate_an_pot_counterexample_all_ge_9",
+      "LiebTransitive.Audit.spec_gate_lieb_transitive_reduction",
+      "LiebTransitive.Audit.verified_bundle",
+      "LiebTransitive.a9_pot_counterexample",
+      "LiebTransitive.an_pot_counterexample_all_ge_9",
+      "LiebTransitive.lieb_transitive_reduction"
+    ],
+    "total_exported_decls": 40484
+  },
+  "file_count": 24,
+  "forbidden_constructs": 0,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 108.64
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 83.65
+  },
+  "nanoda_bin": {
+    "declarations": 40484,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 40484 declarations with no errors",
+    "seconds": 23.84,
+    "threads": 3
+  },
+  "per_file_lines": {
+    "LiebTransitive.lean": 5,
+    "LiebTransitive/A9Counterexample.lean": 144,
+    "LiebTransitive/Amplify.lean": 160,
+    "LiebTransitive/Audit.lean": 68,
+    "LiebTransitive/Blocks.lean": 149,
+    "LiebTransitive/Constituents.lean": 122,
+    "LiebTransitive/Dominance.lean": 147,
+    "LiebTransitive/Exchange.lean": 146,
+    "LiebTransitive/FiniteSums.lean": 97,
+    "LiebTransitive/FoldAmplify.lean": 218,
+    "LiebTransitive/GoursatEnergy.lean": 244,
+    "LiebTransitive/Gram.lean": 202,
+    "LiebTransitive/LiebBlock.lean": 156,
+    "LiebTransitive/Main.lean": 19,
+    "LiebTransitive/Matching.lean": 205,
+    "LiebTransitive/MatchingFamily.lean": 208,
+    "LiebTransitive/NineData.lean": 188,
+    "LiebTransitive/Normalizer.lean": 138,
+    "LiebTransitive/Polarization.lean": 113,
+    "LiebTransitive/PositiveType.lean": 194,
+    "LiebTransitive/Positivity.lean": 193,
+    "LiebTransitive/SelfPair.lean": 196,
+    "LiebTransitive/SpecGate.lean": 52,
+    "LiebTransitive/TraceTests.lean": 234
+  },
+  "source_sha256": {
+    "LiebTransitive.lean": "00f784b8a3b3682038e8952a9a023a28f34dcb595aa29bb2333dcf938774dda2",
+    "LiebTransitive/A9Counterexample.lean": "974bc721afa86743dc12ff1006fbe7f1e85560bb95b35a96c7bc1e688e4133f9",
+    "LiebTransitive/Amplify.lean": "c6224fff9cb50be0300e9c2c7a48df4d6b824e7f8022a3d8a0a55e5624dfaf57",
+    "LiebTransitive/Audit.lean": "4b440703f1f4f4f145040d1920668bbc49b0018c0195d864d4187baefa48c7e1",
+    "LiebTransitive/Blocks.lean": "a3cb9375894e0364d3407ae0da85d38fd20ac20b95f549a1bc270a5ec10df02d",
+    "LiebTransitive/Constituents.lean": "88ef8187abc2a67acca609a7ae6bb860cb16fa5ece311cb5c4d75c5fff0e13f4",
+    "LiebTransitive/Dominance.lean": "a9c2d33cd8a8eea0fda992d998f2bd4a371629d5dc9f723207da418f331a6c28",
+    "LiebTransitive/Exchange.lean": "2434e28cf80b374ec69cf03ff4c9ae17c28a3d671e4cde7fd15f4039d346f402",
+    "LiebTransitive/FiniteSums.lean": "b7357e2f05ae941df41da2537971e154fa314f3f478f00b8378f3d08c88ae6bd",
+    "LiebTransitive/FoldAmplify.lean": "2f14d94c4040f43b9951a7491570df0fbae0856fea02b4ba3207fcb0dcc9d5d4",
+    "LiebTransitive/GoursatEnergy.lean": "d7d6fc3cd6c3ea6962652485e5f9698e430f4ed8460052784a3f97fad24dbc52",
+    "LiebTransitive/Gram.lean": "39ceaeff03181c10105ae036410aabec6dd24f8ed1084ac89e28a9af917fd875",
+    "LiebTransitive/LiebBlock.lean": "4cee984c16b2b73ff3a028b1001ead61bae359734c0a2fa72f92eaddf3307c6f",
+    "LiebTransitive/Main.lean": "fa783d32801efa18657b69388303b5d5280da41ef290a48865f1880ff4e1b217",
+    "LiebTransitive/Matching.lean": "004c84a81ea87ce7dac16890c92c88fc263f633d88d186c7be0ef98461f3090c",
+    "LiebTransitive/MatchingFamily.lean": "d8ee9027a0d563afdcf0ed7d825c9ae584df9bb2bde3f247d451122f4ab8b4ff",
+    "LiebTransitive/NineData.lean": "63b089f1eabebea02a59dd41f3afa1fce6f2bd2c7f042e6595a2fb04728916cf",
+    "LiebTransitive/Normalizer.lean": "954f33a5e5f95b243a68bad05768cb0b00448354b3909b7697dac190afdaec06",
+    "LiebTransitive/Polarization.lean": "03787ce4f24486cf8e2bce2c9e4b7072d924d4b62d70cf4635867d3ff94b5b06",
+    "LiebTransitive/PositiveType.lean": "946100a4d1adbe44f8e5afbb0d2469bd02c6f37331c53b2626e39c4a62377e0e",
+    "LiebTransitive/Positivity.lean": "19f7e340d5d518dcc17b4f5382a8705763ddaa0d97f8dc375cdda200932fe997",
+    "LiebTransitive/SelfPair.lean": "4dda5514428b90b779d2b75d2275a339ad4b49b1fb2d42c5b9949b3b6a376714",
+    "LiebTransitive/SpecGate.lean": "fb9b3bc7467e1686fe736eae2e5195bc5387490b316fcaf8fa6bee11787cd413",
+    "LiebTransitive/TraceTests.lean": "3082c1c4619d9e8363afe9ab50543444ed37e0897799bc5f13640d810a3a33bd"
+  },
+  "total_lines": 3598
+}

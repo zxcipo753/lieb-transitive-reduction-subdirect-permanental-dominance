@@ -6,3 +6,7 @@
 *.toc
 __pycache__/
 .DS_Store
+lean/.lake/
+*.ndjson
+*.ndjson.gz
+release/

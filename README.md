@@ -1,11 +1,13 @@
 # Transitive reduction, subdirect permanental dominance, and the local-degree boundary for Lieb's conjecture
 
-**Version 2.0.0** · 13 December 2026
+**Version 2.1.0** · 13 December 2026
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
 Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Exact verification](verify.py) · [Citation](CITATION.cff)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean 4 formalization](lean/) · [Exact verification](verify.py) · [Zenodo concept DOI 10.5281/zenodo.25145881](https://doi.org/10.5281/zenodo.25145881) · [Citation](CITATION.cff)
+
+> **Quadruple-Kernel Lean 4 + Rust `nanoda_bin` Verified (`4/4` PASS):** Complete end-to-end formalization of **Theorem 1.1** (unconditional transitive reduction for all finite permutation groups $H \le S_n$) and the **explicit rank-two $A_9$ and all-$A_n$ ($n \ge 9$) vector-state permanent-on-top counterexamples** in Lean 4.35.0 + Mathlib under [`lean/`](lean/) (`24` files, `3,598` lines, `0 sorry`, `0` custom axioms, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, `7/7` audit targets including `3` native Mathlib `rfl` Spec-Gates, independently verified across `lake --wfail build LiebTransitive`, `leanchecker --from-export`, `leanchecker-paranoid --from-export`, and Rust `nanoda_bin` checking `40,484` declarations with `0` errors). The remaining analytic quantitative Chollet, reciprocal packet, Goursat/solvable-coupling, multi-orbit tree, rotating-polygon, and local-degree theorems remain prose-proved with the standalone exact-arithmetic Python suite (`verify.py`, `499` negative controls).
 
 For a finite permutation group $H \le S_n$, Lieb's conjecture asks whether every irreducible character $\chi$ and every complex Hermitian positive semidefinite matrix $A$ satisfy
 
@@ -98,6 +100,32 @@ All four runs produce byte-identical canonical JSON, **42,122 bytes** including 
 | Catalogue and transpose pairs | 249 supplied entries, 885 transpose pairs and 255 intervals |
 
 The 80 cubic trials contain 21 distinct Grams. The 60 entropy trials contain 16 distinct normalized laws. Matched tensors are bounded samples. The negative controls reject selected false alternatives. The program does not certify the analytic proofs, the companion results, the identifications with PrimGrp 5.0.0 or catalogue completeness. Section 7 lists the precise target of each calculation.
+
+## Lean 4 formalization (`lean/`)
+
+The [`lean/`](lean/) directory contains the self-contained Lean 4.35.0 + Mathlib package `LiebTransitive` (`24` files, `3,598` lines, `0 sorry`, `0` custom axioms, `0 native_decide`).
+
+| Target | Formalized statement | Native Mathlib `rfl` Spec-Gate |
+| --- | --- | --- |
+| `LiebTransitive.lieb_transitive_reduction` | Theorem 1.1: Lieb's PDC for all $H \le S_n$ $\iff$ transitive $G \le S_m$ | `LiebTransitive.Audit.spec_gate_lieb_transitive_reduction` |
+| `LiebTransitive.a9_pot_counterexample` | Explicit $A_9$ vector-state POT counterexample ($P = 9980737920$, ratio $\ge 9540608/8663835$) | `LiebTransitive.Audit.spec_gate_a9_pot_counterexample` |
+| `LiebTransitive.an_pot_counterexample_all_ge_9` | Padded $A_n$ vector-state POT counterexamples for all $n \ge 9$ | `LiebTransitive.Audit.spec_gate_an_pot_counterexample_all_ge_9` |
+| `LiebTransitive.Audit.verified_bundle` | Conjunction of all three theorems | Standard axioms `[propext, Classical.choice, Quot.sound]` only |
+
+All `40,484` exported declarations (uncompressed `lean4export` SHA-256 `7f330af818e8ca42e64ddeee79bb48229a05d38a7f8447f387ac8e8d2d948712`; compressed release asset `lieb_transitive_export.ndjson.gz`, SHA-256 `751d3429a96e299cb6a148602a4715aa3d21456cdee3681bb5bde87c272c865d`) pass all four independent kernels with zero warnings and zero errors (`lean/lean_audit_report.json`, `lean/nanoda_report.txt`, `lean/axioms_report.txt`):
+
+1. `lake --wfail build LiebTransitive` — PASS (`0` warnings, `6.53s`)
+2. `leanchecker --from-export` — PASS (`83.65s`)
+3. `leanchecker-paranoid --from-export` — PASS (`108.64s`)
+4. Rust `nanoda_bin` — PASS (`23.84s`, `40,484` declarations, `0` errors)
+
+Run static source hygiene locally with:
+
+```sh
+python3 lean/check_lean.py --static-only
+```
+
+To replay the full quadruple-kernel verification from scratch (requires Lean 4.35.0, `leanexport`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin`), run `python3 lean/check_lean.py` inside `lean/`.
 
 ## Build
 
