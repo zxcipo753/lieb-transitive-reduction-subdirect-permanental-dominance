@@ -5,8 +5,7 @@ unrestricted.  A diagonal action, at the other extreme, can be recovered
 from any one of its faithful projections.  We shall use two ways of
 retaining the information in the full tuple.  For characters we keep the
 action on each isotypic space, including its projective multiplier.  For
-operators we split the orbits along a tree.  The second construction will
-give vector dominance whenever the subgroups supported on single orbits
+operators we split the orbits along a tree.  Under the inputs specified before Theorem~\ref{ko:solvable}, the second construction gives vector dominance whenever the subgroups supported on single orbits
 are solvable, even if every projection is nonsolvable.
 
 Let \(H\le\prod_{i=1}^k B_i\) act on disjoint sets \(\Omega_i\), where
@@ -22,25 +21,13 @@ axes.  Indeed one can cancel all coordinates in their respective \(N_i\)
 independently.  The kernel of \(\pi_i|_H\) instead fixes \(\Omega_i\)
 pointwise.
 
-For a positive semidefinite Hermitian matrix \(A\) on \(n\) letters write
-\[
- f_A(g)=\prod_{j=1}^n A_{j,g(j)},\qquad
- \delta(A)=f_A(1),\qquad P(A)=\per A .
-\]
-For \(B\le S_n\) put
-\[
- M_B(A)=(f_A(g^{-1}h))_{g,h\in B},\qquad
- L_B(A)=\lambda_{\max}M_B(A).
-\]
-Write \(Q_B(A)=\sum_{g\in B}|f_A(g)|^2\) and
-\(Q(A)=Q_{S_n}(A)=\per(A\circ\bar A)\).  Use subscripts \(i\)
-for the data of \(A_i=A[\Omega_i]\).  All sums use counting measure
+Use \(A_i=A[\Omega_i]\) and the conventions of \sref{sec:intro}. In the next bounds \(Z_i=Z_{B_i}(A_i)\) is the restricted square sum. All sums use counting measure
 unless averaged explicitly.  We use Lieb's block cut \cite{Lieb1966}
 from Section~2 and the Chollet square inequality from Section~3 in
 the forms
 \begin{equation}\label{ko:inputs}
  P(A)\ge\prod_i P_i,\qquad
- \delta(A)\le P(A),\qquad Q(A)\le P(A)^2 .
+ D(A)\le P(A),\qquad Z(A)\le P(A)^2 .
 \end{equation}
 Every monomial on \(H\) is unchanged on replacing \(A\) by
 \(\bigoplus_i A_i\), where the first bound is an equality.  Thus we
@@ -52,34 +39,33 @@ the diagonal when convenient.
 
 For a unitary representation \(\rho\) of \(B\), the operator
 \(\sum_g f_A(g)\rho(g)\) is positive semidefinite.  Indeed \(f_A\) is
-a coefficient of the conjugate permutation action on the ordered tensor
-of Gram vectors, and averaging the tensor product with \(\rho\) projects
+a coefficient of the slot permutation of the tensor of conjugate Gram vectors, and averaging the tensor product with \(\rho\) projects
 onto its invariants.  In the right regular representation the sum is
 \(M_B(A)\).  Hence absolute dominance, vector dominance (POT), and
 character dominance, respectively, are related by
 \[
  \sum_{g\in B}|f_A(g)|\le P(A)
- \ \Longrightarrow\ L_B(A)\le P(A)
+ \ \Longrightarrow\ \|M_B(f_A)\|\le P(A)
  \ \Longrightarrow\ 0\le \I{B}{\chi}{A}\le P(A).
 \]
 Here \(\I{B}{\chi}{A}=\sum_{g\in B}f_A(g)\chi(g)/\chi(1)\).
 The last assertion is for every irreducible character, hence for
 every nonzero representation by dimension-weighted averaging.  We use
-\(|f_A(g)|\le\delta(A)\), the coefficient bound.  Vector bounds pass
+\(|f_A(g)|\le D(A)\), the coefficient bound.  Vector bounds pass
 to subgroups by principal compression and to direct products by tensoring.
 
-We shall also use the following form of projection onto a collection
+Following \cite[Lemma 10.1]{WuPeng2026LogWreath}, we use the following form of projection onto a collection
 \(I\) of coordinates.  Put \(U=\pi_I H\), \(K=\ker(\pi_I|_H)\) and
 \(A_I=\bigoplus_{i\in I}A_i\).  Then
 \begin{equation}\label{ko:remove}
  \begin{aligned}
- L_H(A)&\le L_U(A_I)L_K(A_{I^c}),\\
- \I{H}{\chi}{A}&\le L_U(A_I)\,\I{K}{\chi|_K}{A_{I^c}} .
+ \|M_H(A)\|&\le \|M_U(A_I)\|\|M_K(A_{I^c})\|,\\
+ \I{H}{\chi}{A}&\le \|M_U(A_I)\|\,\I{K}{\chi|_K}{A_{I^c}} .
  \end{aligned}
 \end{equation}
-Indeed pulling back \(M_U\preceq L_U I_{\C[U]}\) to \(H\) pulls the
+Indeed pulling back \(M_U\preceq \|M_U(A_I)\| I_{\C[U]}\) to \(H\) pulls the
 identity back to the matrix of equality of cosets of \(K\).  Schur
-multiplication by the complementary Gram leaves on the right \(L_U\)
+multiplication by the complementary Gram leaves on the right \(\|M_U(A_I)\|\)
 times a direct sum of copies of \(M_K\).  For the second inequality
 take the trace against
 \((\overline{\chi(g^{-1}h)})_{g,h\in H}/(|H|\chi(1))\succeq0\).
@@ -88,13 +74,15 @@ products of the other coordinates.
 
 \subsection{Faithful projections and absolute dominance}
 
+The following criterion is \cite[Theorem 2(b)]{WuPeng2026ImprimTrace}, with the square hypothesis supplied by Theorem~\ref{thm:square}.
+
 \begin{theorem}[Two determining sets]\label{ko:diagonal}
 Suppose \(I,J\) are disjoint and both \(\pi_I|_H\) and \(\pi_J|_H\)
 are injective.  Then
 \[
  \sum_{h\in H}\prod_i|f_{A_i}(h_i)|
- \le \prod_{i\in I\cup J}\sqrt{Q_i}
-       \prod_{i\notin I\cup J}\delta_i
+ \le \prod_{i\in I\cup J}\sqrt{Z_i}
+       \prod_{i\notin I\cup J}D_i
  \le \prod_i P_i .
 \]
 Thus every diagonal with at least two faithful actions has absolute
@@ -103,7 +91,7 @@ dominance, with arbitrary twists, degrees and additional actions.
 
 \begin{proof}
 On \(I\) the squared counting norm of the product on \(H\) is at most
-\(\prod_{i\in I}Q_i\), by injectivity and summation over the full
+\(\prod_{i\in I}Z_i\), by injectivity and summation over the full
 Cartesian product.  Apply the same bound on \(J\), Cauchy--Schwarz
 between the two products, and the diagonal bound elsewhere.  Now use
 \eqref{ko:inputs}.
@@ -112,26 +100,26 @@ between the two products, and the diagonal bound elsewhere.  Now use
 In aligned copies the trace is
 \(\I{B}{\chi}{A_1\circ\cdots\circ A_k}\), bounded here by
 \(\prod_iP_i\).  On two conjugate copies of the full symmetric action
-the trivial trace equals \(Q(A)\).  Thus this special case already
+the trivial trace equals \(Z(A)\).  Thus this special case already
 contains the square inequality.
 
 \subhead{Centering and motion}
-For \(b=|B|\), \(R=M_B(A)-\delta I\) and \(\delta=\delta(A)\),
+For \(b=|B|\), \(R=M_B(A)-D I\) and \(D=D(A)\),
 \[
  \|R\|\le\sum_{g\ne1}|f_A(g)|
-       \le\sqrt{(b-1)(Q_B(A)-\delta^2)},\qquad
- Q_B(A)\le\delta L_B(A).
+       \le\sqrt{(b-1)(Z_B(A)-D^2)},\qquad
+ Z_B(A)\le D \|M_B(f_A)\|.
 \]
 The first estimate uses absolute row sums.  The last is a diagonal
-entry of \(M_B^2\preceq L_B M_B\).  On two faithful projections index
+entry of \(M_B^2\preceq \|M_B(f_A)\| M_B\).  On two faithful projections index
 both matrices by \(H\).  Their Schur product is
-\(\delta_1\delta_2 I+R_1\circ R_2\), so
+\(D_1D_2 I+R_1\circ R_2\), so
 \begin{equation}\label{ko:center}
  \begin{aligned}
- L_H(A_1\oplus A_2)
- &\le\delta_1\delta_2+
-   \sqrt{(Q_{B_1}(A_1)-\delta_1^2)(Q_{B_2}(A_2)-\delta_2^2)}\\
- &\le\sqrt{Q_{B_1}(A_1)Q_{B_2}(A_2)}\le P_1P_2 .
+ \|M_H(A_1\oplus A_2)\|
+ &\le D_1D_2+
+   \sqrt{(Z_{B_1}(A_1)-D_1^2)(Z_{B_2}(A_2)-D_2^2)}\\
+ &\le\sqrt{Z_{B_1}(A_1)Z_{B_2}(A_2)}\le P_1P_2 .
  \end{aligned}
 \end{equation}
 Apply Cauchy--Schwarz first off the diagonal and then in two dimensions.
@@ -144,7 +132,7 @@ A permutation moving \(m(g)\) letters contributes \(t^{m(g)}f_A(g)\).
 If \(B\ne1\) has minimum positive motion \(d\), then
 \[
  \|R(t)\|\le t^d\sum_{1\ne g\in B}|f_A(g)|,\qquad
- Q_B(A(t))-1\le t^{2d}(Q_B(A)-1).
+ Z_B(A(t))-1\le t^{2d}(Z_B(A)-1).
 \]
 The quadratic terms of the permanent are exactly the transpositions, so
 \[
@@ -154,19 +142,21 @@ The quadratic terms of the permanent are exactly the transpositions, so
 Another useful
 bound for \(k\) faithful actions of a group of order \(b\) is
 \[
- \frac{\sum_{h\in H}|f_A(h)|}{\prod_i\delta_i}
- \le 1+(b-1)\prod_i\min\{1,P_i/\delta_i-1\}.
+ \frac{\sum_{h\in H}|f_A(h)|}{\prod_iD_i}
+ \le 1+(b-1)\prod_i\min\{1,P_i/D_i-1\}.
 \]
 Indeed after diagonal normalization every nonidentity product costs at
 most the square of the largest off-diagonal modulus, which the cut on
-that pair bounds by \(P_i/\delta_i-1\).  If \(b\le2^k\), expanding the
+that pair bounds by \(P_i/D_i-1\).  If \(b\le2^k\), expanding the
 product of one plus each minimum already proves dominance, since every
 nonempty subproduct is at least the full product.
+
+The analytic factor in the next estimate is the diagonal-majorant bound of Anari et al.\ \cite{Anari2017}. See also the fixed-rank rates in \cite{FixedRankRates2026}. We give the argument to exhibit its dependence on the order of the action.
 
 \begin{proposition}[Size of a possible POT violation]\label{ko:cap}
 For \(B\le S_n\), \(n\ge1\), and \(P=P(A)>0\),
 \[
- \frac{L_B(A)}P\le
+ \frac{\|M_B(f_A)\|}P\le
  \min\left\{\sqrt{|B|},\,\frac{n^n e^{\gamma n}}{n!}\right\},
  \qquad \gamma=-\int_0^\infty e^{-t}\log t\,\dd t .
 \]
@@ -186,7 +176,7 @@ The second follows by taking the adjoint of the contraction with columns
 \(v_i/\sqrt{d_i}\).  On permutation words indexed by
 \((g^{-1}(1),\ldots,g^{-1}(n))\), the compression of
 \(\bar A^{\otimes n}\) is \(M_B(A)\).  Tensor order therefore gives
-\(L_B(A)\le\prod_i d_i\).
+\(\|M_B(f_A)\|\le\prod_i d_i\).
 
 For a circular complex Gaussian \(Z\) with covariance \(S\),
 \(|v_i^*Z|^2/d_i\) has the mean-one exponential law.  Jensen's inequality
@@ -203,13 +193,15 @@ gives \(P/n!\ge e^{-n\gamma}n^{-n}\prod_i d_i\), as required.
 
 \subsection{Counting measure and simple factors}
 
+The counting constant is due to Bennett and Jeong \cite[Section 6, Propositions 6.1--6.3]{BennettJeong2022}. Their convolution argument also yields the invariant maximizer. We give the entropy proof of \cite[Lemma 9.2]{WuPeng2026LogWreath} to cover the weights used below.
+
 \begin{lemma}[Finite-group Brascamp--Lieb inequality]\label{ko:bl}
-For homomorphisms \(\pi_i:S\to D_i\) of finite groups, the
+For homomorphisms \(\pi_i:S\to \Gamma_i\) of finite groups, the
 counting inequality \eqref{ko:count} is equivalent to the subgroup
 condition \eqref{ko:order}.
 \begin{align}
  \sum_{s\in S}\prod_i h_i(\pi_i s)&\le\prod_i\|h_i\|_2
-                    &&(h_i:D_i\to[0,\infty)),\label{ko:count}\\
+                    &&(h_i:\Gamma_i\to[0,\infty)),\label{ko:count}\\
  |V|^2&\le\prod_i|\pi_i V| &&(V\le S).\label{ko:order}
 \end{align}
 In testing \eqref{ko:order} it suffices to consider normal subgroups
@@ -275,14 +267,62 @@ The only character tests needed are those on singleton strips, by
 tensoring for sufficiency and taking identity matrices elsewhere for
 necessity.
 
+\subsection{Quantitative products and three coordinates}\label{sec:countgain}
+Let \(K_i=\ker(\pi_i|_H)\) and \(u_i=|f_{A_i}|\). We give the weighted form of Lemma~\ref{ko:bl} and identify the exact counting factor in the first case with overlapping determining pairs.
+
+\subhead{Weighted counting}
+ For \(0\le s_i\le1/2\) define
+\[
+ C_H(s)=\max_{V\le H}|V|\prod_i|\pi_i V|^{-s_i}.
+\]
+Then
+\begin{equation}\label{cnt:11}
+ \sum_{h\in H}\prod_i u_i(\pi_i h)
+ \le C_H(s)\prod_i P_i\,\delta_i^{\,1-(97/50)s_i}.
+\end{equation}
+One may replace \(P_i\delta_i^{1-(97/50)s_i}\) by the smaller
+\(D_i^{1-2s_i}(\sum_{B_i}u_i^2)^{s_i}\). If some coordinates already have absolute dominance, one can also choose \(1/2<s_i\le1\) there using the factor \(P_i\) or \(\|u_i\|_{1/s_i}\).
+
+To see this, replace the coefficient \(1/2\) in the entropy functional by \(s_i\) on each image. The product argument and the equality case are unchanged because \(s_i\ge0\). Uniform laws on subgroups give the maximum \(\log C_H(s)\). Compare each image law with normalized \(u_i^{1/s_i}\) for \(s_i>0\), and use the supremum at zero. The bound for arbitrary nonnegative functions is sharp by indicators of the images of a maximizing subgroup. For the Gram factors, \(\sum u_i^{1/s_i}\le D_i^{1/s_i-2} Z_i\) if \(0<s_i\le1/2\). Apply \eqref{eq:sharp}. This proves \eqref{cnt:11}.
+
+For a probability distribution on determining sets with inclusion probabilities \(s_i\le1/2\), averaging the logarithm of \(|V|\le\prod_{i\in I}|\pi_i V|\) gives \(C_H(s)=1\). In particular for a twisted diagonal with \(k\ge2\) faithful copies use a uniform singleton. If every pair determines the element and \(k\ge4\), use a uniform pair. The respective bounds are
+\[
+ \prod_i P_i\delta_i^{1-97/(50k)},\qquad
+ \prod_i P_i\delta_i^{1-97/(25k)}.
+\]
+The first is strict relative to \(\prod_iP_i\) if some block with positive diagonal is nondiagonal, under our nonzero-root convention. For two coordinates \(C_H(1/2,1/2)^2=|N_1||N_2|\), since the squared ratio at \(V\) equals \(|V\cap K_1||V\cap K_2|\) and equality holds at \(V=H\).
+
+\subhead{The three-coordinate factor}
+Suppose every pair determines the element on three sets. The \(K_i\) commute elementwise across indices, since each commutator lies in a trivial intersection of normal subgroups. Define
+\[
+ L=\ker(K_1\times K_2\times K_3\longrightarrow H),\qquad
+                  (x_1,x_2,x_3)\longmapsto x_1x_2x_3 .
+\]
+Then \(L\) injects into each \(K_i\) and is abelian. Indeed the image \(L_i\) in \(K_i\) lies in the product of the other two kernels, hence in the center of \(K_i\). All \(L_i\) are normal in \(H\) by simultaneous conjugation. There is an exact formula
+\begin{equation}\label{cnt:12}
+                   C_H(1/2,1/2,1/2)^2=|L|.
+\end{equation}
+For \(V\le H\) the squared ratio is \(\prod_i |V\cap K_i|/|V|\). Multiplying these three subgroups gives an image contained in \(V\) with kernel contained in \(L\), and \(V=K_1K_2K_3\) attains equality. In particular all triples with \(L=1\) are closed unconditionally. This includes the case of one faithful coordinate and two jointly faithful others. It also includes triples in which even one image has no nonidentity abelian normal subgroup, as we now show. In general \(\prod\delta_i\le|L|^{-50/3}\) suffices.
+
+A sharper reduction is available even for nontrivial \(L\). Put \(T=L_1L_2L_3\), and \(U_i=\pi_i T\). Then \(T\simeq L^3/\Delta L\), where the identifications \(L\to L_i\) are by projection. In coordinate \(i\), the two other copies map injectively with mutual inverse identifications, by the defining relation. Thus \(U_i\simeq L\) is abelian normal. In additive notation the triple of images on \(T\) consists of \((y-z,z-x,x-y)\), with consistent choices of identifications. Its image is the full sum-zero plane in \(L^3\).
+
+The map \(H/T\to\prod B_i/U_i\) has kernels \(K_i T/T\) in the respective coordinates. Their product is internal direct since \(K_1K_2K_3/T\simeq\prod K_i/L_i\). Thus \eqref{cnt:12} in the quotient has constant one. For \(0\le b_i\le1,\ \sum b_i=2\), put
+\begin{equation}\label{cnt:13}
+ M_i(b_i)=\left(\sum_{y\in B_i/U_i}
+              \|u_i|_y\|_{1/b_i}^{\,2}\right)^{1/2},
+\end{equation}
+with the supremum convention at zero. The absolute sum is bounded by \(\prod_i M_i(b_i)\). On a coset of \(T\) this follows from H\"older on the translated plane. More explicitly, its sum is bounded by the product of the two \(\ell^1\) norms and the remaining supremum in each of the three endpoint choices. To interpolate use weights \(1-b_j\) on endpoints omitting \(j\). In that endpoint use functions \(u_i^{1/b_i}\) on the included coordinates and one elsewhere. Apply weighted H\"older to their products. A zero \(b_i\) is already an endpoint. Now apply the counting argument of \eqref{cnt:11} on \(H/T\) to these three functions of cosets. In particular one may use three inner \(\ell^{3/2}\) norms, or one inner \(\ell^1\) and two \(\ell^2\) norms. In the latter case a \textbf{single} bound \(M_i(1)\le P_i\) suffices, with \eqref{eq:sharp} on the other two. The inner estimate remains a genuine requirement.
+
 \subsection{Individual characters and the radical of the multiplier}
 
 We first record the information needed from a character at a cut.
 This also fixes the normalization when an ambient character splits.
 Choose \(K_i\triangleleft B_i\) with \(K=\prod_iK_i\le H\), put
-\(D_i=B_i/K_i\), and write \(S=H/K\le\prod_i D_i\).  We may use the
-actual axes or smaller normals.  For \(U\le D_i\) write \(B_i(U)\)
+\(\Gamma_i=B_i/K_i\), and write \(S=H/K\le\prod_i \Gamma_i\).  We may use the
+actual axes or smaller normals.  For \(U\le \Gamma_i\) write \(B_i(U)\)
 for its preimage.
+
+This is Clifford's decomposition \cite{Clifford1937} in the form of \cite[Proposition 8.1]{WuPeng2026LogWreath}.
 
 \begin{lemma}[Isotypic summands]\label{ko:types}
 In an irreducible \(H\)-module the \(K\)-types form one \(S\)-orbit
@@ -322,7 +362,7 @@ the equal dimensions of the isotypic spaces proves \eqref{ko:clifford}.
 \end{proof}
 
 For later use set \(\mathcal D(B,R)=B\times_{B/R}B\) when
-\(R\triangleleft B\).  At a binary cut take the two projections
+\(R\triangleleft B\). The symbol \(\mathcal D(B,R)\) denotes a permutation group on two copies. The assertion \(\Ddom(B)\) concerns normalized traces on \(B\). At a binary cut take the two projections
 \(U,V\) onto the full tuples on the two sides.  In the Goursat
 description \(H=U\times_Q V\), write \(U_0,V_0\) for the kernels
 of the two maps to \(Q\).  Thus the coset of the partner of \(u\)
@@ -351,8 +391,8 @@ block are conjugates.  This proves the assertion including the factor
 functions in place of \(f_X\), using the conjugate function on the
 second copy.
 
-Now suppose the \(D_i\) are abelian, written additively.  Put
-\(D=(\prod_iD_i)/S\) and let \(\phi_i:B_i\to D\) be the coordinate
+Now suppose the \(\Gamma_i\) are abelian, written additively.  Put
+\(D=(\prod_i\Gamma_i)/S\) and let \(\phi_i:B_i\to D\) be the coordinate
 maps.  For \(\psi_i\in\Irr(B_i)\), Fourier inversion of the condition
 \(\sum_i\phi_i(b_i)=0\) gives
 \begin{equation}\label{ko:twists}
@@ -371,6 +411,8 @@ Indeed choose commuting lifts of cyclic factor generators and correct
 their powers by scalar roots.  We also use that a character on a
 subgroup of a finite abelian group extends, by adjoining generators
 successively and taking a root at the first power in the old subgroup.
+
+Compare the isotropic case of \cite[Lemma 10.2]{WuPeng2026LogWreath}. We retain the radical of each coordinate pairing in the average.
 
 \begin{theorem}[Fourier average on the coordinate radicals]\label{ko:rad}
 For a summand of \eqref{ko:clifford} put
@@ -449,6 +491,8 @@ The moduli are independent of the choice of intertwiners.
 Nondegeneracy below refers to the commutator of the multiplier of
 \(T\), and includes the trivial group.
 
+The binary antecedent is \cite[Theorem G and Proposition 8.3]{WuPeng2026LogWreath}. For tensor products in the qubit stabilizer setting compare \cite[Theorem 6]{Yu2026Stabilizer}.
+
 \begin{theorem}[All arities over abelian quotients]\label{ko:all}
 The following assertions are equivalent.
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -477,14 +521,14 @@ if \(\sum_t a(t)\lambda_D(t)\succeq0\) for the left regular shifts
 the right regular model by inversion of indices.
 
 \begin{theorem}[Trivial axes and abelian normal subgroups]\label{ko:triv}
-Let \(S\le\prod_i D_i\) be subdirect with trivial axes, and \(a_i\)
-of positive type on \(D_i\).  Suppose for every abelian normal
-\(R\triangleleft D_i\), including \(1\), and every \(\xi\in\widehat R\),
+Let \(S\le\prod_i \Gamma_i\) be subdirect with trivial axes, and \(a_i\)
+of positive type on \(\Gamma_i\).  Suppose for every abelian normal
+\(R\triangleleft \Gamma_i\), including \(1\), and every \(\xi\in\widehat R\),
 \begin{equation}\label{ko:normaltest}
- \sum_{tR\in (D_i)_\xi/R}
+ \sum_{tR\in (\Gamma_i)_\xi/R}
        \left|\sum_{l\in R}\xi(l)a_i(tl)\right|^2\le1 ,
 \end{equation}
-where \((D_i)_\xi\) stabilizes \(\xi\) under conjugation.  Then
+where \((\Gamma_i)_\xi\) stabilizes \(\xi\) under conjugation.  Then
 \[
  \sum_{s\in S}\frac{\chi(s)}{\chi(1)}\prod_i a_i(s_i)\le1
                     \qquad(\chi\in\Irr(S)).
@@ -865,8 +909,8 @@ sum on the cube and completes both proofs.
 Assume character dominance on every intermediate \(B_i(U)\).
 Only nondegenerate tests of order at least nine remain in
 Theorem~\ref{ko:all}.  In particular all preimages have character
-dominance if each \(D_i\) has cyclic odd part and its \(2\)-part is
-cyclic or \(C_{2^e}\times C_2^s\), with \(e\ge1,\ s\le2\).
+dominance if each \(\Gamma_i\) has cyclic odd part and its \(2\)-part is
+cyclic or \(C_{2^e}\times C_2^s\), with \(e\ge1,\ s\le4\).
 For a given list one coordinate may even have arbitrary abelian
 quotient under the same intermediate character hypothesis.
 \end{corollary}
@@ -888,35 +932,12 @@ of that line.  In particular \(z\) is real and
 \begin{equation}\label{ko:klein}
         \sum_t|a(t)|^2\le x^2+3\min\{x,1-x\}^2\le1 ,
 \end{equation}
-by convexity on each half interval.  Every section of the specified
-odd part is cyclic.  Every section of the specified \(2\)-part has
-at most three generators and cyclic doubled subgroup.  Indeed a
-subgroup has \(2\)-torsion of rank at most three and passing to a
-quotient cannot increase the generator number.  Doubling preserves
-the cyclicity assertion under both operations.  The paired
-decomposition thus allows at most one pair of order two.
+by convexity on each half interval.  For the stated range \(s\le4\), sections preserve cyclicity of the odd part and of the doubled \(2\)-part. The \(2\)-rank is at most five, by counting elements of order dividing two in a subgroup and generators in a quotient. Thus nondegenerate sections have binary rank at most four. The corner estimate of \sref{sec:planes} covers that rank as well.
 
-For one unrestricted quotient argue by induction on the number of
-coordinates in \eqref{ko:phase}, with each coefficient normalized.
-Trivial \(V_i\) factor out ordinary traces.  If only one coordinate
-remains it is trivial by isotropy and surjectivity.  Otherwise choose
-a restricted coordinate with \(V_i=C_2^2\) and write the sum as
-\(\sum_t a'_i(t)b(t)\), including the phase in \(b\).  The other
-coordinates determine \(t\) since the axis is trivial.  For each line
-\(L=\{0,t\}\) rephase the \(i\)-th extension to be genuine there and
-compensate in \(b\).  Project \(\{x\in C:x_i\in L\}\) onto the
-other coordinates.  On the preimage of this projection the remaining
-extensions times the compensated phase give a genuine representation
-by \eqref{ko:phase}, since the omitted multiplier is trivial on \(L\).
-The determined coordinate is a homomorphism to \(L\).  Twisting by
-its two characters gives normalized traces \(b(0)\pm z\) with
-\(|z|=|b(t)|\).  Both are in \([0,1]\)
-by induction, since the preimage still contains the product of the
-remaining bottom groups.  Thus \eqref{ko:klein} applies also to \(b\).
-Cauchy--Schwarz proves the claim.
+For the conclusion allowing one unrestricted coordinate, induct on the number of coordinates. In any preimage of a subgroup of the product, separate a restricted coordinate. The binary Goursat quotient is a section of its \(\Gamma_i\), hence satisfies Proposition~\ref{prop:abel}. All required intermediate preimages on this coordinate have the assumed bounds. On the other side they contain the remaining product of the bottom groups and are preimages of subgroups of the remaining quotient product. Induction supplies their bounds, with the one-coordinate case given. Apply Proposition~\ref{prop:abel} and the cut.
 \end{proof}
 
-For sign quotients every coordinate pairing is trivial.
+For sign quotients, as in \cite[Theorem 2(a)]{WuPeng2026ImprimTrace}, every coordinate pairing is trivial.
 Theorem~\ref{ko:rad} therefore needs just the ordinary traces on the
 groups and their sign kernels for any binary linear code of signs.
 The next example illustrates why the radical calculation is useful
@@ -939,7 +960,7 @@ The two pairs represented by \((1,\pm1)\) give the constituents
 standard plane \(\tau\) has cycle weights \(1,-1\).  Conjugation by \((s,1)\) interchanges them,
 so neither extends.
 
-Write \(f_{A_j}(r)=a_j+\mathrm i b_j\) and \(d_j=\delta_j-a_j\).
+Write \(f_{A_j}(r)=a_j+\mathrm i b_j\) and \(d_j=D_j-a_j\).
 The two nontrivial cycle traces are \(d_j\mp\sqrt3 b_j\).  They are
 nonnegative by positivity and at most \(P_j\).  To see the upper bound,
 normalize the diagonal to one and omit \(j\).  Let \(E\) be the sum
@@ -952,7 +973,7 @@ Averaging the two products of cycle traces with equal or opposite
 signs gives the individual formulas
 \begin{equation}\label{ko:eighteen}
  \I{H}{\chi_\pm}{A_1\oplus A_2}
-   =(\delta_1-a_1)(\delta_2-a_2)\pm3b_1b_2\ \in[0,P_1P_2].
+   =(D_1-a_1)(D_2-a_2)\pm3b_1b_2\ \in[0,P_1P_2].
 \end{equation}
 For example, two copies of the strictly diagonally dominant positive
 definite matrix
@@ -975,19 +996,14 @@ of degrees \(1,2,4\), respectively.  This example retains a genuine
 three-coordinate constraint invisible in the pair projections.
 \end{example}
 
+\Needspace{11\baselineskip}
+The next theorem assumes the natural symmetric and alternating trace bounds \cite[Theorems 1.1 and 1.2]{PengWu2026SnAn}, including both split constituents. The small coordinates use only \sref{sec:pot}. The decomposition into simple diagonals is Scott's lemma \cite{Scott1980}. For the application to strips and their sign quotients see \cite[Section 10, Theorem 10.3 and Proposition 10.4]{WuPeng2026LogWreath}.
+
 \begin{theorem}[Natural symmetric and alternating groups]\label{ko:natural}
-Every subdirect product of natural \(S_{n_i}\) and \(A_{n_i}\), in
-arbitrary mixed degrees, has character dominance.  This includes
-every sign code and every single total-parity equation.
+Every subdirect product of natural \(S_{n_i}\) and \(A_{n_i}\), in arbitrary mixed degrees, has character dominance under these hypotheses. This includes every sign code and every single total-parity equation.
 \end{theorem}
 
 \begin{proof}
-The external inputs are the natural symmetric and alternating
-character theorems of Peng and Wu, Theorems~1.1 and~1.2 of
-\cite{PengWu2026SnAn}, and the solvable vector theorem,
-Theorem~1 of \cite{PengWu2026Solvable}, for the small degrees.
-In particular the alternating input includes each split constituent.
-
 We first treat degrees at least five.  Recall the elementary facts
 that \(A_n\) is simple and perfect and \(C_{S_n}(A_n)=1\) in these
 degrees.  For completeness, centralizing all three-cycles preserves
@@ -1021,8 +1037,7 @@ natural character theorems suffice.  If all strips are repeated the
 absolute bound uses neither external input.
 
 In mixed degrees first project onto all coordinates of degree at
-most four.  This projection is solvable and has POT by
-\cite{PengWu2026Solvable}.  After \eqref{ko:remove}, each remaining
+most four.  This projection has VD by compression from the direct product of the full symmetric actions in \sref{sec:pot}.  After \eqref{ko:remove}, each remaining
 image is normal in its original natural group.  Intersecting with
 \(A_n\) and using simplicity shows that it contains \(A_n\) or
 centralizes it, the latter because the commutator lies in the
@@ -1039,7 +1054,9 @@ after a suitable quotient the even positions of the cube determine
 the odd ones and conversely.  We use the following tensor form of
 Cauchy--Schwarz.
 
-\begin{lemma}[Matching inequality]\label{ko:match}
+We use Haagerup's operator Cauchy--Schwarz inequality \cite{Haagerup1985,Pisier2003}. A matching amounts to padding by zero operators.
+
+\begin{lemma}[Haagerup's inequality for a matching]\label{ko:match}
 Let \((X_u)\) and \((Y_v)\) be finite families of operators on two
 finite-dimensional Hilbert spaces.  If \(M\) is a set of pairs with
 no repeated index on either side, then
@@ -1068,6 +1085,8 @@ most
 Both test vectors are unit.  Apply the same argument to the second
 sum.  The matching permits enlargement of the scalar sums of squares.
 \end{proof}
+
+The commutator argument follows Kuckuck \cite[proof of Lemma 3.3]{Kuckuck2014}. Here the subgroup is the intersection attached to a leaf. We need no finite-index assertion. The operator estimate uses both parities of the copies created along the branch.
 
 \begin{theorem}[Two copies at each leaf]\label{ko:tree}
 Let \(k\ge2\) and choose a binary splitting tree on the \(k\) labels.
@@ -1137,7 +1156,7 @@ compression of the regular Gram.  Within each coset tuple the entries
 are now independent.  Put
 \[
  Z_q=\sum_{bL_i=q}X_i(b),\qquad
- p_i^*=L_{\mathcal D(B_i,L_i)}(A_i\oplus\bar A_i).
+ p_i^*=\|M_{\mathcal D(B_i,L_i)}(A_i\oplus\bar A_i)\|.
 \]
 The even positions use \(Z_q\) and the odd ones \(\bar Z_q\).
 The two injections make the pairs of half-tuples a matching.
@@ -1204,6 +1223,8 @@ span, and the absolute value is entrywise.  These weights are
 symmetric.  The identity trial gives \(w\le1\), and \(W(X,X)=\mathcal P(X)\)
 by Cauchy--Schwarz on the two transformed symmetric tensors.
 
+The two-cell estimate follows the reciprocal-metric argument of \cite[Lemma 2.1]{WuPeng2026LogWreath} and \cite[Lemma 2 and (4.1)]{WuPeng2026ImprimTrace}. Compare also the supersolvable transfer in \cite{PengWu2026Supersolvable}. Lemma~\ref{ko:coset} uses the vector-state form with prescribed point images. Orthogonal padding removes their factors before applying the kernel bound, extending the trace-norm calculation of \cite[Theorem 1]{WuPeng2026ImprimTrace}.
+
 \begin{lemma}[Two cells]\label{ko:twocell}
 For cells of size \(a\),
 \[
@@ -1232,6 +1253,7 @@ the columns of \(X\).  The reciprocal trial for \(Y\) costs at most
 \(\epsilon\) decrease to zero to get \(w^2\le a\tr(\rho_X\rho_Y)\).
 \end{proof}
 
+\Needspace{12\baselineskip}
 \begin{lemma}[A coset with prescribed images]\label{ko:coset}
 Let \(K\) fix each source cell setwise and have POT on arbitrary
 Gram lists there.  Let \(u\) send each cell \(X_i\) bijectively to
@@ -1248,8 +1270,8 @@ pointwise stabilizer on the remaining cells.
 
 \begin{proof}
 Use inner products linear in the second variable.  On source cell
-\(i\), transform the source vectors by \(D_i^{1/2}\) and the target
-vectors pulled back by \(u\) by \(D_i^{-1/2}\).  Place distinct
+\(i\), transform the source vectors by \(\Gamma_i^{1/2}\) and the target
+vectors pulled back by \(u\) by \(\Gamma_i^{-1/2}\).  Place distinct
 source cells in mutually orthogonal spaces.  Let \(y,z\) be the
 ordered tensors of these two lists and let \(U_g\) permute tensor
 slots by \((U_g z)_j=z_{g^{-1}j}\) on simple tensors.  The mixed
@@ -1264,8 +1286,8 @@ The sum is therefore a matrix element of \(|K|\) times the invariant
 projection for \(U\otimes\bar\rho\) on \(K\).  Cauchy--Schwarz
 bounds it by the geometric mean of the two equal-list vector sums.
 Kernel POT and orthogonality between cells bound these by
-\(\prod_i\mathcal P(D_i^{1/2}X_i)\) and
-\(\prod_i\mathcal P(D_i^{-1/2}X_{\tau i})\).  Infimize independently.
+\(\prod_i\mathcal P(\Gamma_i^{1/2}X_i)\) and
+\(\prod_i\mathcal P(\Gamma_i^{-1/2}X_{\tau i})\).  Infimize independently.
 
 For prescribed bijections any two realizing lifts differ on the right
 by a kernel element fixing the prescribed source cells pointwise.
@@ -1278,56 +1300,20 @@ the prescribed factors.
 \end{proof}
 
 For a list \(X_1,\ldots,X_b\) of cells of equal size \(a\) define
-a nonnegative scalar matrix \(H^X\) by
+a nonnegative scalar matrix \(J=J(X)\) by
 \[
- H^X_{ii}=\mathcal P(X_i),\qquad
- H^X_{ij}=\min\{W(X_i,X_j),U(X_i,X_j)\}\quad(i\ne j).
+ J_{ii}=\mathcal P(X_i),\qquad
+ J_{ij}=\min\{W(X_i,X_j),U(X_i,X_j)\}\quad(i\ne j).
 \]
 
 \begin{lemma}[Square bound for a list of cells]\label{ko:sync}
 For all \(a,b\ge1\),
 \begin{equation}\label{ko:packet}
-              \per\bigl((H^X)^{\circ2}\bigr)
-                   \le \mathcal P([X_1,\ldots,X_b])^2 .
+ \per(J^{\circ2})\le\per(W^{\circ2})\le\mathcal P([X_1,\ldots,X_b])^2 .
 \end{equation}
 \end{lemma}
-
 \begin{proof}
-For \(a=1\) use \(H^X_{ij}\le |X_i^*X_j|\) and the square inequality
-of Section~3.  For \(b=1\) there is equality, and for \(b=2\)
-Lemma~\ref{ko:twocell} suffices since \(1+w^4\le(1+aw^2)^2\).
-
-For the remaining sizes we use the following packet comparisons
-from \cite{PengWu2026Packets}, Theorems~24.1, 25.1(i), 27.2 and
-Proposition~27.1.  On packets of two cells of size \(a\) these
-bound an outer permanent by the permanent of the concatenated list.
-The diagonal entries are packet permanents.  For \(a=2\) the
-off-diagonal entry is the unsigned sum over the eight pair-preserving
-bijections.  For \(a\ge3\) it is the minimum of the whole-packet
-reciprocal weight, the unsigned \(S_a\wr S_2\) sum, and the sum over
-the two assignments of cells of the products of their reciprocal
-weights.  For \(2a\ge20\) the whole-packet reciprocal comparison
-alone, Theorem~11.1 of \cite{PengWu2026Packets}, also suffices.
-
-Replace \(X_i\) by the packet of its two copies in two orthogonal
-summands, the same summands for all \(i\).  Its permanent is
-\(\mathcal P(X_i)^2\), and the concatenated permanent is the square on the
-right of \eqref{ko:packet}.  In the unsigned sum the crossing
-bijections vanish and the independent bijections give \(U(X_i,X_j)^2\).
-This proves the claim for \(a=2\) by entrywise monotonicity.
-For the assignment sum the crossing reciprocal weight is zero by
-scaling the two orthogonal supports in opposite directions.  The
-other assignment gives \(W(X_i,X_j)^2\).
-
-The whole-packet reciprocal weight also equals \(W(X_i,X_j)^2\).
-Block diagonal trials give the upper bound.  For the reverse bound
-cut each transformed packet into its two cells.  If \(D_s\) is the
-compression of the trial metric to summand \(s\), the compression
-of \(D^{-1}\) dominates \(D_s^{-1}\) by the Schur complement.
-Permanent is monotone in positive semidefinite order by tensor order
-evaluated at the symmetrized word of distinct indices.  Thus each
-summand costs at least \(W(X_i,X_j)\) in the geometric mean.  This
-proves the equality and hence \eqref{ko:packet}.
+The first inequality is entrywise monotonicity on nonnegative matrices since \(0\le J_{ij}\le W_{ij}\). Theorem~\ref{thm:reciprocal} gives the second for all \(a\ge2\), including \(a=2\). For singletons use \(W_{ij}=|X_i^*X_j|\) and Theorem~\ref{thm:square}.
 \end{proof}
 
 \begin{proposition}[Synchronous transfer]\label{ko:synctransfer}
@@ -1340,14 +1326,14 @@ has POT.
 \begin{proof}
 Write \(X,Y\) for the lists of cells on the two sides.  Fix a common
 permutation \(\tau\).  On each moving source cell in each copy
-choose a minimizing entry in the definition of \(H^X,H^Y\).
+choose a minimizing entry in the definition of \(J(X),J(Y)\).
 For an unsigned choice prescribe the entire bijection, and for a
 reciprocal choice or a fixed cell prescribe just the cell image.
 Lemma~\ref{ko:coset} bounds each realized record, using the identity
 metric on fixed cells.  Sum the absolute bounds and allow all
 independent choices of prescribed bijections.  Each unsigned sum is
 then exactly \(U\), so the cost for \(\tau\) is at most
-\(\prod_i H^X_{i,\tau i}H^Y_{i,\tau i}\).  This step keeps the
+\(\prod_i J(X)_{i,\tau i}J(Y)_{i,\tau i}\).  This step keeps the
 vector coefficient until after summation over the actual kernel
 of each record.
 
@@ -1355,8 +1341,8 @@ Enlarge the sum to all size-preserving cell permutations.  In each
 size class it is bounded by
 \[
  \begin{aligned}
- \per(H^X\circ H^Y)
- &\le\sqrt{\per((H^X)^{\circ2})\per((H^Y)^{\circ2})}\\
+ \per(J(X)\circ J(Y))
+ &\le\sqrt{\per((J(X))^{\circ2})\per((J(Y))^{\circ2})}\\
  &\le \mathcal P([X_1,\ldots,X_b])\mathcal P([Y_1,\ldots,Y_b])
  \end{aligned}
 \]
@@ -1365,10 +1351,13 @@ to that class.  Multiply over the sizes and apply the block cut on
 each side.  This bounds every unit-vector coefficient sum, as required.
 \end{proof}
 
+\Needspace{14\baselineskip}
 \subsection{Pairs with regular orbit images}
 
+The following result uses the base-size comparison of \cite[Theorem 2.6]{PengWu2026Packets}, the degree-sixteen affine bound of \cite[Theorem B]{WuPeng2026Primitive}, and solvable VD \cite[Theorem 1]{PengWu2026Solvable}. The synchronous transfer itself is unconditional. Regularity here concerns the images of the normal subgroup on its own orbits. The ambient group can induce automorphisms, shared by the two copies.
+
 \begin{theorem}\label{ko:regular}
-Let \(R\triangleleft B\le S_n\).  Suppose the permutation image
+Assume the three comparisons above. Let \(R\triangleleft B\le S_n\).  Suppose the permutation image
 \(R^O\) is regular on every \(R\)-orbit \(O\), allowing different
 image groups on different orbits.  Then \(\mathcal D(B,R)\) has
 POT for arbitrary Grams on the two copies.  This includes every
@@ -1412,8 +1401,7 @@ The maps
 \]
 embed \(\mathcal L(V)\) in \(\mathrm{AGL}(4,2)\).
 We use the absolute bound for this affine action from
-\cite{WuPeng2026Primitive}, Theorem~B and Table~1, degree \(16\),
-entry \(11\).
+\cite[Theorem B and Table 1]{WuPeng2026Primitive}. The action appears as \(16.11\) in Table~\ref{tab:cat0} here.
 
 For every other \(V\) of order at most eight the holomorph
 \(V\rtimes\Aut(V)\) is solvable.  For cyclic \(V\) the automorphisms
@@ -1517,8 +1505,11 @@ since \(0\le p_i\le1\) and the quadratic is positive.  This proves
 \eqref{ko:top}.
 \end{proof}
 
+\Needspace{12\baselineskip}
+For the next theorem assume the inputs of Theorem~\ref{ko:regular}, the full primitive absolute comparison outside the three exceptions \cite[Theorem B]{WuPeng2026Primitive}, and the non-giant primitive top and three-block comparisons in Lemma~\ref{ko:independent} \cite{WuPeng2026NonGiantTops}. No solvability of the quotient is required. Theorem~\ref{thm:solcouple} concerns the other side of the same cut.
+
 \begin{theorem}[Solvable normal subgroups and solvable axes]\label{ko:solvable}
-For every \(B\le S_n\) and every solvable \(R\triangleleft B\),
+Under these hypotheses, for every \(B\le S_n\) and every solvable \(R\triangleleft B\),
 \(\mathcal D(B,R)\) has vector dominance on two copies with arbitrary
 Gram matrices.  Consequently every subdirect
 \(H\le\prod_{i=1}^k B_i\) with solvable axes \(N_i\) has vector
@@ -1601,10 +1592,10 @@ For \(k\ge2\) choose a balanced tree in Theorem~\ref{ko:tree}.
 Every \(L_i\) is an extension of the solvable \(N_i\) by a nilpotent
 group, hence solvable.  The pair assertion gives
 \[
- L_{\mathcal D(B_i,L_i)}(A_i\oplus\bar A_i)
+ \|M_{\mathcal D(B_i,L_i)}(A_i\oplus\bar A_i)\|
         \le P(A_i)P(\bar A_i)=P_i^2 .
 \]
-Equation~\eqref{ko:treebound} proves \(L_H(A)\le\prod_iP_i\).
+Equation~\eqref{ko:treebound} proves \(\|M_H(A)\|\le\prod_iP_i\).
 For \(k=1\) the sole axis is the group itself, covered by
 \cite{PengWu2026Solvable}.
 \end{proof}

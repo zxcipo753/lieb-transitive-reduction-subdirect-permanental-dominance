@@ -1,9 +1,9 @@
 \section{The local-degree boundary}\label{sec:local}
 
-Theorem~\ref{thm:transitive} allows a change of degree. For Theorem~\ref{thm:local} we keep the last transitive image \(B\) of a minimal failure and study its copies before amplification. A joint kernel acts in smaller cells. Repeated simple factors give two faithful projections. Repeated top actions give powers of a nonnegative matrix on packets. The sole power missed by the latter argument is the square for packets of size two.
+Theorem~\ref{thm:transitive} allows a change of degree. For Theorem~\ref{thm:local} we keep the last transitive image \(B\) of a minimal failure and study its copies before amplification. A joint kernel acts in smaller cells. Repeated simple factors give two faithful projections. Repeated top actions give powers of a nonnegative matrix on packets. The square estimate of Theorem~\ref{thm:reciprocal} controls every repeated top, including two copies of pairs.
 
 \subsection{External inputs}\label{sec:inputs}
-Only Theorem~\ref{thm:local} is conditional on this list. Bold letters refer to results, italic letters to groups or matrices.
+Theorem~\ref{thm:local} uses the full list. Bold letters refer to results, italic letters to groups or matrices.
 
 \begin{description}[leftmargin=2.4em,style=multiline]
 \item[G] The natural \(S_n,A_n\) satisfy \(\Ddom\), including each half of a split restriction \cite[Theorems~1.1 and 1.2]{PengWu2026SnAn}.
@@ -13,7 +13,7 @@ Only Theorem~\ref{thm:local} is conditional on this list. Bold letters refer to 
 \item[P] In \cite{PengWu2026Packets}, Theorem~1.1 gives the signed comparison through seven packets, the modulus comparison for \(a\ge5\), and the reciprocal comparison for pairs through five packets. Theorems 11.1, 24.1 and 27.2 give the large-degree, primitive local and nested-cell estimates. Section 24 gives the capacity estimate (A1). Theorem~25.1 and its proof give the fixed-character, unit-frame and transpose-pair estimates used in Sections~\ref{sec:single} and~\ref{sec:colours}. We use the scalar maximum for \(a\ge6\) and for \(a=5\) through five packets from Sections 26 and 28 and the scalar comparison in the appendix of \cite{PengWu2026Packets}.
 \end{description}
 
-We use the O'Nan--Scott classification in the eight-type convention, simplicity and the automorphism theorem for alternating groups, the order bounds of Praeger--Saxl and Mar\'oti \cite{PraegerSaxl1980,Maroti2002}, and the minimum-degree alternative of Liebeck--Saxl \cite{LiebeckSaxl1991} in the form used in \textbf{N}. Catalogue completeness and identifications up to permutation equivalence come from \cite{CouttsQuickRoneyDougal2011,PrimGrp2023}. We assume no general exterior-packet inequality or unrestricted reciprocal comparison in degrees three and four.
+We use the O'Nan--Scott classification in the eight-type convention \cite{Praeger1993,BaddeleyPraeger2003}, simplicity and the automorphism theorem for alternating groups \cite[Chapter 8]{DixonMortimer1996}, the order bounds of Praeger--Saxl and Mar\'oti \cite{PraegerSaxl1980,Maroti2002}, and the minimum-degree alternative of Liebeck--Saxl \cite{LiebeckSaxl1991} in the form used in \textbf{N}. Catalogue completeness and identifications up to permutation equivalence come from the classification and the PrimGrp 5.0.0 catalogue \cite{CouttsQuickRoneyDougal2011,PrimGrp2023}. We assume no general exterior-packet inequality or unrestricted reciprocal comparison in degrees three and four.
 
 The single point is immediate. For degrees two to four the transitive primitive actions are precisely \(S_2,A_3,S_3,A_4,S_4\) and are solvable (a transitive proper subgroup of \(A_4\) is regular Klein, and a transitive subgroup of order eight in \(S_4\) preserves a pairing). For \(n\ge5\) the natural giants are almost simple. Every affine HA, proper almost simple AS, product PA, simple or compound diagonal SD/CD, twisted wreath TW, and holomorph simple or compound HS/HC action outside the natural giants is covered by \textbf{N}. None of the latter five types has degree at most 32 because their degrees are at least the order of a nonabelian simple group.
 
@@ -88,26 +88,31 @@ Table~\ref{tab:nat} gives the natural indices. Tables~\ref{tab:cat0} and~\ref{ta
 \centering
 \caption{Nonnatural primitive actions, first half. Identifiers give degree and PrimGrp index. A dagger marks a trace-only input of \textbf{N}.}\label{tab:cat0}
 \medskip
-\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.10}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrr@{\qquad}rlrr@{}}
 \toprule
 ID & Group & Order & Type & ID & Group & Order & Type\\
 \cmidrule(r){1-4}\cmidrule(l){5-8}
+\addlinespace[1.6pt]
 5.1 & \(\mathrm{C(5)}\) & 5 & HA & 13.7 & \(\mathrm{PSL(3,3)}\) & 5616 & AS\\
 5.2 & \(\mathrm{D(2\times 5)}\) & 10 & HA & 14.1 & \(\mathrm{PSL(2,13)}\) & 1092 & AS\\
 5.3 & \(\mathrm{AGL(1,5)}\) & 20 & HA & 14.2 & \(\mathrm{PGL(2,13)}\) & 2184 & AS\\
+\addlinespace[1.6pt]
 6.1 & \(\mathrm{PSL(2,5)}\) & 60 & AS & 15.1 & \(\mathrm{A(7)}\) & 2520 & AS\\
 6.2 & \(\mathrm{PGL(2,5)}\) & 120 & AS\({}^{\dagger}\) & 15.2 & \(\mathrm{A(6)}\) & 360 & AS\\
+\addlinespace[1.6pt]
 7.1 & \(\mathrm{C(7)}\) & 7 & HA & 15.3 & \(\mathrm{S(6)}\) & 720 & AS\\
 7.2 & \(\mathrm{D(2\times 7)}\) & 14 & HA & 15.4 & \(\mathrm{PSL(4,2)}\) & 20160 & AS\\
 7.3 & \(\mathrm{7{:}3}\) & 21 & HA & 16.1 & \(\mathrm{2^4{:}5}\) & 80 & HA\\
 7.4 & \(\mathrm{AGL(1,7)}\) & 42 & HA & 16.2 & \(\mathrm{2^4{:}D(2\times 5)}\) & 160 & HA\\
 7.5 & \(\mathrm{L(3,2)}\) & 168 & AS & 16.3 & \(\mathrm{AGL(1,16)}\) & 240 & HA\\
+\addlinespace[1.6pt]
 8.1 & \(\mathrm{AGL(1,8)}\) & 56 & HA & 16.4 & \(\mathrm{(A(4)\times A(4)){:}2}\) & 288 & HA\\
 8.2 & \(\mathrm{A\Gamma L(1,8)}\) & 168 & HA & 16.5 & \(\mathrm{(2^4{:}5).4}\) & 320 & HA\\
 8.3 & \(\mathrm{ASL(3,2)}\) & 1344 & HA\({}^{\dagger}\) & 16.6 & \(\mathrm{AGL(1,16){:}2}\) & 480 & HA\\
 8.4 & \(\mathrm{PSL(2,7)}\) & 168 & AS & 16.7 & \(\mathrm{2^4.S(3)\times S(3)}\) & 576 & HA\\
 8.5 & \(\mathrm{PGL(2,7)}\) & 336 & AS & 16.8 & \(\mathrm{2^4.3^2{:}4}\) & 576 & HA\\
+\addlinespace[1.6pt]
 9.1 & \(\mathrm{3^2{:}4}\) & 36 & HA & 16.9 & \(\mathrm{A\Gamma L(1,16)}\) & 960 & HA\\
 9.2 & \(\mathrm{3^2{:}D(2\times 4)}\) & 72 & HA & 16.10 & \(\mathrm{(S(4)\times S(4)){:}2}\) & 1152 & HA\\
 9.3 & \(\mathrm{3^2{:}Q(8)=M(9)}\) & 72 & HA & 16.11 & \(\mathrm{2^4.PSL(4,2)}\) & 322560 & HA\\
@@ -117,6 +122,7 @@ ID & Group & Order & Type & ID & Group & Order & Type\\
 9.7 & \(\mathrm{AGL(2,3)}\) & 432 & HA & 16.15 & \(\mathrm{ASL(2,4)}\) & 960 & HA\\
 9.8 & \(\mathrm{PSL(2,8)}\) & 504 & AS & 16.16 & \(\mathrm{2^4.S(6)}\) & 11520 & HA\\
 9.9 & \(\mathrm{P\Gamma L(2,8)}\) & 1512 & AS\({}^{\dagger}\) & 16.17 & \(\mathrm{2^4.A(6)}\) & 5760 & HA\\
+\addlinespace[1.6pt]
 10.1 & \(\mathrm{A(5)}\) & 60 & AS & 16.18 & \(\mathrm{2^4{:}S(5)}\) & 1920 & HA\\
 10.2 & \(\mathrm{S(5)}\) & 120 & AS & 16.19 & \(\mathrm{2^4{:}A(5)}\) & 960 & HA\\
 10.3 & \(\mathrm{PSL(2,9)}\) & 360 & AS & 16.20 & \(\mathrm{2^4.A(7)}\) & 40320 & HA\\
@@ -124,16 +130,19 @@ ID & Group & Order & Type & ID & Group & Order & Type\\
 10.5 & \(\mathrm{P\Sigma L(2,9)}\) & 720 & AS & 17.2 & \(\mathrm{D(2\times 17)}\) & 34 & HA\\
 10.6 & \(\mathrm{M(10)}\) & 720 & AS & 17.3 & \(\mathrm{17{:}4}\) & 68 & HA\\
 10.7 & \(\mathrm{P\Gamma L(2,9)}\) & 1440 & AS & 17.4 & \(\mathrm{17{:}8}\) & 136 & HA\\
+\addlinespace[1.6pt]
 11.1 & \(\mathrm{C(11)}\) & 11 & HA & 17.5 & \(\mathrm{AGL(1,17)}\) & 272 & HA\\
 11.2 & \(\mathrm{D(2\times 11)}\) & 22 & HA & 17.6 & \(\mathrm{PSL(2,16)}\) & 4080 & AS\\
 11.3 & \(\mathrm{11{:}5}\) & 55 & HA & 17.7 & \(\mathrm{L(2,2^4){:}2}\) & 8160 & AS\\
 11.4 & \(\mathrm{AGL(1,11)}\) & 110 & HA & 17.8 & \(\mathrm{P\Gamma L(2,16)}\) & 16320 & AS\\
 11.5 & \(\mathrm{L(2,11)}\) & 660 & AS & 18.1 & \(\mathrm{PSL(2,17)}\) & 2448 & AS\\
 11.6 & \(\mathrm{M(11)}\) & 7920 & AS & 18.2 & \(\mathrm{PGL(2,17)}\) & 4896 & AS\\
+\addlinespace[1.6pt]
 12.1 & \(\mathrm{M(11)}\) & 7920 & AS & 19.1 & \(\mathrm{C(19)}\) & 19 & HA\\
 12.2 & \(\mathrm{M(12)}\) & 95040 & AS & 19.2 & \(\mathrm{D(2\times 19)}\) & 38 & HA\\
 12.3 & \(\mathrm{PSL(2,11)}\) & 660 & AS & 19.3 & \(\mathrm{19{:}3}\) & 57 & HA\\
 12.4 & \(\mathrm{PGL(2,11)}\) & 1320 & AS & 19.4 & \(\mathrm{19{:}6}\) & 114 & HA\\
+\addlinespace[1.6pt]
 13.1 & \(\mathrm{C(13)}\) & 13 & HA & 19.5 & \(\mathrm{19{:}9}\) & 171 & HA\\
 13.2 & \(\mathrm{D(2\times 13)}\) & 26 & HA & 19.6 & \(\mathrm{AGL(1,19)}\) & 342 & HA\\
 13.3 & \(\mathrm{13{:}3}\) & 39 & HA & 20.1 & \(\mathrm{PSL(2,19)}\) & 3420 & AS\\
@@ -148,7 +157,7 @@ ID & Group & Order & Type & ID & Group & Order & Type\\
 \centering
 \caption{Nonnatural primitive actions, second half. Identifiers give degree and PrimGrp index. A dagger marks a trace-only input of \textbf{N}.}\label{tab:cat1}
 \medskip
-\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.10}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrr@{\qquad}rlrr@{}}
 \toprule
 ID & Group & Order & Type & ID & Group & Order & Type\\
@@ -158,16 +167,20 @@ ID & Group & Order & Type & ID & Group & Order & Type\\
 21.5 & \(\mathrm{P\Sigma L(3,4)}\) & 40320 & AS & 27.4 & \(\mathrm{3^3.2.A(4)}\) & 648 & HA\\
 21.6 & \(\mathrm{PGL(3,4)}\) & 60480 & AS & 27.5 & \(\mathrm{3^3.S(4)}\) & 648 & HA\\
 21.7 & \(\mathrm{P\Gamma L(3,4)}\) & 120960 & AS & 27.6 & \(\mathrm{AGL(1,27)}\) & 702 & HA\\
+\addlinespace[1.6pt]
 22.1 & \(\mathrm{M(22)}\) & 443520 & AS & 27.7 & \(\mathrm{3^3.13.3}\) & 1053 & HA\\
 22.2 & \(\mathrm{M(22){:}2}\) & 887040 & AS & 27.8 & \(\mathrm{3^3(S(4)\times 2)}\) & 1296 & HA\\
+\addlinespace[1.6pt]
 23.1 & \(\mathrm{C(23)}\) & 23 & HA & 27.9 & \(\mathrm{A\Gamma L(1,27)}\) & 2106 & HA\\
 23.2 & \(\mathrm{D(2\times 23)}\) & 46 & HA & 27.10 & \(\mathrm{ASL(3,3)}\) & 151632 & HA\\
 23.3 & \(\mathrm{23{:}11}\) & 253 & HA & 27.11 & \(\mathrm{AGL(3,3)}\) & 303264 & HA\\
 23.4 & \(\mathrm{AGL(1,23)}\) & 506 & HA & 27.12 & \(\mathrm{PSp(4,3)}\) & 25920 & AS\\
 23.5 & \(\mathrm{M(23)}\) & 10200960 & AS & 27.13 & \(\mathrm{PSp(4,3){:}2}\) & 51840 & AS\\
+\addlinespace[1.6pt]
 24.1 & \(\mathrm{M(24)}\) & 244823040 & AS & 28.1 & \(\mathrm{PGL(2,7)}\) & 336 & AS\\
 24.2 & \(\mathrm{PSL(2,23)}\) & 6072 & AS & 28.2 & \(\mathrm{PSL(2,8)}\) & 504 & AS\\
 24.3 & \(\mathrm{PGL(2,23)}\) & 12144 & AS & 28.3 & \(\mathrm{P\Gamma L(2,8)}\) & 1512 & AS\\
+\addlinespace[1.6pt]
 25.1 & \(\mathrm{5^2{:}3}\) & 75 & HA & 28.4 & \(\mathrm{PSU(3,3)}\) & 6048 & AS\\
 25.2 & \(\mathrm{5^2{:}S(3)}\) & 150 & HA & 28.5 & \(\mathrm{P\Gamma U(3,3)}\) & 12096 & AS\\
 25.3 & \(\mathrm{5^2{:}6}\) & 150 & HA & 28.6 & \(\mathrm{PSp(6,2)}\) & 1451520 & AS\\
@@ -194,11 +207,13 @@ ID & Group & Order & Type & ID & Group & Order & Type\\
 25.24 & \(\mathrm{(A(5)\times A(5)){:}2^2}\) & 14400 & PA & 31.7 & \(\mathrm{31{:}15}\) & 465 & HA\\
 25.25 & \(\mathrm{(A(5)\times A(5)){:}4}\) & 14400 & PA & 31.8 & \(\mathrm{AGL(1,31)}\) & 930 & HA\\
 25.26 & \(\mathrm{(S(5)\times S(5)){:}2}\) & 28800 & PA & 31.9 & \(\mathrm{PSL(3,5)}\) & 372000 & AS\\
+\addlinespace[1.6pt]
 26.1 & \(\mathrm{PSL(2,25)}\) & 7800 & AS & 31.10 & \(\mathrm{PSL(5,2)}\) & 9999360 & AS\\
 26.2 & \(\mathrm{PGL(2,25)}\) & 15600 & AS & 32.1 & \(\mathrm{AGL(1,32)}\) & 992 & HA\\
 26.3 & \(\mathrm{P\Sigma L(2,25)}\) & 15600 & AS & 32.2 & \(\mathrm{A\Gamma L(1,32)}\) & 4960 & HA\\
 26.4 & \(\mathrm{PSL(2,25).2_3}\) & 15600 & AS & 32.3 & \(\mathrm{ASL(5,2)}\) & 319979520 & HA\\
 26.5 & \(\mathrm{P\Gamma L(2,25)}\) & 31200 & AS & 32.4 & \(\mathrm{PSL(2,31)}\) & 14880 & AS\\
+\addlinespace[1.6pt]
 27.1 & \(\mathrm{3^3.A(4)}\) & 324 & HA & 32.5 & \(\mathrm{PGL(2,31)}\) & 29760 & AS\\
 \bottomrule
 \end{tabular*}
@@ -274,7 +289,7 @@ At the minimal pair \eqref{eq:order}, an upper bound for each separate top sum b
 \begin{itemize}
 \item With arbitrary top, \textbf{P} gives \(\per W\le P(A)\) for \(a\ge20\), and for \(a=2,\ b\le5\). \textbf{P} gives \(\per H\le P(A)\) for every primitive non-giant local group and every imprimitive local group contained in \(S_c\wr S_d\) with \((c,d)\ne(2,2)\), by enlarging to that wreath group. No primitive hypothesis on the top occurs here.
 \item With arbitrary local group, \textbf{T} gives \(\sum_{t\in T}\prod_i W_{i,ti}\le P(A)\) for non-giant primitive top. This theorem cannot be applied with local and top interchanged.
-\item If \(b\le4\) and \(a\le4\) the whole product is solvable. For \(a\ge5,\ b=2,3,4\) use the pair bound \(P_{ij}\ge P_iP_j+a W_{ij}^2\) of the trace transfer paper and \eqref{eq:cut} on every matching. Its Theorem 3 gives all-top strengths \(1,5,5\) respectively. This bounds the reciprocal sum even for multiple copies. The case \(a=2,b=5\) uses the quadratic result in \textbf{P}.
+\item If \(b\le4\) and \(a\le4\) the whole product is solvable. For \(a\ge5,\ b=2,3,4\) use the pair bound \(P_{ij}\ge P_iP_j+a W_{ij}^2\) of \cite[Lemma 2]{WuPeng2026ImprimTrace} and \eqref{eq:cut} on every matching. Theorem 3 there gives all-top strengths \(1,5,5\) respectively. This bounds the reciprocal sum even for multiple copies. The case \(a=2,b=5\) uses the quadratic result in \textbf{P}.
 \end{itemize}
 
 \begin{lemma}[Capacity and bases]\label{lem:base}
@@ -319,16 +334,20 @@ In all four binary cases the maximal solvable quotient of the binary group is a 
 
 \subsection{Linked and unlinked top actions}\label{sec:links}
 \begin{lemma}[Powers of the hybrid bound]\label{lem:hybrid}
-For the matrix \(J\) of \sref{sec:tower} and \(a,k\ge2\), \((a,k)\ne(2,2)\), we have
+For the matrix \(J\) of \sref{sec:tower} and \(a,k\ge2\), we have
 \begin{equation}\label{eq:hybrid}
  \per(J^{\circ k})\le P(A)^k .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Duplicate each list in \(k\) mutually orthogonal layers and regard it as one packet with \(k\) inner cells. The full permanent becomes \(P(A)^k\). The reciprocal bound becomes \(W^k\). Indeed cut the two metric permanents by layers and use that the compression of \(M^{-1}\) dominates the inverse of the compression of \(M\), by the Schur complement. Permanents are monotone in the positive semidefinite order by compression of tensor powers to the symmetric tensors (expand the difference of tensor powers). Block-diagonal metrics give the reverse bound by approximation. The unsigned \(S_a\wr S_k\) sum is \(U_{S_a}^k\) since cross-layer monomials vanish, and the nested-cell bound is \(W^k\) since orthogonal cells have reciprocal bound zero by opposite scalings. \textbf{P}'s imprimitive-cell comparison gives the assertion. The minimum with \(U_{S_a}\) is retained in the conclusion.
+For \(c_\tau=\prod_i J_{i,\tau i}\), monotonicity of counting norms and Lemma~\ref{ko:sync} give
+\[
+ \per(J^{\circ k})^{1/k}=\|(c_\tau)_{\tau\in S_b}\|_k
+ \le\|(c_\tau)_{\tau\in S_b}\|_2=\per(J^{\circ2})^{1/2}\le P(A).
+\]
 \end{proof}
 
-\subhead{Linked tops}In a terminal \(C\le B^V\) say two tops are linked when one determines the other by an automorphism of \(T\). Because the diagonal \(B\) is present, the automorphism here is actually identity. The relation is an equivalence, invariant under translations, so all classes have the same size \(k\). If \(k>1\), enlarge \eqref{eq:simul} to independent choices of one top per class. H\"older bounds each such sum by the product of the \(k\)-norms of the corresponding lists \((\prod_i J_{i,t i})_{t\in T}\), each bounded by the physical permanent by \eqref{eq:hybrid}. Even a twist would merely permute entries. Thus the only linked case retained is \(a=k=2\). An optional extra input, the all-count quadratic reciprocal square, removes exactly that exception.
+\subhead{Linked tops}In a terminal \(C\le B^V\), put \(r=|V|\). Say two tops are linked when one determines the other by an automorphism of \(T\). Because the diagonal \(B\) is present, the automorphism here is actually identity. The relation is an equivalence, invariant under translations, so all classes have the same size \(k\). If \(k>1\), enlarge \eqref{eq:simul} to independent choices of one top per class. H\"older bounds each such sum by the product of the \(k\)-norms of the corresponding lists \((\prod_i J_{i,t i})_{t\in T}\), each bounded by the physical permanent by \eqref{eq:hybrid}. Even a twist would merely permute entries. This disposes of every nontrivial linked class.
 
 \subhead{No linked tops}
 
@@ -341,7 +360,7 @@ Let \(N_i\) be the axis of coordinate \(i\) in \(C\), a normal subgroup of \(B\)
 For \(r=1\) there is no need for this argument. If \(F\) is cyclic, elementary abelian of exponent two and rank at most three, or \(S_3\), Lemma~\ref{lem:small} now gives trace dominance on every such preimage from the result for \(B\) and its proper subgroup preimages. The latter have smaller pair \eqref{eq:order}.
 
 \subsection{Descent through abelian normal factors}\label{sec:layers}
-We assume trace dominance at all smaller pairs in \eqref{eq:order} and for \(B\) itself. For a quotient \(S_3\times C_2\), the additional involution could anticommute projectively with a reflection. We first arrange genuine extensions on both sides of each cut.
+For Lemma~\ref{lem:layers} keep the standing hypotheses of \sref{sec:links}. In particular \(B\) is transitive, \(p:B\to T\) has kernel \(D\), \(T=A_b,S_b\) with \(b\ge5\), \(P_B=B^{(\infty)}\), and \(F=B/P_B\). Assume \(\Ddom(B)\) and trace dominance for every group whose orbit images all have smaller pairs in \eqref{eq:order}, without restriction on the number of orbits. Here \(r\) is any positive length. For a quotient \(S_3\times C_2\), the additional involution could anticommute projectively with a reflection. We first arrange genuine extensions on both sides of each cut.
 
 \begin{lemma}[Abelian layers]\label{lem:layers} Put \(K=P_B\cap D\). Suppose \(K\) has a series \(1=K_0\le\cdots\le K_m=K\) of \(B\)-normal subgroups with abelian factors such that
 \begin{equation}\label{eq:layer}
@@ -393,7 +412,7 @@ If \(S_a^b\le B\), then \(B=S_a\wr T\). A character trivial on the base gives
 \end{equation}
 Indeed the bijections sum independently. \(G^+\) is the Gram of the symmetrized packet tensors multiplied by \(\sqrt{a!}\) on each vector. The action of \(T\) is smaller, so the signed packet inequality suffices. No modulus comparison is needed at this step.
 
-For \(a\ge5\) the remaining single-copy branch has \(N=A_a^b\le D\). Restriction to \(N\) is homogeneous, with a tuple of alternating irreducibles. Transitivity makes these all of one symmetric conjugacy type. Recall the index-two rule. A symmetric diagram and its distinct transpose give the same irreducible on the alternating group and are the two extensions. A self-transpose diagram restricts to two inequivalent halves exchanged by odd conjugation. This follows from the sign twist and Frobenius reciprocity for the index-two restriction, using the inertia description in \sref{sec:binary}. All alternating types occur by induction.
+For \(a\ge5\) the remaining single-copy branch has \(N=A_a^b\le D\). Restriction to \(N\) is homogeneous, with a tuple of alternating irreducibles. Transitivity makes these all of one symmetric conjugacy type. Recall the index-two rule and the sign twist by transpose \cite[Chapters 2--3]{Sagan2001}. A symmetric diagram and its distinct transpose give the same irreducible on the alternating group and are the two extensions. A self-transpose diagram restricts to two inequivalent halves exchanged by odd conjugation. This follows from the sign twist and Frobenius reciprocity for the index-two restriction, using the inertia description in \sref{sec:binary}. All alternating types occur by induction.
 
 \subhead{Cycle traces}For a packet character \(\lambda\) of a local group \(L_0\) of dimension \(f\), put
 \[
@@ -423,20 +442,23 @@ for full-sign and even-code groups respectively. Indeed the indicator for even-c
 \subsection{Nonscalar transpose pairs in degrees 13 through 19}\label{sec:colours}
 
 \begin{proposition}\label{prop:colours}
-Assume \textbf{G} and the analytic estimates in \textbf{P}. Let \(13\le n\le19\), and let \(\lambda,\lambda'\) be distinct transpose shapes of size \(n\), neither a row nor a column. For any number of \(n\)-letter packets the matrix with diagonal \(P_i\) and off-diagonal entries \(\max(\ell^\lambda_{ij},\ell^{\lambda'}_{ij})\) has permanent at most the full permanent.
+Assume \textbf{G} and the analytic estimates in \textbf{P}. Let \(13\le n\le19\), and let \(\lambda,\lambda'\) be distinct transpose shapes of size \(n\), neither a row nor a column. For any number of \(n\)-letter packets put \(E_{ii}=P_i\) and \(E_{ij}=\max(\ell^\lambda_{ij},\ell^{\lambda'}_{ij})\) for \(i\ne j\). Then
+\begin{equation}\label{eq:colourbound}
+                         \per E\le P(A).
+\end{equation}
 \end{proposition}
 
 Theorem~25.1(iv) of \cite{PengWu2026Packets} treats degrees five through twelve. We use the estimates in Parts 4--7 of its proof with new parameters. The two essential reductions are to two sets of parameters per degree and then to one real variable, the largest row sum on a minimal violating set. We specify the interval calculation because its role is to prove a uniform statement for unbounded packet count.
 
 \subhead{The frame estimate}
-Normalize roots to unit length. Fix the packet degree \(n\) and set \(C_k=(k!)^2/k^k\). For shape \(\lambda\) with dimension \(f\) by the hook formula and column multiplicities \(m_h\), use
+Normalize roots to unit length. Fix the packet degree \(n\) and set \(C_k=(k!)^2/k^k\). For shape \(\lambda\) with dimension \(f\) by the hook formula \cite[Theorem 3.10.2]{Sagan2001} and column multiplicities \(m_h\), use
 \begin{equation}\label{eq:frame}
  F_\lambda=\frac{n!}{f^2}\min\left\{
  \min_{\text{strip removals}}\prod_{\rm horizontal} k!/k^k
                        \prod_{\rm vertical}1/k!,\
  \prod_{h:m_h>0}\frac{C_{m_h}}{m_h!(h!)^{m_h}}\right\}.
 \end{equation}
-The inner minimum removes nonempty horizontal or vertical strips until empty. Horizontal removals are exactly interlacings \(\lambda_i\ge u_i\ge\lambda_{i+1}\), and vertical ones transpose this rule. These are the two squared Hilbert--Schmidt frame bounds in \textbf{P}. The first uses the signed or trivial induced subdivision module containing the diagram by Pieri and compression, the second induction from the column antisymmetrizer together with permutations of equal-height columns. For a split component compression and halving \(f\) cost at most \(4F_\lambda\). For each self-transpose shape from 6 to 19 the script checks \(4F_\lambda\le1\). The unit-frame conclusion of \textbf{P} then applies because \(\ell\le W\).
+The inner minimum removes nonempty horizontal or vertical strips until empty, as in the Pieri rule \cite[Chapter 4]{Sagan2001}. Horizontal removals are exactly interlacings \(\lambda_i\ge u_i\ge\lambda_{i+1}\), and vertical ones transpose this rule. These are the two squared Hilbert--Schmidt frame bounds in \textbf{P}. The first uses the signed or trivial induced subdivision module containing the diagram by Pieri and compression, the second induction from the column antisymmetrizer together with permutations of equal-height columns. For a split component compression and halving \(f\) cost at most \(4F_\lambda\). For each self-transpose shape from 6 to 19 the script checks \(4F_\lambda\le1\). The unit-frame conclusion of \textbf{P} then applies because \(\ell\le W\).
 
 For a nonscalar distinct pair take \(F=\max(F_\lambda,F_{\lambda'})\) and \(t_{ij}=\max(\ell^\lambda_{ij},\ell^{\lambda'}_{ij})/\sqrt{P_iP_j}\) with \(t_{ii}=0\). Write \(w=W/\sqrt{P_iP_j}\) on an edge and \(R_S=P(A[S])/\prod_{i\in S}P_i\) on sets of packets. The inputs are
 \begin{equation}\label{eq:starinput}
@@ -446,7 +468,7 @@ For a nonscalar distinct pair take \(F=\max(F_\lambda,F_{\lambda'})\) and \(t_{i
   R_{ij}&\ge\max(1+n t_{ij}^2/q,\ J_n t_{ij}^2/q).
  \end{aligned}
 \end{equation}
-Use \(q=1\) except for the standard pair where \cite[Section~25, Part~4]{PengWu2026Packets} gives \(\max((n^2-4)/(4(n-1)^2),n/(n-1)^2)\). The first pair lower bound is the matching estimate. The second uses the reciprocal bound of \cite[Section~11, Part~1]{PengWu2026Packets} on \(W\) with \(J_n\) below. Thus it must be divided by \(q\) in \eqref{eq:starinput}. The frame follows by scaling the columns of the cross matrix and transposing. Taking maxima preserves both inequalities. In each nonstandard class the checker compares every value in \eqref{eq:frame} to the maximum for \((n-2,2)\) and its transpose. The two parameter choices below therefore suffice.
+Use \(q=1\) except for the standard pair where \cite[Section~25, Part~4]{PengWu2026Packets} gives \(\max((n^2-4)/(4(n-1)^2),n/(n-1)^2)\). The first pair lower bound is the matching estimate. The second uses the reciprocal bound of \cite[Section~11, Part~1]{PengWu2026Packets} on \(W\). More precisely the list headed \emph{Pair constants used here} in that part gives \(J_{13},\ldots,J_{19}=37,47,60,76,96,120,152\), respectively, as exact integers. Thus it must be divided by \(q\) in \eqref{eq:starinput}. The frame follows by scaling the columns of the cross matrix and transposing. Taking maxima preserves both inequalities. In each nonstandard class the checker compares every value in \eqref{eq:frame} to the maximum for \((n-2,2)\) and its transpose. The two parameter choices below therefore suffice.
 
 \begin{table}[htbp]
 \centering\small
@@ -469,10 +491,10 @@ Total &885& &111&144\\
 \end{table}
 
 \subhead{Passage to the largest row}
-To prove Proposition~\ref{prop:colours}, suppose the comparison fails and choose an inclusion-minimal violating packet set. Put \(Z=\per(I+t)>R\), where \(R\) denotes the full normalized permanent in this subsection and \(Z_{-S}\) the corresponding permanent of \(I+t\) after deleting \(S\). Then \(R_S< Z/Z_{-S}\) by \eqref{eq:cut} and minimality, with empty complement allowed. Let \(r\) be the maximum row sum, \(h\ge r\), \(z\) an entry cap and \(e\) a squared-row-sum cap (sum of the squares). Start at \(z=\min(h,\sqrt q), e=hz\). All interval endpoints are included. The letter \(D\) in the next estimates denotes a bound on the ratio for deleting one vertex.
+To prove Proposition~\ref{prop:colours}, suppose the comparison fails and choose an inclusion-minimal violating packet set. Put \(Z=\per(I+t)>R\), where \(R\) denotes the full normalized permanent in this subsection and \(Z_{-S}\) the corresponding permanent of \(I+t\) after deleting \(S\). Here \(Z\) is local to this proof. For \(\varnothing\ne S\) we have \(R_S< Z/Z_{-S}\) by \eqref{eq:cut} and minimality, with empty complement allowed. Let \(r\) be the maximum row sum, \(h\ge r\), \(z\) an entry cap and \(e\) a squared-row-sum cap (sum of the squares). Start at \(z=\min(h,\sqrt q), e=hz\). All interval endpoints are included. The letter \(D\) in the next estimates denotes a bound on the ratio for deleting one vertex.
 
 \subhead{Deletion}
-For a remaining row of mass at most \(x\le h\), fill a vector \(v\) with \(\lfloor x/z\rfloor\) copies of \(z\) and the remainder, omitting zeros. Replace the current energy cap \(e'\) by its minimum with \(\sum v_i^2\). The one-vertex deletion ratio in \cite[Section~25, Eqs.~8--9]{PengWu2026Packets} is bounded by
+An empty row has deletion ratio one. For a nonzero remaining row of mass at most \(x\le h\), take \(z>0\) and fill a vector \(v\) with \(\lfloor x/z\rfloor\) copies of \(z\) and the remainder, omitting zeros. Replace the current energy cap \(e'\) by its minimum with \(\sum v_i^2\). The one-vertex deletion ratio in \cite[Section~25, Eqs.~8--9]{PengWu2026Packets} is bounded by
 \[
  D(x)=1+\min\left\{\frac{x^2+e'}{2},\
  \frac12\sum_i v_i\bigl(v_i+\sqrt{v_i^2+(x-v_i)^2}\bigr)\right\}.
@@ -494,7 +516,7 @@ With \(k\le K(z)\) the first sufficient test is \(\log(1+4ke)\ge4e\sum_{j\ge0}2h
  \frac{k(1+u(3d-d_i))}{(1+u(d+d_i))(1+2ud)},\qquad
  \frac{2u}{1-uh+u e_i/h+u^2e_i}.
 \]
-To the first integral add \((\underline K(\sqrt{a})-k)_+/(1+2\underline K(0)e)^2\) for upper energy-bin endpoint \(a\), where \(\underline K\) denotes the downward-rounded function and \(k=\underline K(z)\). Each edge at this vertex is at most \(\sqrt a\), so its coefficient can be raised by the mean of its two endpoint increments. The denominator bounds the cost of two sequential vacancy tests in the matching sum. These bounds come from matching activities and the return-walk bound in P. The first integrand decreases in time and both \(d_i,d\) on \(d_i\le d\), the second increases in time and decreases in \(e_i\). Thus comparing their right-endpoint sums at 128 steps using respectively the upper and lower energy endpoints in 24 bins suffices.
+To the first integral add \((\underline K(\sqrt{a})-k)_+/(1+2\underline K(0)e)^2\) for upper energy-bin endpoint \(a\), where \(\underline K\) denotes the downward-rounded function and \(k=\underline K(z)\). Each edge at this vertex is at most \(\sqrt a\), so its coefficient can be raised by the mean of its two endpoint increments. Use only these chosen rounded activities. Interpolate the coefficients from \(k\) to the averages of the two chosen endpoint coefficients. Throughout this interpolation each coefficient is at most \(\underline K(0)\), so the incident activity sum at either endpoint is at most \(2\underline K(0)e\). The probability of vacancy at the first endpoint and the conditional probability at the second after deletion are each at least \((1+2\underline K(0)e)^{-1}\) by the matching recursion. Their product bounds the derivative of the log matching sum from below. This explains the denominator even though rounding in \(\underline K\) is downward. These bounds come from matching activities and the return-walk bound in P. The first integrand decreases in time and both \(d_i,d\) on \(d_i\le d\), the second increases in time and decreases in \(e_i\). Thus comparing their right-endpoint sums at 128 steps using respectively the upper and lower energy endpoints in 24 bins suffices.
 \subhead{Star lower bounds} For a center with matrix \(M=XX^*\) and \(k\ge2\) leaves, set \(m=k+1,\ d=m+1,\ v=\tr M^2/n\in[1,n]\). By \cite[Section~25, Eqs.~14--15]{PengWu2026Packets} one has \(\log R_{\rm star}\ge A_k+2\sum_{i\le k}\log t_i\), with
 \[
  \begin{aligned}
@@ -515,11 +537,17 @@ add
                  \frac{nd(1-1/d)^2(v-1)}{2(n+1)(1+2l/3)}.
 \]
 To see the dimension independence, let \(T=\sum s(x_i)|\xi_i|^2\) for the eigenvalues of \(M\) on a padded \(n\)-plane and uniform complex spherical \(\xi\), and set \(U=T/d-1\). The numbers \(s(x_i)/d-1\) have absolute values at least \((1-1/d)|x_i-1|\), maximum at most \(\sqrt{(n-1)(v-1)}\), and mean between zero and \(\min(1,v-1)/d\) since \((1-(d-1)x)_+\le(1-x)^2\). The squared coordinates have simplex moments \((n-1)!\prod j_i!/(n-1+\sum j_i)!\) by normalizing independent exponentials. Thus \(\mathbb E U^2\ge(1-1/d)^2(v-1)/(n+1)\). Centering, the variance is population variance divided by \(n+1\) and the third central moment twice its population counterpart divided by \((n+1)(n+2)\). Bounding the population third central moment by the largest positive deviation times the variance gives \(\mathbb E U^3\le l\mathbb E U^2\). Apply Jensen to \(U-\log(1+U)=U^2\int_0^1 t/(1+tU)\,dt\) with the \(U^2\)-weighted law and density \(2t\). This yields the displayed improvement to the linearization of the star bound, also when the variance vanishes. No radial improvement is used.
-\subhead{Prefix sums and the tail} Sort row entries decreasingly. Its first log is at most \(\log z\). The log prefix of length \(k\ge2\) is at most \(((k+1)\log D(h)-A_k)/2\), the preceding mean times \(k\), and \((k/2)\log(e/k)\). For \(k\le9\), if a proposed log bound \(g\) is exceeded, removed mass is at least \(k\exp(g/k)\). Delete the center last with this reduction of its mass, retaining the proposed bound only if the new inequality implies it. Zero entries cause no problem by a limit.
+\subhead{Prefix sums and the tail} Sort row entries decreasingly. Its first log is at most \(\log z\). The log prefix of length \(k\ge2\) is at most \(((k+1)\log D(h)-A_k)/2\), the preceding mean times \(k\), and \((k/2)\log(e/k)\). For \(k\le9\), if a proposed log bound \(g\) is exceeded, removed mass is at least \(k\exp(g/k)\). Delete the center last with this reduction of its mass, retaining the proposed bound only if the new inequality implies it. Beyond the support interpret the log prefix as \(-\infty\), by a limit.
 
-The least concave majorant of these bounds including the origin through \(N=64\) has slopes weakly majorizing the log entries. The sum of positive parts above any threshold is the maximum prefix excess. Integrating it against the second derivative of the exponential bounds both sums of entries and sums of squares by the corresponding exponentials of slopes. From the Gaussian trial on the leaves alone in \cite[Section~25, Part~7]{PengWu2026Packets}, \(t_j^2\le D(h)F(97/(20j))^n\), using \(1+\gamma<\log(97/20)\) by the midpoint harmonic bound at 64. Here \(\gamma\le H_{64}-\log(64+1/2)\) follows by integrating \(1/x\) on successive unit intervals centered at the integers beyond 64. With right side \(T_2\) at \(j=N\), integration bounds the mass and energy past \(N\) by \(2N\sqrt{T_2}/(n-2)\) and \(NT_2/(n-1)\). The smaller energy bound applies at every center, hence can be fed back. Integrating the minimum of one and the mass bound for all indices gives \(r\le97n[F(1+r^2)]^{1/n}/(20(n-2))\). The verifier checks strict reverse at \(32n\), which persists by monotonicity.
+The least concave majorant of these bounds including the origin through \(N=64\) has slopes weakly majorizing the log entries. The sum of positive parts above any threshold is the maximum prefix excess. Integrating it against the second derivative of the exponential bounds both sums of entries and sums of squares by the corresponding exponentials of slopes. Write \(L_j\) for the first \(j\) leaves, with the center excluded. The Gaussian trial in \cite[Section~25, Part~7]{PengWu2026Packets} uses covariance \(I+jM\), at relative entropy cost \(jn-\log\det(I+jM)\le jn\). In our normalization its leaf bound and the deletion estimate give
+\begin{equation}\label{eq:leaf}
+ \left(\frac{j}{\exp(1+\gamma)}\right)^{nj}
+ \frac{\prod_{i=1}^j t_i^2}{F^j}
+ \le R_{L_j}=\frac{P(A[L_j])}{\prod_{i\in L_j}P_i}\le D(h)^j .
+\end{equation}
+Here \(A[L_j]\) retains all letters in the indicated packets. Indeed each squared Gaussian linear form contributes its log variance minus \(\gamma\) in expectation. Bound the variance below by \(j y^*My\), then apply \eqref{eq:starinput} at each leaf. Since \(t_i\ge t_j\) for \(i\le j\), this gives \(t_j^2\le D(h)F(97/(20j))^n\), using \(1+\gamma<\log(97/20)\) by the midpoint harmonic bound at 64. Here \(\gamma\le H_{64}-\log(64+1/2)\) follows by integrating \(1/x\) on successive unit intervals centered at the integers beyond 64. With right side \(T_2\) at \(j=N\), integration bounds the mass and energy past \(N\) by \(2N\sqrt{T_2}/(n-2)\) and \(NT_2/(n-1)\). The smaller energy bound applies at every center, hence can be fed back. Integrating the minimum of one and the mass bound for all indices gives \(r\le97n[F(1+r^2)]^{1/n}/(20(n-2))\). The verifier checks strict reverse at \(32n\), which persists by monotonicity.
 
-\subhead{Outward rounding and termination}Bisect \([0,32n]\). On each interval use its upper endpoint for \(h\). The calculation first refines the entry cap up to nine times, then makes at most four passes through the small-row, prefix and tail estimates. A reduced energy cap is valid at every center, so it can be used in the next pass. An interval closes only by a small-row test or a mass bound strictly below its left endpoint. All 255 final intervals pass.
+\subhead{Outward rounding and termination}The fixed-point ceiling of \(q\) relaxes the first comparison in \eqref{eq:starinput} and the corresponding \(n/q\) bound. The coefficient \(J_n/q\) is floored separately from the exact rational. For \(h>0.9\) the locality comparison is skipped, losing only a sufficient test. Bisect \([0,32n]\). On each interval use its upper endpoint for \(h\). The calculation first refines the entry cap up to nine times, then makes at most four passes through the small-row, prefix and tail estimates. A reduced energy cap is valid at every center, so it can be used in the next pass. An interval closes only by a small-row test or a mass bound strictly below its left endpoint. All 255 final intervals pass.
 
 The fixed-point denominator \(I=2^{36}\) uses floors and ceilings by integer division and square roots by integer square root. Logarithms reduce to \([1,2]\) and sum the lower series \(2\sum_{j=1,3,\ldots,31}u^j/j,\ u=(x-1)/(x+1)\le1/3\). The truncation error is bounded by \(2(1/3)^{33}/(33(1-1/9))\). In units of \(1/I\) the initial \(u\) error is below one, the squared multiplier error below two, and each next power error below \(1+2/3+2/9<2\) by induction. Sixteen term divisions and doubling therefore cost less than 128 units including the tail. This explains the correction on negative powers of two. Reciprocal arguments give upper logs. For \(x\ge0\) the exponential bounds use \( (1-x/2^{18})^{2^{18}}\le e^{-x}\le (1+x/2^{18})^{-2^{18}}\), with a positive base in the lower trial, otherwise the trivial lower bound zero. All squarings round outwards. The bisection choices are merely proposals, with only one-sided inequalities used for acceptance. The 111 standard and 144 other intervals in Table~\ref{tab:pairs} exhaust the possible row sums in all fourteen calculations. This rules out the minimal violation and proves Proposition~\ref{prop:colours}.
 
@@ -532,11 +560,12 @@ For \(a\in\{2,3,4\}\) and \(b\ge8\), require
 \begin{equation}\label{eq:p3}
  \per G^+\le P(A).
 \end{equation}
-This is the trivial character of \(S_a\wr S_b\). The other counts or degrees used in the proof follow from \textbf{P}. For pairs the comparison over all counts also implies the unquantified square inequality. Place roots with Grams \(X,\bar X\) in two orthogonal layers, pairing equal labels. The two permanents are then \(\per(X\circ\bar X)\) and \(P(X)^2\). Theorem~\ref{thm:square} gives this consequence independently.
+This is Marcus's block-permanent conjecture in the indicated sizes \cite{MarcusMinc1965,CheonWanless2005,Tubbenhauer2026}. The left side is the sum for the trivial character of \(S_a\wr S_b\). The other counts or degrees used in the proof follow from \textbf{P}. For pairs the comparison over all counts also implies the unquantified square inequality. Place roots with Grams \(X,\bar X\) in two orthogonal layers, pairing equal labels. The two permanents are then \(\per(X\circ\bar X)\) and \(P(X)^2\). Theorem~\ref{thm:square} gives this consequence independently.
 
 \subhead{P4a. Determinant packets}
-Require \(\per G^-\le P(A)\) when \(a=2,5\) and \(b\ge6\), or \(a=3,4\) and \(b\ge5\). This is the character of \(S_a\wr S_b\) given by the product of the base signs with trivial top. At the omitted smaller counts use \sref{sec:tower} or the degree-five scalar estimate. More generally when \(A_a^b\le D\) and the character kills \(A_a^b\), the full and even codes are covered by \eqref{eq:even} and \eqref{eq:inflated}. For the zero or constant code, \eqref{eq:codeavg} can mix permanent and determinant choices.
+Require \(\per G^-\le P(A)\) when \(a=2,5\) and \(b\ge6\), or \(a=3,4\) and \(b\ge5\). This is the character of \(S_a\wr S_b\) given by the product of the base signs with trivial top. At the omitted smaller counts use \sref{sec:tower} or the degree-five scalar estimate. For the more general application first discard characters induced from proper subgroups as in \sref{sec:single}. When \(A_a^b\le D\) and the character kills \(A_a^b\), its restriction to the abelian base quotient now has a single invariant weight. Under this hypothesis the full and even codes are covered by \eqref{eq:even} and \eqref{eq:inflated}. The signed permutation representation of \(C_2^b\rtimes S_b\) on \(\mathbb C^b\), for example, has the distinct coordinate weights. It is induced from the stabilizer of one coordinate line and was excluded at the first step. For the zero or constant code, \eqref{eq:codeavg} can mix permanent and determinant choices.
 
+\Needspace{32\baselineskip}
 \subhead{P4b. Single-copy coset sums}
 Let \(T=A_b\) or \(S_b\), let \(L\) be the actual image of a block stabilizer on its block, and let \(D\) be the actual block kernel. Use all transitive actions in the following table, including nonsplit extensions.
 
@@ -559,7 +588,7 @@ An explicit finite parametrization at each \((a,b)\) is to take every subgroup \
 Apply the following exclusions.
 \begin{itemize}
 \item Omit a group if any block system is covered in \sref{sec:tower}, including the solvable cases and the capacity criterion. Omit characters induced from proper subgroups and those whose support generates a proper subgroup. Require homogeneous restriction on each normal subgroup as in \sref{sec:single}.
-\item When \(A_a^b\le D\) omit characters trivial there for full or even codes, by P3 and P4a. For the full \(S_4\) base omit the common types \((3,1)\) and \((2,2)\) by the fixed-character estimate in \textbf{P}, with actual fixed-point trace. Transposing \((3,1)\) alone would give no estimate for \((2,1,1)\).
+\item After the preceding exclusions, when \(A_a^b\le D\) omit characters trivial there for full or even codes, by P3 and P4a. For the full \(S_4\) base omit the common types \((3,1)\) and \((2,2)\) by the fixed-character estimate in \textbf{P}, with actual fixed-point trace. Transposing \((3,1)\) alone would give no estimate for \((2,1,1)\).
 \item Pointwise one may omit inputs satisfying \(\sum_{t\in T}\prod_i H_{i,t i}\le P(A)\) by \eqref{eq:simul}. Any more specialized bound must apply to the actual matrices and characters concerned.
 \end{itemize}
 For every remaining case, require
@@ -571,22 +600,16 @@ For every remaining case, require
 \end{equation}
 The identity term is real by positivity on \(D\). The lift merely orders the same coset. Thus the signed sum is compared with precisely the amount remaining after the kernel contribution.
 
-\subhead{P4c. Powers on specified inputs}
-Use \(B\) from either of the following two families, without the single-character exclusions. Omit systems already covered for all copies in \sref{sec:tower}.
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item \(a=2\), \(b\ge6\), \(T=A_b,S_b\), with full or even code. Retain only linked classes of size two.
-\item \(a=4\), \(b\ge5\), \(T=A_b,S_b\), with the local choices and inner-pair conditions in the four-letter rows of P4b. Require no linked tops and \eqref{eq:unlinked}. Exclude \(F=B/P_B\) cyclic, elementary abelian of order at most eight in characteristic two, or \(S_3\). Also exclude groups satisfying the hypotheses of Lemma~\ref{lem:layers}.
-\end{enumerate}
+\newpage
+\subhead{P4c. Unlinked powers of four-letter actions}
+Use \(a=4\), \(b\ge5\), \(T=A_b,S_b\), with the local choices and inner-pair conditions in the four-letter rows of P4b, without the single-character exclusions. Omit systems already covered for all copies in \sref{sec:tower}. Require no linked tops and \eqref{eq:unlinked}. Exclude \(F=B/P_B\) cyclic, elementary abelian of order at most eight in characteristic two, or \(S_3\). Also exclude groups satisfying the hypotheses of Lemma~\ref{lem:layers}.
+
 Take \(r=2^s\), \(s\ge1\). Starting with \(B\), perform \(s\) doublings \(D_0\mapsto D_0\times_{D_0/N}D_0\) using a normal subgroup \(N\) invariant under all previous translations at every step. Write \(C\le B^{\F_2^s}\) for the result. Let \(\sigma\in\Irr(C)\) and let \(Y\) be the orthogonal sum of copies of an arbitrary single \(ab\)-letter Gram \(X\), conjugated at the odd indices. With \(G,\tau\) defined in \eqref{eq:amp}, require
 \begin{equation}\label{eq:amptest}
  L(G,\tau,Y^{\oplus q})\le P(X)^{rq}
  \qquad(q=2^h,\ h\ge0).
 \end{equation}
 By \eqref{eq:ratio} and replacement of \(X\) by \(\bar X\), this is equivalent to \(L(C,\sigma,Y)\le P(X)^r\) for every \(X\). The form \eqref{eq:amptest} uses only transitive actions. Their visible top on the large copies may be solvable, but its kernel has the old orbit degree. Returning to that kernel would not decrease \eqref{eq:order}.
-
-\begin{remark}
-The additional hypothesis \(\per(W^{\circ2})\le P(A)^2\) for all quadratic packets would remove the first row of P4c by the argument of Lemma~\ref{lem:hybrid}. We do not assume this comparison.
-\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:local}]
 The two packet tests are character sums by direct expansion. The coset test \eqref{eq:signed} is a rearrangement of a character inequality, and \eqref{eq:amptest} follows from dimension averaging. This proves necessity.
@@ -595,16 +618,92 @@ Conversely suppose all four tests hold and choose a violation minimizing \eqref{
 
 First establish \(\Ddom(B)\) for one copy. Proper subgroups have smaller pair. The character analysis of \sref{sec:single} and Proposition~\ref{prop:colours} handle the nonscalar types in local degrees at least five. Scalar types there are covered by the scalar maximum, \eqref{eq:even}, or the five-letter row of P4b. The binary case uses P3 and P4a in \eqref{eq:even}. In degrees three and four the exclusions in P4b have already been justified by the single-copy reductions, including the inner-pair calculation of \sref{sec:d8}. Thus \eqref{eq:signed} gives the remaining character inequalities.
 
-For more than one copy use \sref{sec:links}. A nontrivial linked class is covered by \eqref{eq:hybrid} unless \(a=2\) and its size is two. In the latter case use P4c(i). With no links, \eqref{eq:unlinked} holds. Lemma~\ref{lem:small} applies in degrees two and at least five since the solvable quotient embeds in \(C_2^2\). In degree three the same lemma and the descent of \sref{sec:layers} suffice. In degree four apply the small quotient and abelian-layer criteria and the restriction of \sref{sec:d8}. What remains is exactly P4c(ii). In either retained family, \eqref{eq:ratio} turns the violation into a contradiction to \eqref{eq:amptest}. This proves sufficiency.
+For more than one copy use \sref{sec:links}. Every nontrivial linked class is covered by \eqref{eq:hybrid}. With no links, \eqref{eq:unlinked} holds. Lemma~\ref{lem:small} applies in degrees two and at least five since the solvable quotient embeds in \(C_2^2\). In degree three the same lemma and the descent of \sref{sec:layers} suffice. In degree four apply the small quotient and abelian-layer criteria and the restriction of \sref{sec:d8}. What remains is exactly P4c. For this family, \eqref{eq:ratio} turns the violation into a contradiction to \eqref{eq:amptest}. This proves sufficiency.
 \end{proof}
 
 The unrestricted reciprocal comparisons in degrees two through four together with the scalar maximum in degree five would also suffice, by \eqref{eq:simul} and \eqref{eq:codeavg}. We have proved necessity only for the stated signed and amplified tests.
 
-\subsection{Verification scope}\label{sec:verification}
-The standalone program \texttt{verify.py} uses integer and rational arithmetic. It checks the 16,384 intervals for Theorem~\ref{thm:square}, the order-four polynomial identities and positive pivots, the spectra of Table~\ref{tab:spectral}, and both evaluations of the nine-point contraction. It also checks specific quotient examples and finite group calculations, including the two orientations of a cyclic example, a two-step doubling, the sections of \(S_3\times C_2\), the simultaneous-flip commutators, and the change of the base test between \(b=98\) and \(99\). For \sref{sec:korbit} it checks the balanced binary tree nilpotency-class witnesses, dual-code annihilator and Fourier-cube identities, the order-18 and order-108 parity examples, the 239-interval scalar cover, and the exact spectral annihilators. For the local-degree reduction it checks representative data, finite order and grid comparisons, shape enumeration, frame bounds, and the 255 intervals in Table~\ref{tab:pairs}.
+\begin{corollary}[Eliminating the power test]\label{cor:nopower}
+Assume also the comparison results of \sref{sec:solinputs}. In Theorem~\ref{thm:local} one may omit P4c. In Corollary~\ref{cor:three} it suffices to test P3 and the three- and four-letter cases of P4b.
+\end{corollary}
+\begin{proof}
+Repeat the minimal-pair argument through the single-copy conclusion. A local action of \(B\) on a nonempty invariant subset is either \(B\) on the whole set or has all orbit pairs strictly smaller. Indeed a proper subgroup has smaller order, and restricting to a smaller set decreases the degree. Thus the induction and the single-copy conclusion supply every local hypothesis of Theorem~\ref{thm:solcouple}. In the unlinked case \eqref{eq:unlinked} puts \(P_B\) in every coordinate axis of \(C\), so every coupling quotient is solvable. The theorem gives \(\Ddom(C)\) directly. Linked classes were already removed by \eqref{eq:hybrid}. Necessity is unchanged.
+\end{proof}
 
-All 257 distinct named negative controls are rejected. The syntax-tree audit finds no floating-point or complex literals, ordinary division operators, or assertion statements. Four execution modes give identical canonical JSON, 33,841 bytes including the final newline. Its SHA-256 digest is
+\subsection{Verification scope}\label{sec:verification}
+The standalone program \texttt{verify.py} checks finite statements with integer and rational arithmetic. We give the targets separately because several computations involve the same functions at different exponents. The analytic reductions, the representation theory and the inductions are proofs in the text. The cited companion comparisons and the catalogue classification remain external inputs.
+
+\subhead{Quantitative square}
+Use \(r=x^2/(1+x)\) and \(g\) of \sref{ch:s2}. For the admissible rows in \sref{ch:s4}, write \(\mathcal G\) for the sum in \eqref{ch:10} on a marked row and zero otherwise. The scalar target for \eqref{eq:sharp} is
+\begin{equation}\label{eq:checksharp}
+ .97g(r)-m\log r-\tfrac12 h(m)+C(m,\theta)+.34z+\mathcal G>0 .
+\end{equation}
+The program constructs the envelope from 25,600 intervals in \(2/3\le x\le9\). The mass and prediction calculation has 1,132 terminal boxes including discards, maximum depth 19 and minimum certified slack \(6860380/10^{14}\) on the accepted boxes. The small-mass endpoint is checked separately. The tails are analytic. For the exponent obstructions it evaluates the two polynomial norms and the diagonal product at order 22 using \eqref{ch:34}, checking
+\[
+ P^{1121}D^{879}< Z^{1000}\le P^{1122}D^{878}.
+\]
+At order 34,560 it bounds the log gap in \eqref{ch:33} from below by more than 68.
+
+\subhead{Two independent scalar comparisons}
+The following auxiliary checks are unnecessary for \eqref{eq:checksharp} and for the operator tree. Write \(\lambda=21/20,\ \alpha=r/(r+\lambda),\ s=5007/5000\), and put
+\[
+ U(r)=h(\alpha^2)/2+\alpha^2\log r,\qquad K(r)=13/140+\tfrac12\log(1+9r^2/20).
+\]
+The comparison for the weaker diagonal gain \(1/250\), corresponding to \(Z^{250}\le P^{499}D\), uses 16,384 intervals of width \(1/2048\) in \(1\le x\le9\). Its precise scalar target is
+\begin{equation}\label{eq:weakcheck}
+ \tfrac{499}{500}g(r)>s^2
+ \begin{cases}
+ U(r),&r<\lambda,\\
+ \max\{U(\lambda),K(r/s)\},&\lambda\le r<s\lambda,\\
+ K(r/s),&r\ge s\lambda .
+ \end{cases}
+\end{equation}
+The unscaled comparison for \(Z\le P^2\) uses 239 intervals in \(1\le x\le32\) with maximum depth 13. Put \(\beta=1/(x(1+x))\) and
+\[
+ g_-(x)=2\left[\log x-\frac{28861}{50000}+
+ \sum_{j=1}^{8}\frac{(-1)^{j+1}(x+1/j)\beta^j}{j!}
+ -\frac{x-\log(1+x)}{1+r}\right].
+\]
+On each interval \([u,v]\) the checked comparison uses the left endpoint on the left and the maximum of the applicable right endpoints on the right,
+\begin{equation}\label{eq:plaincheck}
+ g_-(u)>
+ \begin{cases}
+ \alpha^2(11/20+5\alpha/4),& r\le\lambda,\\
+ K(r),& r\ge\lambda,
+ \end{cases}\qquad x\in[u,v].
+\end{equation}
+Both bounds are tested at the join. These are scalar checks only.
+
+\subhead{Two different packet estimates}
+For \eqref{eq:recip}, Appendix~\ref{app:square} covers \(2\le n=a\le49\) by 416 intervals, 33 at size two, with 1,223 iterations on the final intervals. For an interval with lower endpoint \(l\), the joint deletion estimate \eqref{rec:25} leads to the test in \sref{rec:s10},
+\[
+ U\le (1+nl)^2\quad(n=2),\qquad
+ U\le \max\{1+nl,\exp(n/5)l\}^2\quad(n\ge3),
+\]
+unless the interval has already been excluded by inconsistent caps. The argument for \(n\ge50\) is analytic. Separately, Appendix~\ref{app:gain} checks \eqref{gain:29} for 68 individual degrees \(4\le a\le71\), with 64 integration steps. For \(a\ge72\) it uses analytic estimates. The resulting target \eqref{gain:16} is
+\[
+ \per(W^{\circ2})\le C^2R^\eta,\qquad C=\prod_iP_i,\quad R=P(A)/C,
+ \quad \eta=\begin{cases}9/5&5\le a\le11,\\19/10&a=4\ \text{or}\ a\ge12.\end{cases}
+\]
+
+\subhead{Regular operators}
+The program verifies coefficients in \eqref{eq:sosid} and positive pivots for \(80+149\) rational blocks in the two regions for \(S_4\). It checks the spectra of Table~\ref{tab:spectral} and the two evaluations of \(R_4\) in \eqref{eq:ninebound}. The numerical content of that lower bound is the contraction, without a claim that it is a largest eigenvalue. For Theorem~\ref{thm:polygons} the targets at both angular endpoints are
+\[
+ 2T_{00}-T_{k l}\ge0,\qquad
+ 2T_{00}-dL-10752a^4b^4\ge0\quad(d=1,(ab)^4),
+\]
+where the two row bounds replace the trace test for the exceptional \(n=8,\ k=l=2\) block. The 66 polynomial comparisons consist of 24 on 181 terminal rectangles for seven letters and 42 on 309 for eight. Extending them to all angles uses the phase calculation in the proof.
+
+\subhead{Group and sample calculations}
+The finite checks include the two orientations of the cyclic example, a two-step doubling, sections of \(S_3\times C_m\) in the examples, simultaneous flips, the change of the base test from \(b=98\) to 99, the nilpotency witnesses for balanced trees, dual-code and Fourier identities, the parity examples of orders 18 and 108, and spectral annihilators. In one real calculation the array uses \(f(hg^{-1})\). Inverting both labels of \(f(g^{-1}h)\) and using \(f(u^{-1})=f(u)\) on that input gives this convention. For complex data the order matters. For example take a Hermitian matrix of order three with diagonal 5 and upper entries \(A_{12}=1,\ A_{13}=i,\ A_{23}=2\). It is positive definite by strict diagonal dominance. With \(g=(12),h=(123)\), \(f_A(g^{-1}h)=20\) and \(f_A(hg^{-1})=5\), while \(f_A(h)=-2i\). This hand calculation distinguishes the conventions.
+
+The cubic samples give 21 distinct Grams in 80 trials. The entropy samples give 16 distinct normalized laws in 60 trials. The matched-tensor tests use integer upper bounds on squared norms on bounded samples. For solvable couplings the program checks examples for the six quotients of \sref{sol:s12}, translation and cocycle calculations, and 40 packet and 20 affine samples including \eqref{sol:6}. The 91 named rejections in this component test selected alternatives to these calculations. The visible-action argument and the conclusion for arbitrary numbers of parts are analytic and group-theoretic.
+
+\subhead{Local degrees}
+Tables~\ref{tab:nat}--\ref{tab:cat1} cover 249 supplied catalogue entries, with 61 natural actions handled by formulas and 188 further representatives. Checks on these data, finite order bounds and grid calculations do not establish completeness, pairwise inequivalence or the correspondence with PrimGrp 5.0.0 identifiers. Those identifications and completeness are imported. For \eqref{eq:colourbound} the program enumerates 885 transpose pairs, compares \eqref{eq:frame} and closes 255 intervals (111 standard and 144 other) as in Table~\ref{tab:pairs}. It uses the pair constants in \eqref{eq:starinput} and the Gaussian leaf bound \eqref{eq:leaf} as premises.
+
+\subhead{Reproduction}
+The six collections reject \(70+100+87+76+91+75=499\) distinct named false alternatives. Their count measures neither coverage of possible errors nor completeness of the proofs. The syntax-tree audit returns \(0/0/0/0/0/0/0\) for assertions, bare exception handlers, ordinary division, flagged dynamic calls or names, disallowed imports, inexact literals and empty pass statements. The ordinary, optimized, isolated and combined runs produce byte-identical canonical JSON, 42,122 bytes including the final newline. The SHA-256 digest is
 \begin{center}
-\small\texttt{8666187472f54d14551ce139725e322bf50ecf865956b7c2542dd72434168b3f}.
+\small\texttt{0591e8f5f01bc1923a1b0298e4d2f8fb384923dec3bc025e075fa55abcc1a552}.
 \end{center}
-The program verifies the indicated finite calculations. The induction, Fourier identities, analytic estimates outside the finite comparisons, and implications between the tests are mathematical arguments. The program does not establish the classification, catalogue completeness, the companion theorems, or the remaining inequalities.

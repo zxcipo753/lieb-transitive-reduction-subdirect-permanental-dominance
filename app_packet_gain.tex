@@ -1,0 +1,191 @@
+\section{A stronger packet bound from degree four}\label{app:gain}
+For a family of \(b\) packets \(X_i\) of \(a\) roots let \(P_i(M)=\per (X_i^*MX_i)\), \(P_i=P_i(I)\), \(P_S\) the permanent on the union, \(R_S=P_S/\prod_{i\in S}P_i\), \(R=R_{[b]}\). The letter \(i\) here indexes packets within one orbit. Assume nonzero roots, normalizing them individually when convenient. Put
+\[
+ W_{ij}=\inf_{M\succ0}\sqrt{P_i(M)P_j(M^{-1})},\quad
+ t_{ij}=W_{ij}^2/(P_iP_j).
+\]
+Symmetry follows by inversion, \(t_{ij}\le1\) by the identity trial and \(t_{ii}=1\) by Cauchy--Schwarz on the reciprocally transformed symmetric tensors. No matrix positivity of \(W\) is assumed.
+
+\begin{theorem}[A diagonal gain for packets]\label{thm:gainpacket}
+For every number of packets,
+\begin{equation}\label{gain:16}
+ \per t\le R^\eta,\qquad
+ \eta=\begin{cases}9/5,&5\le a\le11,\\19/10,&a=4\text{ or }a\ge12.\end{cases}
+\end{equation}
+In raw units this is \(\per (W^{\circ2})\le C^2R^\eta,\ C=\prod_i P_i\). A zero root kills both sides.
+
+\end{theorem}
+In this appendix \(t\) includes the unit diagonal, in contrast to the zero diagonal in the auxiliary matrix of Appendix~\ref{app:square}. The proof uses the matching interpolation of \cite[Sections 10--11]{PengWu2026Packets} on squared entries. Interpolating to \(v=t/(1+at)\) permits a matching with weights \(v-av^2/2\) to control the whole cycle expansion.
+
+\subsection{Pair and row estimates}
+
+In degree \(a\), the polynomial norm squared is \(a!\) times the squared norm of the symmetrized tensor by expansion of the averaging projection. For a packet polynomial normalized to norm one, let \(\rho_i\) be the one-slot density of its normalized symmetric tensor, obtained by contracting all but one slot in the outer product. It has trace one, support in the root span and rank at most \(a\). In the symmetrizer on two lists the permutations swapping \(j\) slots in each direction number \((a!)^2\binom aj^2\). Up to internal permutations these are one swap of \(j\) slots. The normalized contraction is the trace of the product of the two \(j\)-slot densities, by summing unaffected indices. It is nonnegative by a positive square root. This proves \(R_{ij}\ge1+a^2\tr (\rho_i\rho_j)\) by keeping zero and one swaps. For \(M=B^{1/a}\), the ratio \(P_i(M)/P_i\le\tr (\rho_i B)\), since in an eigenbasis the geometric mean of the \(a\) eigenvalues in each tensor word is at most their arithmetic mean. Take \(B=\rho_j+\epsilon I\), apply the same estimate to its inverse at \(j\), and let \(\epsilon\downarrow0\). The inverse trace is at most \(a\). Thus
+\begin{equation}\label{gain:17}
+                     R_{ij}\ge Q(t_{ij}),\qquad Q(t)=1+at.
+\end{equation}
+
+For a center \(X\), write \(M=XX^*\), and let \(Y=(y_1,\ldots,y_a)\) be any leaf. With \(C_a=(a!)^2/a^a\) one has
+\begin{equation}\label{gain:18}
+                       W(X,Y)^2\le C_a\prod_r y_r^*M y_r.
+\end{equation}
+Here are details. The row norm inequality of Carlen, Lieb and Loss \cite{CarlenLiebLoss2006} is \(|\per B|\le\sqrt{C_a}\prod_i\|B_{i\bullet}\|_2\). Take moduli and maximize over nonnegative unit rows, maximizing the length of the row sum among maximizers. Holding all but two rows fixed gives a symmetric nonnegative bilinear matrix whose operator norm is bounded by the global maximum \(m\), by replacing trial vectors by their moduli. At a maximizing pair \(x,y\), equality gives \(Lx=my,\ Ly=mx\). Replacing both by \((x+y)/\|x+y\|\) preserves the value and increases the length of the row sum unless \(x=y\). Equal rows give the bound by AM--GM, and zero rows are immediate.
+
+Write \(Z=X^*Y\). Every \(T\succ0\) on label space gives \(W^2\le\per T\,\per (Z^*T^{-1}Z)\). Use the physical trial \((XT^{-1}X^*+\epsilon I)^{-1}\) and the singular values of \(XT^{-1/2}\) to bound the first Gram by \(T\). The second tends to \(Z^*T^{-1}Z\). Permanent monotonicity on PSD matrices follows by telescoping tensor powers in the quadratic form of Appendix~\ref{app:square}. Normalize the nonzero columns of \(Z\) to form \(U\), taking \(T=(UU^*)^{1/2}+\epsilon I\). The second normalized matrix tends to \((U^*U)^{1/2}\) by singular values. The row norms squared of the two limiting matrices are the diagonals of \(UU^*,U^*U\). The first have sum \(a\), the second are all one. Two row norm bounds and restoration of the column norms give \eqref{gain:18}. A zero column gives zero directly. We also use
+\begin{equation}\label{gain:19}
+                 P_Y(E_X)\ge P_Y t_{XY},
+\end{equation}
+where \(E_X\) is any projection containing the center span. Take the physical trial equal to identity there and tending to infinity on the complement. The same limit with an arbitrary prescribed metric on the span shows that one can pad the ambient space freely for these estimates.
+
+Suppose \eqref{gain:16} fails on a family of smallest cardinality. Then \(R>1\), since \eqref{gain:17} would otherwise kill all off-diagonal entries. Put
+\[
+            L=\max_{\emptyset\ne S}R_S^{1/|S|}>1 .
+\]
+Sort a row off its diagonal as \(t_1\ge t_2\ge\cdots\), padding with zeros. For unit roots and the first \(j\) leaves, tilt the Gaussian to covariance \(I+jM\). The log density cost is at most \(ja\). Each leaf root earns at least \(\log(j y_r^*M y_r)-\gamma\) in the log Jensen inequality, where \(\gamma=-\int_0^\infty e^{-x}\log x\,dx\). Divide by the leaf packet permanents and use \eqref{gain:18} and \(P_X\ge1\). Since the leaf ratio is at most \(L^j\), this proves
+\begin{equation}\label{gain:20}
+ t_j\le L C_a(4.85/j)^a,\qquad
+ \sum_{j>N}t_j\le L C_a(4.85/N)^a\,N/(a-1).
+\end{equation}
+Indeed \(e^{1+\gamma}<4.85\). A gamma variable of integer shape \(s\) and unit rate has mean logarithm \(H_{s-1}-\gamma\) by integration by parts, with \(H_j=\sum_{i=1}^j1/i\). Jensen on the variable and its reciprocal bounds this between \(\log(s-1)\) and \(\log s\) for \(s>1\), so \(H_j-\log j\to\gamma\). Integrating \(1/x\) on intervals centered at subsequent integers gives \(\gamma\le H_{20}-\log(20.5)\) by convexity. The fixed log check suffices. Integrating the decreasing minimum of an entry cap \(z\) and the rank bound from zero to infinity gives the row bound
+\begin{equation}\label{gain:21}
+ r=\sum t_j\le D_a L^{1/a} z^{1-1/a},\qquad
+                 D_a=4.85(a!)^{2/a}/(a-1).
+\end{equation}
+
+We record the deletion cost for any symmetric nonnegative matrix \(V\) of diagonal one. For distinct \(i,j\) the permanent after deleting row \(i\) and column \(j\) is at most \(\per V/2\). Fix all odd polygons of length at least three, including their orientation. They must avoid the two endpoints in the minor. On the remaining vertices let \(H(S)\) sum perfect matching weights of \(S\), with value one on the empty set and zero on odd sets. The loop, transposition and even polygon sum is \(\sum_S H(S)^2\), by superimposing two matchings. An even polygon has two colorings matching its two orientations and a doubled edge has one. Vertices outside \(S\) are fixed. In the minor there is one further open path of prescribed orientation. It has two alternating colorings, so twice the corresponding weight sum is \(\sum_S H(S)H(S\triangle\{i,j\})\). Cauchy--Schwarz and the subset bijection prove the claim after summation over the odd polygons. A diagonal minor costs at most the whole by adding a loop. Expanding both arrows at one vertex with off-diagonal row sum \(r\) and sum of squares \(e\) consequently gives
+\begin{equation}\label{gain:22}
+                  Z_V/Z_{V,-i}\le1+(r^2+e)/2 .
+\end{equation}
+Indeed the two adjacent neighbors coincide for the terms costing \(e\), and different neighbors leave an off-diagonal minor in the matrix with \(i\) removed.
+
+For the minimal failure and a set \(S\) attaining \(L\), \(Z_t/Z_{t,-S}>R_S^\eta=L^{\eta|S|}\), by minimality and the cut. Thus any uniform upper bound on \eqref{gain:22} through successive deletions bounds \(L^\eta\) above. All bounds using \(L\) and raw row caps survive deletion.
+
+\subsection{The unbounded degree range}
+
+Here \(a\ge72\). We prove a weaker form of the stationary pair estimate of the reciprocal manuscript,
+\begin{equation}\label{gain:23}
+                  R_{ij}\ge (1.14)^a t_{ij}.
+\end{equation}
+For \(U\) of \(a\) columns put \(B=I+UU^*\). Then
+\[
+ \per (U^*B^{-1}U)
+          \le (2/(3\sqrt3))^a\sqrt{\det B}.
+\]
+To verify this, after each prefix consider \(\sqrt{\det B}\) times the ordinary Gaussian integral of the product \(\prod |u^*z|^2 e^{-|u^*z|^2}\). By whitening this equals the permanent for that prefix divided by \(\sqrt{\det B}\). At the next column, \(v=u^*B^{-1}u\) uses the old \(B\), and the determinant ratio is \(1+v\) by a rank-one update. In the whitened integral expand the preceding polynomial by degree \(n-1\) in the new direction. The angular average makes the squared radial distribution a mixture of gamma densities of shapes \(n\ge1\). The insertion ratios are \(nv/(1+v)^{n+1/2}\). Their maximum in \(v\) is \(n(n-1/2)^{n-1/2}/(n+1/2)^{n+1/2}\), decreasing for real \(n\ge1\) since \(\log((n+1/2)/(n-1/2))\ge1/n\). The value at one proves the inequality.
+
+On the two packets maximize \(\sum_j\log(v_j^*S v_j)-\tr S+\log\det S\) over positive metrics on their span. The trace dominates at infinity, and the log determinant excludes finite singular boundaries. Writing \(m_j=v_j^*Sv_j,\ u_j=S^{1/2}v_j/\sqrt{m_j}\), stationarity gives \(S=I+C_X+C_Y\) for \(C_X=\sum_{j\in X}u_ju_j^*\) and similarly \(C_Y\). Put \(B_X=I+2C_X,\ B_Y=I+2C_Y\). Since the two conjugates by \(S^{-1/2}\) sum to \(2I\), they commute and have product at most \(I\). Thus \(\sqrt{\det B_X\det B_Y}\le\det S\) and \(S^{-1}B_X S^{-1}\preceq B_Y^{-1}\). The reciprocal trial \(S^{1/2}B_X^{-1}S^{1/2}\) and the preceding insertion bound on the two lists \(\sqrt2 u_j\) give
+\[
+ W^2\le(\prod m_j)\det S\,27^{-a}.
+\]
+Jensen under covariance \(S\) gives \(P_{XY}\ge(\prod m_j)\det S\,e^{-2a(1+\gamma)}\). This proves \eqref{gain:23} since \(27/4.85^2>1.14\).
+
+Put \(J_a=1.14^a\). By \eqref{gain:17},\eqref{gain:23}, \(z=\min(1,L^2/J_a,(L^2-1)/a)\) caps the entries. By \eqref{gain:21},\eqref{gain:22} a failure requires
+\[
+ L^{1.9}-1\le D_a^2 L^{2/a} z^{2-2/a}.
+\]
+In this range \(D_a\le3a/4\). Indeed the trapezoid inequality for \(\log\) yields \(a!\le e\sqrt a(a/e)^a\), and \((4.85/e^2)(a/(a-1))(e^2 a)^{1/a}\) decreases and is below \(3/4\) at 72. If \(L\ge2\), the left side exceeds \(2L^{1.9}/3\). Dividing the right side by \(L^{1.9}\) and using the first two caps gives its maximum upper bound at \(L=\sqrt{J_a}\), at most \((3a/4)^2/J_a^{.95-1/a}<2/3\). This holds at 72 and decreases by the successive ratio. If \(1<L\le2\), the left side is at least \(.8(L^2-1)\) by differentiation in \(L^2\). Use the last cap for one power and \(4/J_a\) for the rest. After division by \(L^2-1\) the right side is bounded by
+\((9a/16)2^{2/a}(4/J_a)^{1-2/a}\le (9a/16) 8/(1.14)^{a-2}<1/7\),
+again by the initial value and ratio. The verifier checks these constants, using \(7.389<e^2<7.40\).
+
+\subsection{Sharper rows in degrees four through seventy-one}
+
+Project onto an \(a\)-plane containing the center (pad by zeros as needed). For \(h\) projected roots \(y\) and any positive \(S\) on this plane,
+\begin{equation}\label{gain:24}
+ P_{\rm projected}\ge
+     \det S\,(a)_h e^{-h H_{a-1}}\,
+     \prod_y (y^*Sy)\,(\tr S/a)^{-a-h},
+\end{equation}
+where \((a)_h=(a+h-1)!/(a-1)!\). Indeed change variables by \(S^{1/2}\) in the Gaussian integral and integrate squared radius first at a uniform unit direction \(\xi\). The result is \(\det S\,(a)_h\) times the mean of
+\(\prod_y|y^*S^{1/2}\xi|^2/(\xi^*S\xi)^{a+h}\).
+The mean log squared coordinate of \(\xi\) is \(-H_{a-1}\), by normalizing the Gaussian and subtracting the two gamma mean logs above. Jensen on the integrand and then on the denominator gives \eqref{gain:24}, with zero projected roots immediate.
+
+Put \(x=\log P_X,\ v=\tr (M^2)/a,\ w=v-1\in[0,a-1]\). A uniformly relabeled maximum matching in the center uses every pair with probability \(1/a\) for odd \(a\) and \(1/(a-1)\) for even \(a\). Average the log of the disjoint pair cuts, using \(\log(1+y)\ge y\log2\) on \([0,1]\), to get
+\[
+ x\ge x_0(w)=\frac{w\log2}{2}
+       \begin{cases}1,&a\ {\rm odd},\\a/(a-1),&a\ {\rm even}.\end{cases}
+\]
+At \(S=I+\tau M\),
+\[
+ \log\det S\ge (a/v)\log(1+\tau v).
+\]
+Indeed the eigenvalues \(\lambda\) of \(M\) bear probability \(\lambda/a\), with mean \(v\), and \(\log(1+\tau\lambda)/\lambda=\int_0^\tau(1+s\lambda)^{-1}ds\) is convex decreasing. For a unit center root \(u\), let \(d_u=u^*Mu-1\). These nonnegative numbers sum to \(aw\) and each is at most \(H=\sqrt{(a-1)w}\). In fact the eigenvalues minus one have zero sum and sum of squares \(aw\), so the largest deviation above one is bounded by \(H\) by Cauchy--Schwarz on the others. Chording the logarithm on \([0,H]\) shows that the center log variances total at least
+\[
+ a\log(1+\tau)+E_\tau(w),\qquad
+ E_\tau(w)=\frac{aw}H\log\left(1+\frac{\tau H}{1+\tau}\right),
+\]
+with value zero for the extra term when \(w=0\).
+
+For leaf \(Y\) the product of projected lengths squared is at least \(P_Yt_{XY}/a!\) by \eqref{gain:19} and the termwise upper bound on a permanent. It is also at least \(a^{-a}\prod_y y^*My\), since \(M\preceq aE_X\). Combining either estimate with \eqref{gain:18}, the product of the projected \(S\)-variances is at least
+\[
+              \frac{P_XP_Y t_{XY}}{C_a}(\tau+b_0)^a,\quad
+ b_0=\max\left(\frac1a,\ (a!/a^a)^{1/a}(1-x/a)\right).
+\]
+Here the geometric mean of sums is at least the sum of the geometric means, by weighted AM--GM after normalizing each list to geometric mean one. For the first length estimate the exact factor is \((a!/a^a)^{1/a}e^{-x/a}\), giving the displayed lower bound.
+
+For the first \(j\ge2\) leaves include the center, put \(s=j+1=\tau\), and \(h=as\). Apply \eqref{gain:24}, contract the projection only on the numerator, and divide by the packet permanents. With \(R_{\rm group}\le L^s\) this gives
+\begin{equation}\label{gain:25}
+\begin{split}
+ \sum_{i=1}^j\log t_i
+ \le{}&s\log L-\log (a)_{as}+asH_{a-1}+a\log(1+s)+j\log C_a\\
+ &-\frac{a}{v}\log(1+sv)-E_s(w)
+       +ja\log\frac{1+s}{s+b_0}-(j-1)x .
+\end{split}
+\end{equation}
+Zero entries mean minus infinity on the left. Intersect every bound with zero. Write \(b=(a!/a^a)^{1/a}\). Replacing \(b_0\) by \(b\) in \eqref{gain:25} costs at most \(jbx/s\le bx\), by the log derivative and \(b-b_0\le bx/a\). Thus for \(j\ge2\) one may omit the resulting nonpositive \(x\)-term, use \(v=a\) for the determinant and omit \(E_s\). For \(4\le a\le11,\ 2\le j\le24\) retain the better bound. Here \(b\le3/5\) by powering. After the replacement the combined \(x\)-term is at most \(-(j-8/5)x_0(w)\). Partition \([0,a-1]\) for \(w\) in steps \(1/64\). In each cell use the upper endpoint for \(v,H\), the lower for \(x_0\) and the numerator \(aw\) of \(E_s\). The determinant bound and the ratio \(\log(1+cH)/H\) decrease in their respective arguments. Maximize the resulting upper bounds over cells. For \(j=1\) just use zero.
+
+\subsection{The matching comparison}
+
+We include the needed matching fact. Nonnegative edge weights on a finite loopless graph are the inclusion probabilities of a random matching if all vertex sums are at most one and the sum within each odd set of size \(k\) is at most \((k-1)/2\). For sufficiency take two copies, joining corresponding vertices by the missing degree. All degrees are now one. An odd cut with parts specified by \(A,B\) in the copies has horizontal weight at least the cut weight of \(A\triangle B\), edge by edge. Vertical weight is the sum of the missing degrees there. The total is at least \(|A\triangle B|-2w(E(A\triangle B))\ge1\).
+
+On an even number of vertices with degree one and every odd cut of weight at least one, take an extreme feasible point. This suffices since a bounded finite polytope is the convex hull of its extreme points, by successively splitting along segments into smaller faces. Induct on the number of vertices, allowing parallel edges. A tight odd cut with at least three vertices on each side permits contraction of each side in turn, discarding loops. Odd cuts lift to odd cuts because each contracted size is odd. The perfect matching distributions given by induction have the same probabilities on individual crossing edges, so couple on that edge and join the two matchings. A unit edge can instead be removed with its endpoints and restored afterwards. If neither happens, the support has minimum degree at least two. Its unsigned incidence columns are independent, since a dependence would give small opposite perturbations preserving all active constraints. Hence there are at most as many edges as vertices, forcing cycles. An even cycle admits an alternating perturbation, and an odd cycle violates its own cut constraint. The empty graph is immediate. Restriction to one copy proves the matching fact.
+
+For off-diagonal \(t=t_{ij}\), let
+\[
+ U_\alpha(t)=t/(1+at)^\alpha,\quad
+ v=U_1(t),\quad y=v(1-av/2),\quad
+ Z_\alpha=\per (I+U_\alpha),\qquad 0\le\alpha\le1,
+\]
+where the added matrix has diagonal zero. Let \(h<1\) bound row sums of \(v\), and \(f\) bound row sums of \(y\) plus \(1/(2a)\). For a symmetric nonnegative edge matrix with row sums at most \(M\) and entries at most \(u\), the matching fact applies after division by \(M+u\). On a \(k\)-set the needed factor is at most \(\min(kM/(k-1),ku)\le M+u\), by splitting at \((k-1)u=M\). For \(y\) the entry bound \(1/(2a)\) follows by maximizing the quadratic.
+
+For any matching, \eqref{gain:17} and the physical cut give \(\sum_{\rm matching}\log Q\le\log R\). Taking inclusion probabilities \(y/f\) with \(f\) at least the row bound plus \(1/(2a)\) gives
+\begin{equation}\label{gain:26}
+ f\log R\ge\sum_{i<j} y_{ij}\log Q(t_{ij})
+       \ge a\sum_{i<j}v_{ij}^2=:aE_1 .
+\end{equation}
+Indeed \(\log Q=-\log(1-av)\ge av/(1-av/2)\) by differentiation. Also
+\begin{equation}\label{gain:27}
+ \log Z_1\le A(h) E_1,\qquad
+ A(h)=2[-\log(1-h)-h]/h^2 .
+\end{equation}
+Drop disjointness among the nontrivial cycles and use \(1+x\le e^x\). The sum of weights for length \(k\ge2\) is at most \(\tr (v^k)/k\), including length two. The eigenvalues have absolute value at most \(h\) by the largest coordinate of an eigenvector, giving a bound \(2E_1 h^{k-2}/k\). Sum over \(k\).
+
+For the Gibbs law at \(\alpha\), let \(p_{ij}\) denote its directed marginals. Inversion gives symmetry. The off-diagonal entries satisfy \(p_{ij}\le u/2,\ u=(1+a)^{-\alpha}\), by the minor bound before \eqref{gain:22} and monotonicity of \(U_\alpha\). Row sums of \(U_\alpha\) are at most \(r=h(1+a)u\) by comparison with \(v\). Formula \eqref{gain:22} bounds every moving probability by \(m=(r^2+ru)/(2+r^2+ru)\). On a triple the expected number of internal off-diagonal arrows is at most two. When the triple is not preserved this is automatic. Conditional on preservation use the three-vertex permanent law. For edge weights with squared sum \(B\) and product \(C\), the expectation is \((2B+6C)/(1+B+2C)\le2\). Thus matching probabilities \(p_{ij}/b(\alpha)\) are feasible with
+\begin{equation}\label{gain:28}
+ b(\alpha)=\max\left\{\frac{101m}{100},
+ \max_{\substack{3\le k\le99\\ k\ \mathrm{odd}}}
+        \min\left(\frac{km}{k-1},\frac{ku}{2},c_k\right)\right\},
+ \quad c_3=1,\quad c_k=2\ (k>3).
+\end{equation}
+The first term handles all larger odd sets and vertex degrees. Differentiate to get
+\[
+ -(\log Z_\alpha)'=2\sum_{i<j}p_{ij}\log Q(t_{ij})
+                            \le 2b(\alpha)\log R .
+\]
+Integrating and using \eqref{gain:26}--\eqref{gain:27} proves \eqref{gain:16} whenever
+\begin{equation}\label{gain:29}
+                2\int_0^1 b(\alpha)\,d\alpha+A(h)f/a<\eta .
+\end{equation}
+
+\subsection{The finite matching comparison}
+
+Here is a fully specified arithmetic verification for \(4\le a\le71\), implemented in \texttt{verify.py}. It uses only integer operations and the log enclosure from \sref{ch:s4}.
+
+\begin{itemize}
+\item Begin with the upper pressure \(L_0=16a\). At this value the check verifies \(1+[D_a L_0^{1/a}]^2<L_0^\eta\). This suffices by \eqref{gain:21}--\eqref{gain:22} since \((L^\eta-1)L^{-2/a}\) increases. For each pressure upper bound \(U\), use \eqref{gain:25} with \(L=U\), including the zero caps just described, for \(N=\max(64,3a)\) ranks.
+\item For a row sum of transformed entries use the identity map, \(v(t)=t/(1+at)\), or \(y(t)=t(2+at)/(2(1+at)^2)\). For either latter map \(B\), the function \(\log B(e^x)\) is increasing concave, since its derivative is \(1/(1+at)\) or \(2/((2+at)(1+at))\), respectively. Thus a raw log prefix bound \(b_j\) transforms to \(j\log B(\exp(b_j/j))\). Take the least concave polygonal majorant of the prefix bounds including \((0,0)\), pooling neighboring increasing slopes by deleting their common corner until slopes decrease. Each deleted corner was below the replacement chord, which any concave majorant must dominate. The unit slopes of this polygon dominate the sorted actual log entries in prefix sums. This upper bounds the first \(N\) entries in sum by the sum of the exponentials of the unit slopes. Indeed \(\sum_i(x_i-s)_+\) is the maximum prefix excess over the line of slope \(s\) for sorted \(x_i\), and integration against \(e^s\,ds\) gives the exponential sum. Zero entries are harmless. Add the tail in \eqref{gain:20} in all three cases.
+\item With the raw row bound \(r\) update \(U\) to the smaller of itself and \([1+(r^2+r)/2]^{1/\eta}\) by \eqref{gain:22}, since the square sum is at most \(r\). Make twelve updates or stop when the unrounded proposed bound is no smaller. At the resulting upper endpoint compute \(h\) and \(f\) from the other two row bounds, including the addition \(1/(2a)\) in \(f\). Use \(64\) left rectangles in \eqref{gain:29}, valid since \eqref{gain:28} decreases. The first term of \eqref{gain:28} also bounds the missing odd sizes \(k\ge101\).
+\item In units of \(1/S\), roots of positive rationals are bounded above by binary search for the least grid point whose power dominates the argument, and below by one less unit. For a nonpositive exponent \(x\) use \((1-x/2^{32})^{-2^{32}}\) as an upper bound on \(e^x\), rounding the initial reciprocal and each of the 32 successive squares upward on the finer grid \(1/S^2\), then rounding up to the ordinary grid. In \eqref{gain:25} lower logs of the consecutive integers are summed for \(\log(a)_{as}\) and each harmonic term is rounded up. All other endpoints follow the monotone directions indicated in the formulas.
+\item At 64 steps the smallest certified difference in \eqref{gain:29} is \(1907614314421/S\) at \(a=12\), where the upper bounds on \(L,h,f\) are \(831964074699844/S,\ 80297252373024/S,\ 50729601302615/S\).
+\end{itemize}
+
+This contradicts the assumed least failure and proves \eqref{gain:16}. The pressure is a maximum over subfamilies of the candidate input. No bound on the number of packets or ambient dimension entered the argument.
+\hfill\(\square\)

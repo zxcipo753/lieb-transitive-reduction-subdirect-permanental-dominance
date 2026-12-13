@@ -26,6 +26,8 @@ Let \(B_i\) be the actual image of \(H\) on part \(i\) and \(N_1=\{x:(x,1)\in H\
 \end{equation}
 The projections themselves may act on several orbits. We keep all their relations.
 
+We use Clifford's isotypic decomposition \cite{Clifford1937} with the normalization of \cite[Proposition 8.1, (8.2) and Theorem G]{WuPeng2026LogWreath}. The issue is the contribution of a single orbit of kernel types, which can exceed its Plancherel average.
+
 Fix one presentation \(B\to Q\) with kernel \(N\). Write \(\nu\) for an irreducible \(N\)-module of degree \(d\), and \(Q_\nu\) for the stabilizer of its equivalence class. Choose lifts \(s_t\) and unitary intertwiners \(U_t\) implementing conjugation by \(s_t\) for \(t\in Q_\nu\), with identity choices at \(1\). An isomorphism can be made unitary since its squared modulus is scalar. Set
 \begin{equation}\label{eq:type}
  \widehat\nu(s_t n)=U_t\nu(n),\qquad
@@ -107,7 +109,7 @@ If universal PDC fails, choose a failure minimizing
 \end{equation}
 Stop the preceding construction before amplification. Its terminal image \(B\) has exactly the chosen pair, since a smaller one would contradict minimality. Any group whose orbit pairs are all smaller has trace dominance, whatever its total degree. This includes joint kernels in smaller cells and proper subgroups of \(B\) on its original letters. The larger degree in \eqref{eq:amp} will never be used as an induction parameter.
 
-\begin{proposition}[A fixed quotient already tests the conjecture]\label{prop:lower}
+\begin{proposition}[A fixed quotient already tests the conjecture]\label{prop:fixedQ}
 Fix any finite \(Q\). Universal trace dominance for fibers over \(Q\) with transitive projections implies trace dominance for every transitive action. With unrestricted projections the same assertion implies universal PDC directly.
 \end{proposition}
 \begin{proof}

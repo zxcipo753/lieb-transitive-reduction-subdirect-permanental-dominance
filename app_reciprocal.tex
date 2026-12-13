@@ -1,0 +1,349 @@
+\section{Proof of the squared reciprocal packet inequality}\label{app:square}
+\subsection{Physical norms and reciprocal trials}\label{rec:s5}
+
+We prove Theorem~\ref{thm:reciprocal}. Write \(n=a\) throughout this appendix, \(P_X(D)=\per(X^*DX)\), \(P_X=P_X(I)\), \(P_i=P_{X_i}\). A single edge gives a gain on the union of its packets. Many small edges require a different argument. We compare a whole set of neighbors with their common center and bound the cost of deleting that set from a least counterexample. When \(n=2\) the proof keeps the Gaussian noise orthogonal to the center plane. We develop the frame, tilt and deletion arguments of \cite[Sections 10--11]{PengWu2026Packets} here, including the estimates we use.
+
+The zero-column case of \eqref{eq:recip} has both sides zero. Rescale each remaining column to norm one, since scaling a column by \(c\) multiplies both sides by \(|c|^4\). For a standard complex Gaussian \(z\) with density \(\pi^{-d}e^{-\|z\|^2}\), the squared norm of \(p_X(z)=\prod_{x\in X} x^*z\) is \(P_X\). Integration of monomials gives zero for different multi-indices and \(\alpha!\) on equal multi-indices, counting exactly the bijections between chosen coordinate occurrences. The mixed integral gives the mixed permanent up to conjugation. Equivalently the squared norm of the symmetrized tensor of the roots is \(P_X/n!\) for \(n\) roots, by expanding the permutation average. The permanent is increasing in positive semidefinite order, since it is the quadratic form of the tensor power on \((n!)^{-1/2}\sum_\sigma e_{\sigma1}\otimes\cdots\otimes e_{\sigma n}\), and the tensor-power difference telescopes into positive terms.
+
+Let \(\rho_X^{(j)}\) be the trace-one partial trace on the first \(j\) slots of the normalized symmetric tensor projector, and \(\rho_X=\rho_X^{(1)}\). For lists of lengths \(l,m\),
+\begin{equation}\label{rec:7}
+ \frac{P_{XY}}{P_XP_Y}
+ =1+\sum_{j=1}^{\min(l,m)}\binom{l}{j}\binom{m}{j}
+                    \tr (\rho_X^{(j)}\rho_Y^{(j)}).
+\end{equation}
+In the full permutation average, \(l!m!\binom{l}{j}\binom{m}{j}\) permutations exchange exactly \(j\) slots each way. Internal symmetry reduces each to swapping the first \(j\) slots. Contraction of the other slots gives the indicated trace. Positivity gives \(P_{XY}\ge P_XP_Y\) and \(P_X\ge1\) for unit roots. For any set of cells \(S\) write \(R_S=P_{\cup_{i\in S}X_i}/\prod_{i\in S}P_i\).
+
+Mixed Cauchy--Schwarz on the two reciprocally transformed symmetric tensors gives \(|\per (X^*Y)|\le W(X,Y)\). Taking \(D=I\) gives \(W\le\sqrt{P_XP_Y}\), with equality on the diagonal, and inversion gives symmetry. Set
+\[
+ t(X,Y)=W(X,Y)^2/(P_XP_Y),\quad t_{ij}=t(X_i,X_j)\ (i\ne j),\quad t_{ii}=0 .
+\]
+In this appendix only, \(Z\) denotes the auxiliary permanent. Our target is \(Z=\per (I+t)\le R_{[b]}^2\), after dividing each row and column by its packet permanent.
+
+\subsubsection{Two elementary trials}\label{rec:s5.1}
+
+For \(B>0\), expansion in its eigenbasis on the normalized symmetric tensor and AM--GM on the \(n\) eigenvalues in each word give
+\(P_X(B^{1/n})/P_X\le\tr (\rho_X B)\).
+Take \(B=\rho_Y+\epsilon I\) for the source and \(B^{-1}\) for the target. Letting \(\epsilon\downarrow0\) gives \(t\le n\tr (\rho_X\rho_Y)\), since \(\operatorname{rank}\rho_Y\le n\). By \eqref{rec:7},
+\begin{equation}\label{rec:8}
+                              R_{XY}\ge 1+n t.
+\end{equation}
+
+Set \(M=XX^*,\ Z_0=X^*Y,\ F_n=(n!)^2/n^n\). We will use
+\begin{equation}\label{rec:9}
+                  W(X,Y)^2\le F_n\prod_{y\in Y}y^*M y .
+\end{equation}
+First the Carlen--Lieb--Loss bound \cite{CarlenLiebLoss2006} for a square matrix of order \(n\) is \(|\per C|\le\sqrt{F_n}\prod_i\|C_{i,\cdot}\|_2\). Take moduli and normalize nonzero rows. Among maximizing nonnegative unit rows choose those with maximum norm of their sum. With all but two rows fixed the bilinear matrix \(L\) is symmetric and nonnegative. Its norm is at most the global maximum \(m\), by taking moduli of the trial vectors. For a maximizing pair \(x,y\) one has \(Lx=my,\ Ly=mx\). Replacing both by \((x+y)/\|x+y\|\) keeps the value and strictly increases the norm of the row sum for \(x\ne y\) by nonnegativity. Thus all rows coincide and AM--GM proves the bound. Zero rows and \(n=1\) are immediate.
+
+For any \(T>0\) on label space,
+\[
+                W^2\le\per T\,\per (Z_0^*T^{-1}Z_0).
+\]
+Indeed \(D=(XT^{-1}X^*+\eta I)^{-1}\) gives \(X^*DX\preceq T\) by singular values and the second Gram tends to \(Z_0^*T^{-1}Z_0\). Conversely for \(U=D^{1/2}X,\ V=D^{-1/2}Y\), the label trial \(T=U^*U+\eta I\) makes the second Gram at most \(V^*V\). Thus the label infimum equals \(W^2\), including for singular lists. Padding the root space leaves it unchanged. This proves the singleton identity.
+
+If a column of \(Z_0\) is zero then \(W=0\). Otherwise normalize its columns to obtain \(C\), and choose \(T=(CC^*)^{1/2}+\epsilon I\). The limiting label Grams for \(C\) are \((CC^*)^{1/2},(C^*C)^{1/2}\) by singular values. Squared row norms sum to \(n\) in the first and are all one in the second. Apply the row bound twice and AM--GM. Restoring the column norms gives \eqref{rec:9}.
+
+For \(n=2\) one has \(W=\per |Z_0|\). For the lower bound, in each reciprocally transformed pair rescale the two columns inversely to balance their lengths. This preserves permanents and the absolute mixed permanent. For a balanced pair \(U\), \(P_U=\tr ((UU^*)^2)/2\). Twice AM--GM and Hilbert--Schmidt Cauchy--Schwarz give \(\per |U^*V|\le\|U^*V\|_{\rm HS}^2/2\le\sqrt{P_U P_V}\). For the upper bound the label trial with \(C=Z_0\) above, without column normalization, gives \(W\le\|Z_0\|_{\rm HS}^2/2\) since a positive two-square matrix \(H\) has \(\per H\le\tr (H^2)/2\). Rescaling each list by reciprocal column factors independently multiplies the diagonal moduli of \(Z_0\) by \(h,h^{-1}\) and the off-diagonal moduli by \(k,k^{-1}\) for arbitrary positive \(h,k\). The infimum is exactly the absolute permanent, including zeros by limits.
+
+\subsubsection{A determinant potential and a fractional frame}\label{rec:s5.2}
+
+For a list \(U\) build \(Q=I+UU^*\) one column at a time, writing \(v=u^*Q_{\rm old}^{-1}u\) for each new column. If \(U\) has \(l\) columns, then
+\begin{equation}\label{rec:10}
+ \frac{\per (U^*Q^{-1}U)}{\sqrt{\det Q}}
+ \le\min\left\{\left(\frac{2}{3\sqrt3}\right)^l,\
+          \exp\left(-l+\sum\frac{v^2}{24(1+v)}\right)\right\}.
+\end{equation}
+Whitening expresses the potential on the left as
+\[
+ \sqrt{\det Q}\ \mathbb E_z\prod_{u\in U}\left(|u^*z|^2e^{-|u^*z|^2}\right),
+\]
+where \(z\) is standard complex Gaussian. At a step whiten the old Gaussian and expand the old polynomial in the coordinate along \(Q_{\rm old}^{-1/2}u\). Angular integration leaves a positive mixture of densities \(s^{h-1}e^{-s}/(h-1)!\), \(h\ge1\), for the squared coordinate. The determinant multiplier is \(1+v\). Hence the potential multiplier is a mixture of \(hv/(1+v)^{h+1/2}\). A zero column makes the conclusion immediate. At fixed \(h\) the maximum is at \(v=(h-1/2)^{-1}\). Its log derivative as a function of real \(h\ge1\) is \(1/h-\log((h+1/2)/(h-1/2))<0\) by integrating \(1/x\) on the centered unit interval. This gives the first bound. For the second bound, fix \(v>0\) and maximize over positive real \(h\) at fixed \(s=\log(1+v)\), obtaining \(e^{-1}2\sinh(s/2)/s\le e^{-1+s^2/24}\) by \((2k+1)!\ge6^k k!\). Now \(s^2\le4\sinh^2(s/2)=v^2/(1+v)\).
+
+Choose a rank \(n\) projection \(E\) containing \(X\) and pad if needed. On this space put \(B=(I+2n\rho_X)/3\), zero elsewhere. Then
+\begin{equation}\label{rec:11}
+                  P_Y\,t(X,Y)^n\le\prod_{y\in Y}y^*B y.
+\end{equation}
+Put \(U=EY,\ L=UU^*,\ c=\tr (\rho_X L),\ \delta=\tr L/n\).
+Use \((I+\tau L)^{1/n}\) on \(E\) and an arbitrarily large scalar on its complement. The source ratio is at most \(1+\tau c\) by the word argument of \sref{rec:s5.1}. The target tends to \(P_U((I+\tau L)^{-1/n})\), at most
+\(P_U^{1-1/n}P_U((I+\tau L)^{-1})^{1/n}\)
+by H\"older on the squared tensor coefficients in an eigenbasis. Projection gives \(P_U\le P_Y\). Equation \eqref{rec:10} on \(\sqrt\tau U\) and determinant AM--GM give
+\[
+             P_Y^{1/n}t\le(1+\tau c)\frac{2\sqrt{1+\tau\delta}}{3\sqrt3\,\tau}.
+\]
+At \(\tau=2/\delta\) this equals \((\delta+2c)/3=\sum_y y^*B y/n\). A zero projected column forces \(W=0\). Otherwise rescale columns of \(Y\) by positive factors of product one to make the loads equal and obtain \eqref{rec:11}. It applies also to \(Y=X\) at \(t(X,X)=1\).
+
+\subsection{An exponential gain on one edge}\label{rec:s6}
+
+Let \(\gamma=-\int_0^\infty e^{-y}\log y\,dy\). A gamma variable of integer shape \(k\) and unit scale has expected logarithm \(\psi(k)=H_{k-1}-\gamma\) by integration by parts, where \(H_r=\sum_{i=1}^r1/i\). Jensen on the variable and its reciprocal gives \(\log(k-1)\le\psi(k)\le\log k\) for \(k>1\). In particular \(\gamma\le H_{1000}-\log 1000\).
+
+For unit roots \(v_i\) and \(S=I+T\succeq I\), put \(m_i=v_i^*Sv_i\). The following tilted log bound uses Zhang's replacement argument \cite{Zhang2026, PengWu2026Packets},
+\begin{equation}\label{rec:12}
+ \log P\ \ge\ \log\det S-\tr T+
+                       \sum_i\left(\log m_i-\gamma+\frac1{2m_i^2}\right).
+\end{equation}
+For a squared linear modulus \(y\), take \(s=m_i-1\) and replace \(y\) by
+\[
+ f_s(y)=
+ \begin{cases}
+ e^{sy/(1+s)}/(1+s)& y\le 1/s,\\
+ sy e^{1/(1+s)}/(1+s)&y\ge 1/s ,
+ \end{cases}
+ \qquad f_0=1 .
+\]
+Its integral against \(e^{-y}\) is one by integration on the two ranges. The ratio \(f_s(y)/y\) decreases then stays constant. Thus \(y-f_s(y)\) has a single change from negative to positive with zero mean. Conditional on perpendicular coordinates, the other factors have a product with increasing circular means in this coordinate. Indeed the radial logarithms are subharmonic since \(y(\log f_s)'(y)\) is nondecreasing and \(\Delta h(|z|^2)=4(yh'(y))'\). This survives affine substitution, addition and exponentiation by convexity. Ordinary squared moduli are handled by adding a positive constant then taking its limit. The pieces have matching first derivatives, and integrating the Laplacian on disks gives the asserted monotonicity. All factors grow at most polynomially. The sign change proves each replacement can only decrease the integral.
+
+Change the Gaussian covariance to \(S\). The expected log density cost is \(\tr T-\log\det S\) by direct integration. Log Jensen after replacement gives the contribution
+\[
+ \Phi(s)=-\log(1+s)+s(1-e^{-\beta})+\int_\beta^\infty e^{-y}\,dy/y,\qquad
+ \beta=1/[s(1+s)]
+\]
+by integrating \(\log f_s((1+s)y)\) by parts against the exponential law. Set \(\Phi(0)=0\). Its derivative is \(s/(1+s)-(s/(1+s))^2e^{-\beta}\). In \(x=(1+s)^{-1}\) the excess over \(\log(1+s)-\gamma\) has derivative
+\(1-(1-x)^2(1-e^{-x^2/(1-x)})/x^2\ge x\).
+Its limit at zero is zero by integration by parts in the defining integral of \(\gamma\). Integration proves \eqref{rec:12}.
+
+For the \(2n\) roots of \(X,Y\), maximize \(\sum_i\log m_i-\tr S+\log\det S\) over \(S>0\) on their span. At infinity the trace dominates the logarithms, and on bounded approaches to a singular matrix the determinant term tends to minus infinity. Differentiating at an interior maximum and conjugating by \(S^{1/2}\) gives
+\[
+ u_i=S^{1/2}v_i/\sqrt{m_i},\quad C_X=\sum_{i\in X}u_i u_i^*,\quad
+ S=I+C_X+C_Y,\qquad y=(2n)^{-1}\sum_i m_i^{-1}.
+\]
+Thus \(\tr (S-I)=2n,\ \tr (I-S^{-1})=2ny\).
+Let \(B_X=I+2C_X,\ B_Y=I+2C_Y\). Their conjugates by \(S^{-1/2}\) sum to \(2I\), so commute and have product at most \(I\). Consequently \(\sqrt{\det B_X\det B_Y}\le\det S\) and the inverse of the trial \(D=S^{1/2}B_X^{-1}S^{1/2}\) is at most \(S^{1/2}B_Y^{-1}S^{1/2}\). Apply \eqref{rec:10} on each half with columns \(\sqrt2 u_i\). In the inverse update for a column \(a\),
+\[
+ Q^{-1}-(Q+aa^*)^{-1}=Q^{-1}aa^*Q^{-1}/(1+v),\qquad
+ v^2/(1+v)\le2\tr (Q^{-1}-(Q+aa^*)^{-1})
+\]
+by Cauchy--Schwarz. The sum on both halves is at most \(4\tr (I-S^{-1})=8ny\) by inverse convexity, which follows from \(h^*Q^{-1}h=\sup_w(2\Re h^*w-w^*Qw)\). Therefore
+\[
+ \log W^2\le \log\det S+\sum_i\log m_i-2n\log 2-2n+ny/3 .
+\]
+Subtract this from \eqref{rec:12} and use the mean square lower bound. For \(W>0\) this gives
+\[
+ n^{-1}\log(P_{XY}/W^2)\ge2\log2-2\gamma+y^2-y/3
+              \ge2\log2-2\gamma-1/36>1/5 .
+\]
+The last comparison is included in \texttt{log\_tests}. Combining with \eqref{rec:8}, including \(W=0\), gives
+\begin{equation}\label{rec:13}
+                      R_{XY}\ge\max(1+nt,e^{n/5}t).
+\end{equation}
+
+\subsection{Bounds for a center and its neighbors}\label{rec:s7}
+
+Fix a center \(X\) with \(j\ge1\) neighboring packets \(Y_i\). Put \(s=j+1,\ t_i=t(X,Y_i),\ T=(\prod_i t_i)^{1/j}\) and write \(R_*\) for the normalized permanent of the center and these leaves. It suffices to consider positive edges. Two useful bounds for every \(n\) are
+\begin{equation}\label{rec:14}
+ \log R_{\rm leaves}\ge jn(\log j-1-\gamma)-j\log F_n+\sum_i\log t_i,
+\end{equation}
+\begin{equation}\label{rec:15}
+ \log R_*\ge\max\left(A_j+\sum_i\log t_i,\ B_j+n\sum_i\log t_i\right).
+\end{equation}
+For \eqref{rec:14} use log Jensen for the leaves with covariance \(I+jM\), \(M=XX^*\). The cost is \(jn-\log\det(I+jM)\le jn\) and a leaf root contributes \(\log(1+j y^*M y)-\gamma\). Apply \eqref{rec:9} and \(P_X\ge1\).
+
+For \eqref{rec:15} write \((n)_l=n(n+1)\cdots(n+l-1)\), \(L=\log(n)_{ns}-nsH_{n-1}\). Project the roots onto the \(n\)-space \(E\) of \sref{rec:s5.2}, decreasing only the numerator in the desired comparison. For \(B>0\) on that space, change variables in the Gaussian norm by \(z=B^{1/2}w\), integrate the radial variable and apply log Jensen to the direction \(\xi\) uniform on the complex unit sphere. This gives
+\begin{equation}\label{rec:16}
+ \log R_*\ge L+\log\det B-n(s+1)\log(\tr B/n)
+                      +\sum_{v}\log(v^*Bv)-\sum_{\rm packets}\log P_i .
+\end{equation}
+Indeed the radial factor is \((n)_{ns}(\xi^*B\xi)^{-n(s+1)}\), and the mean log of a coordinate modulus squared is \(-H_{n-1}\) by dividing a standard Gaussian coordinate by the Gaussian radius and subtracting the two log means. For the \(B\) of \eqref{rec:11} the trace is \(n\) and the determinant is at least \((1+2n)/3^n\) by expansion. Use \eqref{rec:11} also for the center, giving
+\[
+                         B_j=L+\log(1+2n)-n\log3 .
+\]
+
+For the other bound take \(\tau=j+3/2,\ h(\lambda)=\max(1+\lambda,\tau\lambda)\), \(B=h(M)\) on \(E\). The center logs sum to at least \(\tr (M\log B)\) by scalar Jensen in an eigenbasis. Each leaf contributes at least \(n\log\tau+\log(P_XP_{Y_i}t_i/F_n)\) by \eqref{rec:9}. Drop \((j-1)\log P_X\ge0\). Use the upper tangent of \(\log(\tr  B/n)\) at \(s+1\) in \eqref{rec:16}. Since the eigenvalues of \(M\) sum to \(n\), this yields
+\begin{equation}\label{rec:17}
+ \begin{split}
+ H_\tau&=\inf_{\lambda>0}
+ \left(\tau+\frac{(1+\lambda)\log h(\lambda)-h(\lambda)+1}{\lambda}\right),\\
+ A_j&= L-j\log F_n+
+         n\big[H_\tau+j\log\tau-(s+1)\log(s+1)+s-\tau\big].
+ \end{split}
+\end{equation}
+The summand before dividing by \(\lambda\) vanishes at zero. On the first branch the expression in the infimum is at least \(\tau\). On the second it is \((1+1/\lambda)\log(\tau\lambda)+1/\lambda\) with derivative of sign \(\lambda-\log(\tau\lambda)\). For \(j=1\) this is positive. For \(j\ge2\) a possible interior minimum is at the larger root \(y>1\) of \(y=\log(\tau y)\), with value \(y+1+1/y\). Thus a lower bound uses the minimum of \(\tau\) and this value evaluated at any \(1\le a\le y\). The routine \texttt{hbound} keeps \(a\le\log(\tau a)\) by lower-log tests. It needs no assertion that its upper search endpoint brackets the root.
+
+\subsubsection{Two roots per packet}\label{rec:s7.1}
+
+Let \(\gamma_0\in[0,1]\) be the modulus of the inner product of the two center roots. Write \(x=\gamma_0^2\), \(K_j=(2j+3)!\exp(-2j-2)\). Then
+\begin{equation}\label{rec:18}
+                                  R_*\ge K_j T^j .
+\end{equation}
+In \eqref{rec:16} use \(B\) of eigenvalues \(1\pm h\) in the ordered eigenbasis of \(M\) of eigenvalues \(1\pm\gamma_0\), where \(h=\min(\gamma_0,3/4)\). Each center load is \(1+h\gamma_0\) by using the sum and difference of the two roots after phase alignment, with endpoints by continuity. We have \(P_X=1+x,\ F_2=1,\ B\succeq[(1+h)/(1+\gamma_0)]M\). By \eqref{rec:9} the factor in addition to \(K_j T^j\) is at least
+\[
+ (1-h^2)(1+h\gamma_0)^2(1+x)^{j-1}
+                    \left(\frac{1+h}{1+\gamma_0}\right)^{2j}.
+\]
+The multiplier per extra leaf is at least one, directly when \(h=\gamma_0\), otherwise by \((1+\gamma_0)^2\le2(1+x)\). At \(j=1\) and \(\gamma_0\le3/4\), \((1-x)(1+x)^2\ge1\) since \(x+x^2\le1\). For larger \(\gamma_0\) the factor decreases to \((7/16)(7/4)^2(7/8)^2>1\). This proves \eqref{rec:18}.
+
+We also need a bound retaining information from roots with small projection on the center plane. Put
+\[
+ m=2j+3,\quad k=m+1,\quad \delta=1/m,\quad d=1-\delta,\qquad
+ f(x)=\frac{(1-d^2x)(1+dx)^2}{1+x}.
+\]
+Then
+\begin{equation}\label{rec:19}
+ R_*\ \ge\ K_j\min_{\eta=0,1}
+       f(\eta)\left(d\sqrt{1+\eta}\sqrt T+\delta/\sqrt2\right)^{2j},
+ \qquad f(0)=1,\quad f(1)=\frac{(2m-1)^3}{2m^4}.
+\end{equation}
+On the plane take \(B=\delta I+dM\). Use the law of \(\sqrt L B^{1/2}\xi\) there with \(L\) gamma of shape \(k\), \(\xi\) uniform on the unit sphere, and an independent standard Gaussian off the plane. The log density relative to the standard Gaussian has expectation
+\[
+                 -\log\det B-\log\Gamma(k)+(k-2)\psi(k).
+\]
+Indeed in two complex dimensions the original squared radius is gamma of shape two. The extra radial density is \(L^{k-2}/\Gamma(k)\). The mean change in the Gaussian exponent from \(B\) vanishes since its trace is two.
+
+For a unit root \(v\), set \(c=v^*Bv\) (zero extension), \(b=\|(I-E)v\|^2\). The expected log squared modulus in this law is at least
+\begin{equation}\label{rec:20}
+                         \psi(k)-1+\log(c+\delta b).
+\end{equation}
+To see it, the plane term has squared modulus \(cLU\) with \(U\) uniform on \([0,1]\), by the ratio of two independent exponentials to their sum. Its expected log is \(\log c+\psi(k)-1\). For the additional Gaussian of variance \(b\), averaging its relative angle gives the log of the larger squared modulus. This follows by expanding the logarithm of \(1+r e^{i\theta}\) for \(r<1\), with equality of moduli a null event. Integrating the excess against its exponential radius gives \(\int_{cLU/b}^\infty e^{-s}ds/s\). With \(r=b/c>0\) the mean excess is
+\[
+ \begin{split}
+ \int_1^\infty\!\!\int_0^1(1+tu/r)^{-k}\,du\,\frac{dt}{t}
+ &=\frac r m\int_0^1\left[1-\left(\frac{rv}{1+rv}\right)^m\right]dv\\
+ &\ge\frac r m\int_0^1\frac{m}{m+rv}\,dv=\log(1+r/m).
+ \end{split}
+\]
+We used \(v=1/t\) and Bernoulli's inequality. When \(b=0\) the formula is exact. For \(c=0\) the actual value is \(\log b-\gamma\), and \eqref{rec:20} follows from \(H_m\le1+\log m\).
+
+Apply log Jensen with this law. There are \(k-2=2j+2\) roots, so the terms in \(\psi(k)\) cancel the density cost. The constant is \(K_j\det B\). Each root contributes \(\delta+d\,v^*M v\). The center factor after normalization, including the determinant, is \(f(x)\). For each leaf with loads \(u_1,u_2\), AM--GM gives \((\delta+d u_1)(\delta+d u_2)\ge(\delta+d\sqrt{u_1u_2})^2\). By \eqref{rec:9}, \(\sqrt{u_1u_2}\ge\sqrt{(1+x)P_{Y_i} t_i}\), and \(P_{Y_i}\le2\). Dividing by \(P_{Y_i}\) gives the leaf factor in \eqref{rec:19} with \(x,t_i\). Replacing \(t_i\) by \(T\) lowers the product by convexity of \(\log(a+b e^{z/2})\) in \(z\). The log of the resulting bound is concave in \(x\). Indeed \((\log f)''=-d^4/(1-d^2x)^2-2d^2/(1+dx)^2+1/(1+x)^2\le0\) since \(2d^2\ge1,\ d\le1\), and the remaining log is concave by composition. The endpoint minimum gives \eqref{rec:19}.
+
+\subsection{Deletion inequalities for a nonnegative symmetric matrix}\label{rec:s8}
+
+Suppose \eqref{eq:recip} fails for a fixed \(n\), and take a counterexample with the least number of packets. For a subset \(S\) write \(Z_{-S}\) for the permanent of the principal submatrix of \(I+t\) omitting \(S\), with empty permanent one. Minimality and \eqref{rec:7} give
+\begin{equation}\label{rec:21}
+                         R_S^2<Z/Z_{-S}\qquad(S\ne\varnothing).
+\end{equation}
+Indeed \(Z>R_{[b]}^2\ge R_S^2 R_{[b]\setminus S}^2\ge R_S^2 Z_{-S}\). We bound the cost of deleting vertices from \textbf{any} principal submatrix, using global upper bounds \(r,e\) for each off-diagonal row sum and sum of squares respectively. Write \(z\le1\) for an upper bound on all edges.
+
+For a current matrix \(V\) write \(N_{ij}=\per V(i\mid j)/\per V\), omitting row \(i\) and column \(j\). The matrix \(N\) is symmetric with \(N_{ii}\le1\) by adding a loop. The following facts hold.
+
+\begin{itemize}
+\item For \(i\ne j,\ N_{ij}\le1/2\). In the numerator one may require a third vertex to move and in the denominator impose the same condition, with the inequality understood after cross multiplication.
+\item The off-diagonal entries of \(N\) have a positive semidefinite completion with diagonal at most \(1/2\).
+\end{itemize}
+
+To prove both, fix a collection of disjoint oriented odd cycles of length at least three. On the remaining set \(D\) let \(H(S)\) be the weighted perfect-matching sum on \(S\subset D\), zero at odd size, one on the empty set. The mass of loops, doubled edges and even cycles is \(\sum_S H(S)^2\). Overlaying two matchings gives two colorings for each even polygon, accounting for its orientations, and one for each double edge. A minor with distinct ends \(i,j\) has also a path between them and its mass for this collection is
+\(\tfrac12\sum_S H(S)H(S\triangle\{i,j\})\)
+when both ends lie in \(D\), zero otherwise. The path orientation is prescribed but has two alternating colorings, even for one edge. Cauchy--Schwarz gives the first assertion, also when a third vertex is required to move since its membership in \(S\) is unchanged, or it is already on an odd cycle. For the second, take vectors with entries \(H(S\triangle\{i\})\) for \(i\in D\), zero for \(i\) on a fixed odd cycle. Use an orthogonal sum over collections with each vector scaled by the square root of the collection weight divided by \(2\per V\) under the radical. This gives exactly the desired inner products and diagonal bound.
+
+If \(a\) is a deleted vertex's incident row and \(N\) refers to the remaining submatrix, its deletion cost is \(1+a^{\mathsf T}Na\) by specifying both arrows. Also \(1-N_{ii}=\sum_{j\ne i}t_{ij}N_{ij}\). Thus
+\begin{equation}\label{rec:22}
+ 1+a^{\mathsf T}Na
+ \le 1+\sum a_i^2+2\sum_{i<j}a_i a_j(1-t_{ij})N_{ij}
+ \le p_g=1+g r^2+(1-g)e
+\end{equation}
+whenever \(0\le g\le1/2\) bounds \((1-t_{ij})N_{ij}\) on all submatrices. We can always take \(g=1/2\). After a specified neighbor of weight \(t\) is lost, a valid price is
+\begin{equation}\label{rec:23}
+ q_g(t)=1+g(r-t)^2+(1-g)(e-t^2),\qquad q_{1/2}(t)=p_{1/2}-rt .
+\end{equation}
+On the feasible range \(0\le t\le\min(z,r,\sqrt e)\) these are at least one, decreasing and concave.
+
+For a sharper \(g\) let \(p\) be any current common price bound. At two endpoints of an edge \(u\) write \(x,y\) for their exterior incidence rows, \(N_0\) for the normalized minors on the exterior, and
+\[
+ A=x^{\mathsf T}N_0 x,\quad B=y^{\mathsf T}N_0y,\quad w=x^{\mathsf T}N_0 y,\qquad
+ \epsilon=(1/2-1/p)_+ e .
+\]
+We have \(A,B\le p-1\). The diagonal of \(N_0\) is at least \(1/p\), hence \(N_0+(1/2-1/p)_+I\succeq0\) by the completion. Apply its quadratic form to \(x-y\) using nonnegative rows to get \(w\le(A+B)/2+\epsilon\). The open path relative to the exterior has mass \(u+w\). The total relative mass is at least \(1+A+B+u^2+2uw\) by counting both fixed, just one fixed, a doubled edge and the two possible directions of a single direct arrow. For \(\epsilon<1/2\) it therefore suffices to check
+\begin{equation}\label{rec:24}
+ (1+g)u^2+(2gw+w-1)u+g(1+2w-2\epsilon)-w\ge0
+\end{equation}
+for \(0\le u\le z,\ w=0,p-1+\epsilon\). The expression is affine in \(w\) and the denominator \(1+u^2+2uw+2w-2\epsilon\) is positive. This is the test in \texttt{discount}.
+
+\subsubsection{Joint deletion}\label{rec:s8.1}
+
+With \(q=q_{1/2}(u)\) the cost of deleting both endpoints together satisfies
+\begin{equation}\label{rec:25}
+                        Z/Z_{-ij}\le(q+u)^2-2u .
+\end{equation}
+This also holds inside any submatrix containing those endpoints. Normalize throughout by the exterior permanent. Direct arrows contribute \(u^2+2uw\), with \(w\le q-1\) by the diagonal and half-cofactor bounds and Cauchy--Schwarz on the two exterior rows. With no direct arrow and one specified endpoint \(i\) fixed, the mass is \(1+B\le q\). With \(i\) moving and \(j\) fixed it is \(A\le q-1\). With both moving and no direct arrow, expand at \(i\) using only its exterior row. The minors on the deletion of \(i\) must have \(j\) moving. Their off-diagonal entries relative to the exterior are at most \(B/2\) by the conditional half bound, since the mass with \(j\) moving and \(i\) absent is \(B\). Their diagonal entries are at most \(B\) by loop extension. This part is at most \((q-1)B\). The total with no direct arrow is at most \(q^2\), proving \eqref{rec:25}.
+
+For the center and \(j\) leaves of \sref{rec:s7}, use \(p=p_g,\ q=q_g\) and normally set \(d_*(T)=p\). Then
+\begin{equation}\label{rec:26}
+                          Z/Z_{-*}\le d_*(T)q(T)^j .
+\end{equation}
+Delete the center first and apply \eqref{rec:23} at each leaf, then AM--GM, concavity and monotonicity of \(q\). If \(g=1/2,\ r\ge2\) we can instead take
+\[
+              d_*(T)=\min\left(p,\ q(T)+2T-\frac{2T-T^2}{q(T)}\right).
+\]
+Delete the endpoints of the largest chosen edge \(u\) jointly by \eqref{rec:25}. Dividing its price by \(q(u)\) gives the second expression at \(u\). It decreases on the feasible interval since \(q(t)=p-rt,\ r\ge2,\ 0\le t\le1\). Use \(u\ge T\) and the same product estimate for all \(j\) factors of \(q\). Larger choices of the constant part \(p\) in \(q=p-rt\) also work, as the right side of \eqref{rec:25} increases in \(q\) and the remainder after division does too.
+
+\subsection{Excluding the tails and bounding row sums}\label{rec:s9}
+
+Let \(z_0\) be the true largest off-diagonal entry. It is positive since otherwise \(Z=1\). For the decreasingly ordered positive edges in any row, \eqref{rec:14}, \eqref{rec:21} and a uniform deletion bound \(p\) give
+\begin{equation}\label{rec:27}
+ t_{(j)}\le\sqrt p\,F_n(5/j)^n,\qquad
+ r_{\rm true}\le C_n p^{1/(2n)}z_0^{\,1-1/n},\qquad
+ C_n=\frac{5n F_n^{1/n}}{n-1}.
+\end{equation}
+Indeed \(e^{1+\gamma}<5\) by \texttt{log\_tests}, and the sum of the decreasing minimum of the rank bound and \(z_0\) is bounded by its integral from zero to infinity. Here \(r_{\rm true}\) is the maximum row sum. One can always use \(p=1+r_{\rm true}^2\) since the sum of squares is at most the squared sum.
+
+For \(n\ge50\), \(n!\le \exp(1)n(n/\exp(1))^n\) by the upper integral bound on the sum of logarithms. Hence \(F_n^{1/n}\le n/5\), using \(2(1+\log n)/n-2+\log5<0\) at 50 and monotonicity. Thus \(C_n\le n+2\) and
+\[
+              p\le1+(n+2)^2p^{1/n}z_0^{\,2-2/n}.
+\]
+Now \(4n^2\le e^{n/5}\) by the test at 50 and monotonicity, so \((4n^2)^{1/n}<2\). Since \((p-1)/p^{1/n}\) increases, \(p\le4n^2\) and then \(p\le1+2(n+2)^2 z_0^{2-2/n}\). If \(z_0\le1/(4n)\), this is at most \(1+n z_0\) using \((4n)^{2/n}\le4/3\) (decreasing, and \(200^2<(4/3)^{50}\)). Otherwise \(p\le(4n+2(n+2)^2)z_0\le e^{n/5}z_0\). Both contradict \eqref{rec:21} on the largest edge by \eqref{rec:13} and two deletions.
+
+For \(2\le n<50\), \eqref{rec:27} gives initial \(r=e=110\) when \(n=2\), and \(r=e=10^4\) otherwise. Indeed \(C_2=10\), \(C_n\le5n^2/(n-1)\le251\) for \(3\le n\le49\), and \(r^2/(1+r^2)^{1/n}\) increases and exceeds \(C_n^2\) at those proposed bounds. Entries are at most one.
+
+Take \(m=20000\) for \(n=3\), \(10000\) otherwise. For \(n\ge3\) and \(z_0\le1/m\), \eqref{rec:27} gives \(r_{\rm true}^2\le n z_0\). By the same increasing function this amounts to
+\(C_n^{2n}(1+n z_0)z_0^{n-2}\le n^n\),
+checked at \(1/m\) by \texttt{verify\_degree} as
+\[
+ (5n)^{2n}(n!)^4(n+m)\le n^{3n}(n-1)^{2n}m^{n-1}.
+\]
+Again \eqref{rec:13} contradicts \eqref{rec:21}. For \(n=2,\ z_0\le10^{-4}\) the same comparison gives \(r_{\rm true}\le11\sqrt{z_0}\), since \(121^2>10^4(1+121/10^4)\). Thus \(p\le1+121z_0<2\), and in \sref{rec:s8} we have \(\epsilon=0,\ w\le p-1\). Consequently \((1-u)N_{ij}\le u+w\le122z_0\). The new price excess in \eqref{rec:22} is at most \(122\cdot121 z_0^2+11z_0^{3/2}<2z_0\), again impossible.
+
+\subsubsection{Prefix bounds on the remaining range}\label{rec:s9.1}
+
+Fix an interval \([l,z]\) containing \(z_0\), and current caps \(r,e,g\) as in \eqref{rec:22}. Given a row, let \(T\) be the geometric mean of its first \(j\) entries in decreasing order. Write \(h=\log d_*(T)+j\log q_g(T)\). In every case \(j\log T\le j\log z\). For \(n\ge3\), \eqref{rec:15}, \eqref{rec:21} and \eqref{rec:26} give
+\begin{equation}\label{rec:28}
+                  j\log T\le\min\{(h-2A_j)/2,\ (h-2B_j)/(2n)\}.
+\end{equation}
+For \(n=2\) put \(H=h-2\log K_j\). Equations \eqref{rec:18}--\eqref{rec:19} give
+\begin{equation}\label{rec:29}
+ j\log T\le H/2,\qquad
+ \sqrt T\le\max_{\eta=0,1}
+ \frac{[m\exp((H-2\log f(\eta))/(4j))-1/\sqrt2]_+}
+                       {(m-1)\sqrt{1+\eta}},\qquad m=2j+3.
+\end{equation}
+Only one of the two endpoints in the minimum in \eqref{rec:19} has to be below the price. This explains the maximum here. If both positive parts vanish, a positive \(T\) is impossible.
+
+For a trial \(t>0\), either \(j\log T\le j\log t\), or all the right sides evaluated at \(t\) are still valid, since the price decreases. Thus one can intersect the old cap with the larger of \(j\log t\) and the bound from \eqref{rec:28} or \eqref{rec:29} at \(t\). Zero gives the unconditional bound. Trials outside the feasible range above its upper endpoint are harmless by the first alternative. A missing entry makes this and all subsequent log prefixes minus infinity.
+
+Let \(b_j\) be the resulting upper bounds on prefixes through \(N\), starting with \(b_0=0\). Merge consecutive segments having increasing slopes until the slopes are nonincreasing. Each merge raises or preserves intermediate heights. Let \(u_i\) be the resulting slopes counted with unit multiplicities. Then for \(\alpha=1,2\)
+\begin{equation}\label{rec:30}
+                        \sum_{i=1}^N t_{(i)}^\alpha
+                          \le\sum_{i=1}^N\exp(\alpha u_i).
+\end{equation}
+Indeed the sum of positive parts of the sorted logs above any threshold is the maximum translated prefix sum, bounded by the sum of the corresponding positive parts for the \(u_i\). Integrate against \(\alpha^2 e^{\alpha t}\,dt\) over thresholds \(t\), since \(\int_{-\infty}^x (x-t)\alpha^2 e^{\alpha t}dt=e^{\alpha x}\). This proof allows missing entries. Even an unsorted continuation on the right works if its prefixes dominate the remaining log prefixes, since every translated prefix is bounded by the full positive-part sum.
+
+For \(n\ge3\) use \eqref{rec:27} beyond \(N\), adding at most
+\[
+                    L_N=\frac{\sqrt p\,F_n5^n}{(n-1)N^{n-1}}
+\]
+to the first sum, and \(zL_N\) to the second. For \(n=2\), use the loose bound \(b_j=(j+1)\log p/2-\log K_j\) at \(j=N\) and for all \(j>N\), from \eqref{rec:18} and \(j+1\) individual deletions. The slope list through \(N\) ends at this height. Continue it with the differences of these loose bounds. Their exponentials satisfy
+\[
+       \exp(b_j-b_{j-1})=\frac{\sqrt p\,\exp(2)}{(2j+3)(2j+2)}
+                    \le 2\sqrt p/j^2 .
+\]
+For example \(\exp(2)<8\) follows from \(\exp(1)<11/4\) by its series. The extension of \eqref{rec:30} just proved permits tail additions \(2\sqrt p/N\) and \((2\sqrt p/N)(2\sqrt p/N^2)\). The argument bounds the \textbf{combined} sums, even if an individual true tail exceeds the corresponding slope tail. In either degree range the second sum is also at most \(z\) times the first sum. Intersect with the old row bounds. These new bounds apply uniformly to all submatrices by nonnegativity, since the row estimate was for the original full lists.
+
+\subsection{Finite certificate and rounding proof}\label{rec:s10}
+
+The remaining check is a cover by closed intervals for \(z_0\in[1/m,1]\) for each integer \(2\le n<50\). All endpoints and all tests in \texttt{verify.py} use integers, with no floating point arithmetic. The following describes the certificate algorithm sufficiently to reproduce or change the cover.
+
+\begin{enumerate}
+\item For an interval \([l,z]\) initialize the row caps of \sref{rec:s9} and \(g=1/2\). Use \(N=136,140,80\) for \(n=2,3,\ge4\), respectively. Compute the bounds in \sref{rec:s9.1} by \texttt{general\_step} or \texttt{binary\_step}. The coefficients from \eqref{rec:15}, \eqref{rec:18} and \eqref{rec:19} are computed by \texttt{stars}. The suggested trial points are only for tightening, with each cap certified by the two alternatives following \eqref{rec:29}. In particular the bisections in \texttt{binary\_step} select the larger of the two alternative bounds at each tested point.
+\item If \(r<l\) or \(e<l^2\), the interval is excluded. Otherwise, for \(n=2,\ z\le0.72\) the program tries to decrease the half-cofactor bound using \eqref{rec:24} with the price from the new row caps and the current \(g\). It can always fall back to \(1/2\). A candidate is used only after checking both quadratics by endpoints and, when internal, the vertex. No convergence guarantee for this iteration is needed.
+\item By \eqref{rec:22}--\eqref{rec:25} an upper bound for deleting the largest edge's endpoints is
+\[
+ U=\min\{p_g q_g(l),\ p_{1/2}q_{1/2}(l),\ (q_{1/2}(l)+z)^2-2z\}.
+\]
+In the last term, first enlarge \(q_{1/2}(z_0)\) to \(q_{1/2}(l)\ge1\), then enlarge \(z_0\) to \(z\) using monotonicity at this fixed parameter. If \(U\le\max(1+nl,e^{n/5}l)^2\), \eqref{rec:13} contradicts \eqref{rec:21}. For \(n=2\) use just \(1+nl\). Otherwise repeat, or bisect the interval and start each child afresh. Exceeding the iteration limit or encountering slow progress \textbf{never} certifies an interval. The routine \texttt{check\_cover} requires adjacent intervals with matching endpoints, the stipulated first and last endpoints, and positive successful step counts.
+\end{enumerate}
+
+For the arithmetic, let \(S=10^{12}\) and represent a real number by an integer in units of \(1/S\). Integer division rounds down, \texttt{up} rounds up, including for negative numerators. The following details justify all nonrational evaluations.
+
+\begin{itemize}
+\item The bracket for \(\log2\) is \([693147180559,693147180560]/S\). The series \(2\sum_{j\ {\rm odd}\ge1}3^{-j}/j\) through \(j=39\) and tail at most \(3/3^{41}\) verify it by rational arithmetic. For \texttt{loglo} reduce the ratio by \(2^k\) to \(u\in[1,2)\) using bit lengths and comparison. For \(\log u\) use the first 14 positive terms in \(2\operatorname{atanh}((u-1)/(u+1))\), rounding all nonnegative operations down. Add \(k\) times the appropriate end of the bracket. Negating the lower log of the reciprocal gives an upper log.
+\item For \texttt{expup} an argument below \(-30\) gives at most one unit since \(40\log2<30\) and \(2^{40}>S\). Otherwise choose the integer \(k\) by division by the lower endpoint of the bracket, and upper-bound the residual \(x-k\log2\) by using the lower endpoint for \(k\ge0\) and the upper for \(k<0\). This upper argument is checked to be in \([0,0.7]\). The degree-15 Taylor polynomial evaluated upwards by nested multiplication, plus one unit, suffices. The remainder is at most \(2(0.7)^{16}/16!\) by the geometric tail ratio \(0.7/17\). Multiply by \(2^k\) upwards. In the largest-edge test the reciprocal of an upper exponential gives a lower bound for \(e^{n/5}\). For square roots the integer square root of the scaled product plus one is an upper bound.
+\item In \texttt{stars} the harmonic number, \(\log F_n\), and logs being subtracted are rounded up. Positive terms and the correction \(\log f(1)\) are rounded down. The rising factorial starts at \(n\) and the step for \(j\) ends at \(n(j+2)-1\). In \eqref{rec:29} the subtracted \(1/\sqrt2\) uses a lower integer square root. Replacing a nonpositive numerator by one tick after division gives a valid upper bound for its positive part. In \eqref{rec:23} the subtracted \(t^2\) is rounded down. For \(g=1/2\) one may use the upper rounded \(p-rt\) directly, as in \eqref{rec:26}. The subtracted quotient there is rounded down with an upper denominator. Only feasible trials matter. In \eqref{rec:24} rounding \(\epsilon\) upwards both lowers the quadratic and enlarges the interval of \(w\). In \texttt{rows} segment comparisons and merges are exact on the input caps, with the exponential of each slope rounded up. Tail additions, row caps, prices and the joint bound are rounded up. The final target is rounded down.
+\end{itemize}
+
+The certified cover has 416 intervals, 33 at size two, and 1,223 successful iterations counted on the final intervals. Together with the analytic tails of \sref{rec:s9} this proves \eqref{eq:recip}.\hfill\(\square\)

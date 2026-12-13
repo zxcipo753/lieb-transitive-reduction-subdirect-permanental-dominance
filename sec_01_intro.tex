@@ -13,9 +13,14 @@ The embedding of \(B\) is part of the data. For a nonzero finite-dimensional uni
    =\frac{1}{\chi(1)}\sum_{g\in B}\chi(g) f_A(g),\qquad
  M_B(f)=(f(g^{-1}h))_{g,h\in B}.
 \]
-Write \(\Ddom(B)\) for \emph{trace dominance}, the assertion \(I_\chi^B(A)\le P(A)\) for all \(A\) and \(\chi\in\Irr(B)\). Direct sums give averages weighted by dimension. Lieb's permanental dominance conjecture (PDC) asks for \(\Ddom(B)\) in every action \cite{Lieb1966,Wanless2022}. The determinant lower bound for generalized matrix functions goes back to Schur \cite{Schur1918}. The opposite inequality has a different character. Even results on ordinary immanants, as in \cite{JamesLiebeck1987,Pate1999}, concern the full symmetric group, whereas the two projections of an intransitive group can be coupled through an arbitrary common quotient.
+For invariant parts \(\Omega_i\) put \(A_i=A[\Omega_i]\), \(P_i=P(A_i)\), \(D_i=D(A_i)\) and, when \(P_i>0\), \(\delta_i=D_i/P_i\). Write
+\[
+ M_H(A)=M_H(f_A),\qquad Z_B(A)=\sum_{g\in B}|f_A(g)|^2,\qquad
+ Z(A)=Z_{S_n}(A)=\per(A\circ\bar A).
+\]
+The norm of \(M_H(A)\) is the operator norm for counting measure. We reserve \(L(B,\rho,A)\) for the normalized trace. Write \(\Ddom(B)\) for \emph{trace dominance}, the assertion \(I_\chi^B(A)\le P(A)\) for all \(A\) and \(\chi\in\Irr(B)\). Direct sums give averages weighted by dimension. Lieb's permanental dominance conjecture (PDC) asks for \(\Ddom(B)\) in every action \cite{Lieb1966,Wanless2022}. The determinant lower bound for generalized matrix functions goes back to Schur \cite{Schur1918}. The opposite inequality has a different character. Even results on ordinary immanants, as in \cite{JamesLiebeck1987,Pate1999}, concern the full symmetric group, whereas the two projections of an intransitive group can be coupled through an arbitrary common quotient.
 
-\subsection{Six main results}
+\subsection{Main results}
 
 \begin{theorem}[Unconditional transitive reduction]\label{thm:transitive}
 The following assertions are equivalent.
@@ -40,29 +45,34 @@ Universal PDC is equivalent to the conjunction of the following tests, with the 
 \item[P3] \(\per G^+\le P(A)\) for \(a=2,3,4\) and \(b\ge8\).
 \item[P4a] \(\per G^-\le P(A)\) for \(a=2,5\) and \(b\ge6\), or \(a=3,4\) and \(b\ge5\).
 \item[P4b] The signed coset inequality \eqref{eq:signed} for the specified transitive groups with giant top and \(a=3,4,5\).
-\item[P4c] The amplified character inequality \eqref{eq:amptest} for linked pairs of two-letter actions and the specified unlinked powers of four-letter actions.
+\item[P4c] The amplified character inequality \eqref{eq:amptest} for the specified unlinked powers of four-letter actions.
 \end{description}
 \end{theorem}
 
-The list allows arbitrary heights of block towers. The finite calculations distinguish all 249 primitive actions in degrees \(2\) through \(32\) and treat 885 distinct nonscalar transpose pairs in degrees \(13\) through \(19\). The number of packets and the amplification parameters remain unbounded. The theorem leaves the displayed families of inequalities to be proved.
+The first test is Marcus's block-permanent conjecture in this range \cite{MarcusMinc1965,CheonWanless2005,Tubbenhauer2026}. The classification uses the eight-type O'Nan--Scott convention \cite{Praeger1993,BaddeleyPraeger2003}. The list allows arbitrary heights of block towers. The finite calculations check the supplied representatives for all 249 catalogue entries in degrees \(2\) through \(32\) and treat 885 distinct nonscalar transpose pairs in degrees \(13\) through \(19\). The number of packets and the amplification parameters remain unbounded. The list separates the inputs used for the reduction from further results on its individual tests. In particular Theorem~\ref{thm:reciprocal} below handles linked pairs even at degree two.
 
 \emph{Vector dominance} means \(\|M_B(f_A)\|\le P(A)\), with the operator norm on counting \(\ell^2(B)\). For \(S_n\) this is the permanent-on-top problem. \emph{Absolute dominance} means \(\sum_{g\in B}|f_A(g)|\le P(A)\). These conditions become particularly useful on graphs of isomorphisms.
 
+\Needspace{12\baselineskip}
 \begin{theorem}[Quantitative Chollet inequality and twisted graphs]\label{thm:square}
 For every \(n\ge1\),
-\[
- Z(A):=\per(A\circ\bar A)=\sum_{g\in S_n}|f_A(g)|^2
- \le P(A)^{499/250}D(A)^{1/250}.
-\]
+\begin{equation}\label{eq:sharp}
+ Z(A)^{50}=\per(A\circ\bar A)^{50}
+ \le P(A)^{97}D(A)^3.
+\end{equation}
 Let \(\phi:B_1\to B_2\) be an isomorphism between permutation groups of arbitrary degrees, \(H=\{(g,\phi(g))\}\), and \(f(g,\phi(g))=f_{A_1}(g)f_{A_2}(\phi(g))\). With \(P_i=P(A_i)\), \(D_i=D(A_i)\),
 \[
  \|M_H(f)\|\le \sum_H |f|
- \le (P_1P_2)^{499/500}(D_1D_2)^{1/500}.
+ \le (P_1P_2)^{97/100}(D_1D_2)^{3/100}.
 \]
-With positive diagonals, the bounds are strictly below \(P(A)^2\) and \(P_1P_2\), respectively, if some input has a nonzero off-diagonal entry.
+\nopagebreak With positive diagonals, the bounds on \(Z(A)\) and the graph sum are strictly below \(P(A)^2\) and \(P_1P_2\), respectively, if some input has a nonzero off-diagonal entry.
 \end{theorem}
 
-Chollet asked for the mixed inequality \(P(A\circ B)\le P(A)P(B)\) \cite{Chollet1982}. Our argument adapts Teng Zhang's proof \cite{Zhang2026}, without claiming priority for the qualitative inequality or optimality of the exponent \(499/250\). We give the Gaussian and entropy arguments in full, allowing a weaker deletion estimate, rescaling the mass of moved letters, and certifying the final scalar comparison by rational intervals.
+Chollet asked whether \(P(A\circ B)\le P(A)P(B)\) \cite{Chollet1982}.
+For correlations Liu \cite[Proposition 9.B, (9.7)--(9.8)]{Liu2026Chollet} obtains
+\(Z\le P^{2-1/496}\exp(-(1-1/496)U)\) with \(U\ge0\). We improve the pure-power gain to \(3/50\). The remainder matters for pointwise comparisons. Zhang's proof \cite{Zhang2026} supplies the Gaussian and entropy method, with antecedents in \cite{AnariRezaei2025,Radhakrishnan1997}. Ma \cite{Ma2026} treats restricted rank and a tight-frame case of order nine. The qualitative graph deduction is the two-projection argument of \cite[Theorem 2(b)]{WuPeng2026ImprimTrace}.
+
+We bound mass outside the two likeliest off-diagonal destinations by a third deletion. Two conditional predictions then give enough entropy savings to certify the gain on 1,132 rational boxes. For the optimal gain in \(Z\le P^{2-\alpha}D^\alpha\) a rank-two example of order 22 gives \(3/50\le\alpha^*<879/1000\). We also prove \eqref{eq:powers} for all real powers \(s\ge2\), with \(\alpha_3^*<199/100\). On \(k\) faithful copies the absolute sum is at most \(\prod_i P_i\delta_i^{1-97/(50k)}\). If every pair determines the element and \(k\ge4\), the exponent becomes \(1-97/(25k)\). For three pairwise-determining coordinates the squared counting constant is exactly \(|L|\), where \(L\) is the kernel of multiplication of the three projection kernels, by \eqref{cnt:12}.
 
 For a surjection \(\phi_i:B_i\to Q\), set \(B_i(U)=\phi_i^{-1}(U)\), \(N_i=B_i(1)\), and \(B_1\times_Q B_2=\{(g,h):\phi_1(g)=\phi_2(h)\}\). A function \(f\) is of positive type if \(M_B(f)\succeq0\). A trace test on \(K\le B\) with bound \(p\) means \(\sum_K f(g)\chi(g)/\chi(1)\le p\) for all \(\chi\in\Irr(K)\). An intermediate test uses \(K=B_i(U)\) for some \(U\le Q\), with the same \(p_i\) for every \(U\). The conclusion on the fiber uses \(f_1(g)f_2(h)\) and bound \(p_1p_2\).
 
@@ -71,21 +81,24 @@ For finite abelian \(Q\), the intermediate tests imply all fiber trace bounds fo
 
 For arbitrary finite \(Q\), testing only the full groups and kernels suffices universally exactly for \(Q=1\) or \(|Q|\) prime. For \(S_3\) the cyclic preimages suffice, and for \(S_3\times C_m\), \(\gcd(m,6)=1\), the intermediate tests suffice. Even all subgroup tests can fail to imply the conclusion for \(D_{22}\) and \(A_4\), with unit bounds and respective fiber values \(190/169\) and \(401/400\).
 
-For permutation monomials with transitive projections, if the induced actions on the sets of kernel orbits have regular images, it suffices to establish trace dominance on \(B_1(R)\times_R B_2(R)\), where \(R\) is the intersection of the two action kernels in \(Q\).
+For permutation monomials, assume the comparison results in \sref{sec:solinputs}. For a subdirect product \(H\le\prod_i B_i\) with every \(B_i/(H\cap B_i)\) solvable, trace dominance for the actions of subgroups of each \(B_i\) on their invariant subsets implies trace dominance for \(H\). In particular a least-degree failure cannot have such a decomposition into two or more nonempty parts.
+
+Unconditionally, for permutation monomials with transitive projections, if the induced actions on the sets of kernel orbits have regular images, it suffices to establish trace dominance on \(B_1(R)\times_R B_2(R)\), where \(R\) is the intersection of the two action kernels in \(Q\).
 \end{theorem}
 
-The obstructions concern the enlarged class of functions. For permutation monomials we also compare the exact energy with the generalized quadratic form of Lavi \cite{Lavi2026GenQuad} in \sref{sec:lavi}.
+The difference comes from the geometry of the cells. In particular \(C_3^2,C_4^2,C_2^6,D_{22},A_4,S_4\) all fall under the solvable coupling result. This allows unequal degrees and intransitive projections. For an arbitrary quotient acting faithfully on both cell sets we need just the two kernel bounds, by the unconditional square comparison \(\per(W^{\circ2})\le P(A)^2\) of Theorem~\ref{thm:reciprocal}. For permutation monomials we also compare the exact energy with the generalized quadratic form of Lavi \cite{Lavi2026GenQuad} in \sref{sec:lavi}.
 
 \begin{theorem}[Vector-state boundary]\label{thm:pot}
 Vector dominance holds for every regular action, every abelian or dihedral permutation group, and every subgroup of \(S_n\) for \(n\le4\). It fails on the natural \(S_n\) for \(n\ge5\) and on the natural \(A_n\) for \(n\ge9\). A rank-two Gram matrix of order nine satisfies
 \[
  \|M_{A_9}(f_A)\|/P(A)\ge 9540608/8663835>1.
 \]
-Disjoint powers give unbounded ratios. For \(A_5\) the bound holds if the five operators \(v_iv_i^*\) are linearly dependent, in particular if \(\rank A\le2\).
+Disjoint powers give unbounded ratios. For \(A_5,A_6\) the bound holds if the operators \(v_iv_i^*\) are linearly dependent, in particular if \(\rank A\le2\). It holds on \(A_7\) for the plane slopes of two equilateral triangles centered at zero together with zero, and on \(A_8\) for two squares centered at zero, with arbitrary radii and rotations.
 \end{theorem}
 
-The failure on \(S_5\) is due to Shchesnovich \cite{Shchesnovich2016}. Because splitting the regular convolution matrix by parity gives \(\|M_{S_n}\|\le 2\|M_{A_n}\|\), two disjoint copies of the order-seven fifth-root-of-unity Gram matrix of \sref{sec:spectra} (single-copy ratio \(35/24\)) already yield a violation on \(A_{14}\) of ratio at least \((35/24)^2/2=1225/1152>1\), and hence failure for all \(n\ge14\); the explicit nine-point construction in Theorem~\ref{thm:pot} lowers the alternating-group threshold directly to every \(n\ge9\). We leave unrestricted vector dominance on \(A_5,\ldots,A_8\) undecided. None of these vector violations is a violation of trace dominance.
+Shchesnovich \cite{Shchesnovich2016} proved failure on \(S_5\). The parity compression \(\|M_{A_n}\|\ge\frac12\|M_{S_n}\|\) converts the order-twelve enhancement \(62731/28800\) in \cite{FixedRankRates2026} to an alternating violation. Eriksson \cite{Eriksson2026Hafnian} gives a rank-two Laplace--hafnian formula and a ratio \(10/3\) at twelve. Our explicit witness lowers the sufficient degree for alternating failure from twelve to nine. Unrestricted vector dominance on \(A_5,\ldots,A_8\) remains open here. An excessive eigenvalue alone gives no trace violation.
 
+\Needspace{17\baselineskip}
 \begin{theorem}[Multi-orbit diagonals, balanced binary trees, and solvable axes]\label{thm:korbit}
 Let \(H\le\prod_{i=1}^k B_i\) be a subdirect permutation group on disjoint coordinate sets with coordinate axes \(N_i=H\cap B_i\).
 \begin{enumerate}[label=\textup{(\roman*)}]
@@ -94,11 +107,19 @@ Let \(H\le\prod_{i=1}^k B_i\) be a subdirect permutation group on disjoint coord
 \[
  \|M_H(A)\|\le\prod_{i=1}^k\Bigl\|M_{B_i\times_{B_i/L_i}B_i}(A_i\oplus\bar A_i)\Bigr\|^{1/2}.
 \]
-\item Assuming the companion solvable, non-giant primitive, and packet estimates \cite{PengWu2026Solvable,WuPeng2026Primitive,WuPeng2026NonGiantTops,PengWu2026Packets}, if every axis \(N_i\) is solvable (with arbitrary \(k\), arbitrary nonsolvable projections \(B_i\), and arbitrary couplings), then \(H\) satisfies vector dominance. Moreover, assuming \cite{PengWu2026SnAn,PengWu2026Solvable}, every subdirect product of natural symmetric and alternating groups in arbitrary mixed degrees satisfies trace dominance.
+\item Assuming the companion solvable, non-giant primitive, non-giant top and packet estimates \cite{PengWu2026Solvable,WuPeng2026Primitive,WuPeng2026NonGiantTops,PengWu2026Packets}, if every axis \(N_i\) is solvable (with arbitrary \(k\), arbitrary nonsolvable projections \(B_i\), and arbitrary couplings), then \(H\) satisfies vector dominance. Moreover, assuming the natural trace bounds \cite{PengWu2026SnAn}, every subdirect product of natural symmetric and alternating groups in arbitrary mixed degrees satisfies trace dominance.
 \end{enumerate}
 \end{theorem}
 
 Theorem~\ref{thm:korbit} is proved in \sref{sec:korbit}, together with an all-arity equivalence reducing closure over abelian coordinate quotients to single-coordinate nondegenerate projective squares, a counting-measure Brascamp--Lieb criterion for trivial-axis groups, and an unconditional degree-and-order upper bound on vector-dominance violations.
+
+\Needspace{12\baselineskip}
+\begin{corollary}[Local degrees \(a\in\{2,3,4\}\)]\label{cor:three}
+Assume the inputs of Theorem~\ref{thm:local} and the small-block comparisons \cite[Theorems 1, 2 and 4, with the inputs of Section 1.2]{PengWu2026SmallBlock}. Then universal PDC is equivalent to P3, P4b for \(a=3,4\), and P4c for \(a=4\), with the exclusions of \sref{sec:tests}.
+\end{corollary}
+\begin{proof}
+The exterior estimate in the cited Theorem 4 gives \(\per G^-\le\per|G^-|\le P(A)\) in every size. Theorems 1 and 2 there cover the giant kernel projections for \(5\le a\le19\) and every transitive five-letter block system, removing the five-letter signed test. For linked copies we use the square theorem proved here, including at size two. The remaining tests are necessary by the reverse implication of Theorem~\ref{thm:local}. For the remaining P4b tests the same Theorem 4 permits two further exclusions. It covers all types for \(D=A_3^b\) and all types without a trivial local factor for \(D=S_a^b\), \(a=3,4\). In the latter case a type surviving proper-subgroup induction is invariant under the transitive top, so either all local factors are nontrivial or they are all trivial. P3 covers the latter by \eqref{eq:inflated}. Thus these full bases require no further signed test. No bound on the number of packets follows. With the comparison results of \sref{sec:solinputs}, even the unlinked power test follows from the single-copy argument, as shown in Corollary~\ref{cor:nopower}.
+\end{proof}
 
 \subsection{Positivity and conventions}\label{sec:positive}
 A positive-type function is exactly a coefficient \(f(g)=\langle v,\pi(g)v\rangle\). Indeed, left translation preserves the Gram matrix \(M_B(f)\), so acts unitarily on the span of a realizing list, with \(v\) the vector at the identity. For \(f_A\) take \(\xi=\bigotimes_i\bar v_i\) and the slot action \(\pi(g)(\bigotimes x_i)=\bigotimes x_{g^{-1}i}\). Tensor products multiply coefficients. For any unitary \(R\),

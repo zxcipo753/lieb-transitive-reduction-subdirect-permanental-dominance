@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Standalone exact finite verification suite for the transitive reduction,
-grand-unification wall map, quantitative Chollet square inequality, Goursat
-quotient obstructions, order-four rational SOS certificates, and A_9 operator
-boundary. Pure Python standard library (>= 3.8), zero floating-point literals.
+local-degree boundary, quantitative Chollet square inequality (3/50 gain),
+solvable-coupling transfer, all-degree squared reciprocal packet inequality,
+Goursat quotient classification, order-four rational SOS certificates, and
+alternating-group operator boundary. Pure Python standard library (>= 3.8),
+zero floating-point literals, zero ordinary divisions, zero assertions.
 Stabilizer, catalogue, interval, and order-four polynomial certificate components
 incorporate exact data from Peng and Wu (2026).
 The original licence follows.
@@ -34,8 +36,9 @@ import json
 import base64
 from base64 import b64decode, b85decode
 from collections import Counter
-from fractions import Fraction as F, Fraction as Q
+from fractions import Fraction, Fraction as F, Fraction as Q
 from functools import lru_cache
+import hashlib
 from hashlib import sha256
 import itertools
 from itertools import combinations, permutations, product
@@ -1075,12 +1078,12 @@ def parity_test():
     check(sum(x*x for x in cosets)==sum(mon(A,g)*mon(A,h) for g,h in H)
           <=p*p,"trivial self fiber")
     def M(C):
-        return [[mon(C,compose(h,inverse(g))) for h in G] for g in G]
+        return [[mon(C,compose(inverse(g),h)) for h in G] for g in G]
     X,Y=M(A),M(B)
     Z=[[X[i][j]*Y[i][j] for j in range(6)] for i in range(6)]
     delta=Y[0][0]
     check(psd_real(X) and psd_real(Y) and psd_real(Z),"orbit Gram matrices")
-    check(all(Z[i][j]==mon(A,compose(h,inverse(g)))*mon(B,compose(h,inverse(g)))
+    check(all(Z[i][j]==mon(A,compose(inverse(g),h))*mon(B,compose(inverse(g),h))
               for i,g in enumerate(G) for j,h in enumerate(G)),"Schur product")
     # If tI-X is PSD then t*delta I-Z is PSD. Here take the absolute row sum.
     t=sum(map(abs,X[0]))
@@ -5390,6 +5393,2177 @@ def run_two_orbit_suite():
     }
 
 
+
+
+# === Part IV: Wave 2 Quantitative Chollet (3/50), Solvable Couplings & All-a>=2 Reciprocal Square ===
+
+def run_wave2_f1():
+    class Failure(Exception):
+        """The supplied data violate a checked equation or inequality."""
+
+    def require(condition, detail):
+        if not condition:
+            raise Failure(detail)
+
+    S = 10**14
+
+    E = 260617 * (S // 10**6)
+
+    K = 175871 * (S // 10**6)
+
+    J = 1021013 * (S // 10**6)
+
+    F = 67921 * (S // 10**6)
+
+    def ceildiv(n, d):
+        return -((-n) // d)
+
+    def reduced_log(a, b):
+        require(b <= a <= 2*b and b > 0, "log range")
+        p, q = a-b, a+b
+        v, w = p, q
+        y = 0
+        for i in range(1, 24, 2):
+            y += (2*S*v) // (i*w)
+            v *= p*p
+            w *= q*q
+        return y, y + 12 + ceildiv(2*S*v*q*q, 25*w*(q*q-p*p))
+
+    LOG2 = reduced_log(2, 1)
+
+    def logs(a, b):
+        require(min(a, b) > 0, "log domain")
+        if a < b:
+            lo, hi = logs(b, a)
+            return -hi, -lo
+        shifts = max(0, a.bit_length()-b.bit_length()-1)
+        b <<= shifts
+        while a > 2*b:
+            shifts += 1
+            b *= 2
+        lo, hi = reduced_log(a, b)
+        return lo + shifts*LOG2[0], hi + shifts*LOG2[1]
+
+    def phi(a):
+        """Enclose S*x*log x for x=a/S."""
+        if not a:
+            return (0, 0)
+        lo, hi = logs(a, S)
+        return a*lo//S, ceildiv(a*hi, S)
+
+    def constants():
+        require(E**50*2**97 >= S**50 and K**100*6**97 >= S**100,
+                "pair/triple powers")
+        require(J**100 >= S**100*8 and F**50*4**97 >= S**50,
+                "pair root/overlap powers")
+        require(LOG2[0] > 68*S//100 and logs(10, 1)[1]*3 < 8*S,
+                "fixed logarithms")
+        require(97*9*15**2 > 500*19**2, "small endpoint")
+
+    def envelope(h):
+        """Upper hull of m log r - (97/100) g, slopes increasing."""
+        require(h % 3 == 0, "scalar mesh")
+        acc = 0
+        hull = []
+        for j in range(1, 9*h+1):
+            a, b = h*h, j*(h+j)
+            # sum_{i=0}^{12} (a/b)^i / i! as num/den
+            num = den = 1
+            for i in range(12, 0, -1):
+                den *= i*b
+                num = den + a*num
+            acc += ceildiv(S*j*j*den, h*(h+j)**2*num)
+            if j < 2*h//3 or j == 9*h:
+                continue
+            d0 = S*j//h - logs(h+j, h)[1]
+            half = (j*j*d0)//(h*(h+j)+j*j) - acc
+            require(half > 0, "Gaussian lower sign")
+            slope = logs((j+1)**2, h*(h+j+1))[1]
+            offset = -(97*half//50)
+            while hull:
+                m, c, start = hull[-1]
+                require(slope > m, "increasing upper slopes")
+                # First integer abscissa (in units 1/S) on which new line wins
+                switch = ceildiv((c-offset)*S, slope-m)
+                if switch > start:
+                    break
+                hull.pop()
+            hull.append((slope, offset, switch if hull else 0))
+        return hull
+
+    def dual(hull, x):
+        lo, hi = 0, len(hull)
+        while lo+1 < hi:
+            mid = (lo+hi)//2
+            if hull[mid][2] <= x:
+                lo = mid
+            else:
+                hi = mid
+        a, b, _ = hull[lo]
+        return ceildiv(a*x, S)+b
+
+    def cap(t, a):
+        """Upper bound for max_{0<=v<=a, v<=t} v+k sqrt(t-v)."""
+        if 4*S*(t-a) <= K*K:
+            return t + ceildiv(K*K, 4*S)
+        return a + ceildiv(K*(1+isqrt((t-a)*S)), S)
+
+    def gain(l, v, z):
+        if l <= v or z >= S:
+            return 0
+        x = max(0, l*(S-z)//S - v)
+        return x*x//(3*l)
+
+    def corner_cost(m, y):
+        # lower bound on C(m,theta). m and theta have a common grid.
+        p, w = m*y//S, m*(S-y)//S
+        require(p+w == m and m*y % S == 0, "exact entropy grid")
+        return ((2*(phi(m)[0]-phi(p)[1]-phi(w)[1]) + phi(S-m)[0]
+                 - phi(S-p)[1] - phi(S-w)[1])//6)
+
+    def finite_cover(h=3072):
+        constants()
+        hull = envelope(h)
+
+        @lru_cache(maxsize=4096)
+        def debit(a, b):
+            # For m in [a,b], use convexity of the envelope and
+            # the tangent of binary entropy at the midpoint.
+            t = (a+b)//2
+            slope = logs(S-t, t)
+            value = -phi(t)[0]-phi(S-t)[0]
+            return max(dual(hull, x)+ceildiv(value+ceildiv((x-t)*s, S), 2)
+                       for x, s in ((a, slope[0]), (b, slope[1])))
+
+        require(debit(S//16, S//16) < 0, "small m")
+        # All endpoints are multiples of 10**(-7); their products are exact.
+        grid = 10**7
+        def midpoint(a, b):
+            return ((a+b)//(2*grid))*grid
+
+        leaves = 0
+        depth = 0
+        margin = S
+        # y=1/2 represents the entire unmarked class, treated separately.
+        stack = [(S//16, S, S//2, S//2, 0), (S//16, S, S//2, S, 0)]
+        while stack:
+            a, b, l, u, level = stack.pop()
+            depth = max(depth, level)
+            p, P = a*l//S, b*u//S
+            A = a*l*l//(S*S)
+            marked = not (l == u == S//2)
+            if marked and (A > E or A > S-a):
+                leaves += 1
+                continue
+            C = corner_cost(a, u)
+            B = max(0, a//2-cap(S-a, ceildiv(S-a+F, 2)))
+            R = T = 0
+            if marked:
+                B = max(B, p-cap(S-a, E))
+                Q = ceildiv((J-isqrt(A*S))**2, S)
+                H = max(p, S-Q-E+2*p-b)
+                v = max(0, P-A)
+                R = gain(A, v, ceildiv(P*S, H))
+                # In gain(L=delta+v,v,z) the bound increases with delta,
+                # and decreases with v at fixed delta.
+                T = gain(max(0, S-b-Q)+v, v, S-p)
+            credit = C+R+T+34*min(B, (a*(S-u)//S)//2)//100
+            gap = credit-debit(a, b)
+            if gap > 0:
+                leaves += 1
+                margin = min(margin, gap)
+                continue
+            require(level < 50, ("unresolved entropy box", a,b,l,u,gap))
+            if b-a >= u-l:
+                t = midpoint(a, b)
+                require(a < t < b, "mass mesh exhausted")
+                stack.extend(((a,t,l,u,level+1), (t,b,l,u,level+1)))
+            else:
+                t = midpoint(l, u)
+                require(l < t < u, "share mesh exhausted")
+                stack.extend(((a,b,l,t,level+1), (a,b,t,u,level+1)))
+        return {"mesh":h, "hull":len(hull), "leaves":leaves, "depth":depth,
+                "minimum_lower_slack_units":margin, "scale":S}
+
+    def upper_exp_neg(x):
+        """Ceiling enclosure of S*exp(x/S), x<=0, by reciprocal powers."""
+        require(x <= 0, "nonpositive exponential")
+        big = S*S
+        v = ceildiv(big*S*(1 << 32), S*(1 << 32)-x)
+        for _ in range(32):
+            v = ceildiv(v*v, big)
+        return ceildiv(v, S)
+
+    def top_root(num, den, a, high):
+        """Upper grid endpoint for (num/den)^(1/a) times S."""
+        lo = 0
+        target = num*S**a
+        require(high**a*den >= target, "root bracket")
+        while lo+1 < high:
+            m = (lo+high)//2
+            if m**a*den >= target:
+                high = m
+            else:
+                lo = m
+        return high
+
+    def packet_bases(a, n, lf):
+        fact = factorial(a)
+        g = 2*logs(fact, 1)[1]-a*logs(a, 1)[0]
+        b = top_root(fact, a**a, a, S)-1
+        harm = sum(ceildiv(S, i) for i in range(1, a))
+        bases = [0, 0]
+        for j in range(2, n+1):
+            m = j+1
+            ls = logs(1+m, 1)[1]
+            common = (lf[a-1]-lf[a*(1+m)-1]+a*m*harm+a*ls+j*g)
+            common += j*a*(ls-logs(m*S+b, S)[0])
+            # Use v <= a away from the small-degree, short prefixes.
+            peak = -logs(1+m*a, 1)[0]
+            if a <= 11 and j <= 24:
+                require(fact*5**a <= (3*a)**a, "length factor")
+                peak = -10**20
+                for cell in range(64*(a-1)):
+                    w = cell*(S//64)
+                    z = w+S//64
+                    v = S+z
+                    h = 1+isqrt((a-1)*z*S)
+                    x = w*LOG2[0]//(2*S)
+                    if a % 2 == 0:
+                        x = x*a//(a-1)
+                    det = a*S*logs(S+m*v, S)[0]//v
+                    extra = a*w*logs((1+m)*S+m*h, (1+m)*S)[0]//h
+                    peak = max(peak, -det-extra-(5*j-8)*x//5)
+            bases.append(common+peak)
+        return bases
+
+    def row_upper(a, bases, pressure, transform):
+        hull = [(0, 0)]
+        ll = logs(pressure, S)[1]
+        n = len(bases)-1
+        for j in range(1, n+1):
+            v = min(0, (j+1)*ll + bases[j])
+            if transform:
+                u = upper_exp_neg(ceildiv(v, j))
+                if transform == 1:
+                    t = logs(u, S+a*u)[1]
+                else:
+                    t = logs(u*(2*S+a*u), 2*(S+a*u)**2)[1]
+                v = j*t
+            while len(hull) >= 2:
+                x, y = hull[-2]
+                z, w = hull[-1]
+                if (w-y)*(j-z) >= (v-w)*(z-x):
+                    break
+                hull.pop()
+            hull.append((j, v))
+        total = 0
+        for (x,y),(z,w) in zip(hull,hull[1:]):
+            total += (z-x)*upper_exp_neg(ceildiv(w-y, z-x))
+        tail = ceildiv(pressure*factorial(a)**2*97**a*n, (a*20*n)**a*(a-1))
+        return total+tail
+
+    def packet_price(a, h, f, eta, steps):
+        require(h < S, ("discounted radius", a, h))
+        cum = 0
+        for j in range(steps):
+            u = top_root(1, (a+1)**j, steps, S)
+            r = ceildiv(h*(a+1)*u, S)
+            s = r*r+r*u
+            m = ceildiv(S*s, 2*S*S+s)
+            factor = ceildiv(101*m, 100)
+            for k in range(3, 101, 2):
+                factor = max(factor, min(ceildiv(k*m, k-1), ceildiv(k*u, 2),
+                                         S if k == 3 else 2*S))
+            cum += factor
+        rem = eta - ceildiv(2*cum, steps)
+        A = ceildiv(2*S*S*(logs(S, S-h)[1]-h), h*h)
+        return rem-ceildiv(A*f, a*S)
+
+    def packet_cover(steps=64):
+        require(S+sum(ceildiv(S, i) for i in range(1,21))-logs(41,2)[0]
+                < logs(97,20)[0], "Euler upper")
+        # Large-degree tail constants
+        require(27*100**3 > 114*485**2, "stationary constant")
+        require(logs(7389,1000)[1] < 2*S < logs(74,10)[0], "e squared")
+        require((4*485*72*1000)**72*740*72 < (3*100*71*7389)**72*100,
+                "large factorial")
+        require((3*54**2)**20*100**(19*72-20)
+                < 2**20*114**(19*72-20), "large pressure")
+        require(9*72*2*4*7*100**70 < 16*114**70, "small pressure")
+        require(114**19*72**40 > 100**19*73**40, "decreasing pressure ratio")
+        require(19**10 > 2*16**10 and 2**19 > 3**10, "power comparisons")
+        lf = [0]
+        for i in range(1, 71*(3*71+2)):
+            lf.append(lf[-1]+logs(i, 1)[0])
+        rows = []
+        for a in range(4, 72):
+            num = 95 if a == 4 or a >= 12 else 90
+            eta = num*S//50
+            n = max(64, 3*a)
+            base = packet_bases(a, n, lf)
+            L = 16*a*S
+            r = top_root(factorial(a)**2*16*a*97**a, (20*(a-1))**a, a, 16*a*S)
+            require((S*S+r*r)**50 < (16*a)**num*S**100, "initial pressure")
+            for _ in range(12):
+                r = row_upper(a, base, L, 0)
+                upper = 2*S*S+r*r+r*S
+                if upper**50*S**num >= L**num*(2*S*S)**50:
+                    break
+                L = top_root(upper**50, (2*S*S)**50, num, L)
+            h = row_upper(a, base, L, 1)
+            f = row_upper(a, base, L, 2)+ceildiv(S, 2*a)
+            diff = packet_price(a, h, f, eta, steps)
+            rows.append((diff, a, L, h, f))
+            require(diff > 0, ("packet integral", rows[-1]))
+        return {"degrees":len(rows), "steps":steps, "least":min(rows),
+                "four":rows[0], "five_to_eleven":min(rows[1:8]), "scale":S}
+
+    def per(matrix):
+        """Subset recursion, valid also for signed entries."""
+        n = len(matrix)
+        require(all(len(row) == n for row in matrix), "square matrix")
+        state = {0: 1}
+        for row in matrix:
+            dest = {}
+            for mask, x in state.items():
+                for j, v in enumerate(row):
+                    if v and not mask & (1 << j):
+                        k = mask | (1 << j)
+                        dest[k] = dest.get(k, 0) + x*v
+            state = dest
+        return state.get((1 << n)-1, 0)
+
+    def gram(vectors):
+        return [[sum(a*b for a, b in zip(u, v)) for v in vectors] for u in vectors]
+
+    def power(A, s, absolute=False):
+        return [[(abs(a) if absolute else a)**s for a in row] for row in A]
+
+    def mono(A, p):
+        return prod(A[i][j] for i, j in enumerate(p))
+
+    def principal(A, indices):
+        return [[A[i][j] for j in indices] for i in indices]
+
+    def merge_polynomials(a, b):
+        c = {}
+        for i, x in a.items():
+            for j, y in b.items():
+                k = tuple(u+v for u, v in zip(i, j))
+                c[k] = c.get(k, 0) + x*y
+        return c
+
+    def fock_norm(a):
+        return sum(x*x*prod(factorial(j) for j in i) for i, x in a.items())
+
+    def ring_data(rings):
+        """Poles plus roots with z^m=sign. Integer coefficients by cycle matchings."""
+        A, C, D = {(1, 1): 1}, {(1, 1, 0, 0): 1}, 1
+        for m, u, v, sign in rings:
+            require(m >= 3 and u*v > 0 and sign in (-1, 1), "ring parameters")
+            D *= (u*u+v*v)**m
+            sigma = (-1)**(m-1)*sign
+            A = merge_polynomials(A, {(m, 0): u**m, (0, m): sigma*v**m})
+            b = {(0, 0, m, 0): sigma*(u*v)**m, (0, 0, 0, m): sigma*(u*v)**m}
+            for h in range(m//2+1):
+                count = comb(m-h, h) + (comb(m-h-1, h-1) if h else 0)
+                for j in range(m-2*h+1):
+                    k = m-2*h-j
+                    b[k, j, h, h] = ((-1)**h*count*comb(m-2*h, j) *
+                                      (u*v)**(2*h)*u**(2*k)*v**(2*j))
+            C = merge_polynomials(C, b)
+        return fock_norm(A), D, fock_norm(C)
+
+    RINGS = ((6, 9, 4, 1), (8, 1, 1, -1), (6, 4, 9, -1))
+
+    EXACT22 = (1535503248298175518577959458379112448000,
+               177623644414832128075530496,
+               10132866428964360078840456942184080318091681034714898361476685824000)
+
+    def comparison(P, D, Z, numerator, denominator):
+        require(0 <= numerator <= 2*denominator and denominator > 0, "power domain")
+        require(Z**denominator <= P**(2*denominator-numerator)*D**numerator,
+                "square comparison")
+
+    def check_rings():
+        require(ring_data([(5, 1, 1, 1)]) == (1440, 32, 49480), "pentagon")
+        data = ring_data(RINGS)
+        require(data == EXACT22, "three rings")
+        comparison(*data, 878, 1000)
+        P, D, Z = data
+        require(Z**1000 > P**1121*D**879, "strict ring obstruction")
+        # An independent Gaussian-integer permutation sum for m=4.
+        roots = [(1, 0, 0), (0, 1, 0), (2, 3, 0), (2, 0, 3),
+                 (2, -3, 0), (2, 0, -3)]
+        A = [[(x*u+y*v+z*w, y*w-z*v) for u, v, w in roots] for x, y, z in roots]
+        re = im = sq = 0
+        for g in permutations(range(len(A))):
+            a, b = 1, 0
+            for i, j in enumerate(g):
+                r, s = A[i][j]
+                a, b = a*r-b*s, a*s+b*r
+            re += a
+            im += b
+            sq += a*a+b*b
+        require(im == 0 and (re, 13**4, sq) == ring_data([(4, 2, 3, 1)]),
+                "complex permutation check")
+        return {"exact_22": data, "upper_exponent_milli": 879}
+
+    def third_power():
+        """Lower log for a transportation type vs upper log for the spherical maximum."""
+        c = 30
+        m = 96*c
+        n = 12*m
+        var = Fraction(4,125)
+        a = Fraction(615,1000)**2-Fraction(1,5)
+        b = Fraction(1,5)-Fraction(145,1000)**2
+        require(0 < a < b and a*a < var < b*b, "icosahedral entries")
+        marks = {m,20*c,12*c,3*c,n+1}
+        lf = {}
+        lo = hi = 0
+        for j in range(1,n+2):
+            l,u = logs(j,1)
+            lo += l
+            hi += u
+            if j in marks:
+                lf[j] = (lo,hi)
+        upper = lf[n+1][1]-n*LOG2[0]+ceildiv(5*n*logs(2,5)[1],18)
+        lower = (24*lf[m][0]-12*(lf[20*c][1]+5*lf[12*c][1]+5*lf[3*c][1])
+                 +60*c*(12*logs(615,1000)[0]+3*logs(145,1000)[0]))
+        margin = lower-ceildiv(101*upper,100)
+        require(margin > 68*S, "absolute third power obstruction")
+        return {"order":n,"lower_log_gap_units":margin,"scale":S}
+
+    def matrix_cases(n, extra):
+        yield [[1]*n for _ in range(n)]
+        yield [[int(i == j) for j in range(n)] for i in range(n)]
+        yield [[n*int(i == j)-1 for j in range(n)] for i in range(n)]
+        yield [[2*int(i == j)+1 for j in range(n)] for i in range(n)]
+        yield gram([(2, i-n//2) for i in range(n)])
+        yield gram([(i, 1 if i else 0) for i in range(n)])
+        for j in range(extra):
+            yield gram([(1+(i+j) % 3, (i*i+j*i+3*j) % 9-4, (i*7+j) % 5-2)
+                        for i in range(n)])
+
+    def triple_checks(A):
+        n = len(A)
+        C = power(A, 2)
+        Z = per(C)
+        require(Z > 0, "triple normalizer")
+        margin = [[0]*n for _ in A]
+        wedge = {}
+        for g in permutations(range(n)):
+            y = mono(C, g)
+            if not y:
+                continue
+            for k, i in enumerate(g):
+                margin[k][i] += y
+                j = g[i]
+                if i != j and i != k and k != j:
+                    key = (i, j, k)
+                    wedge[key] = wedge.get(key, 0)+y
+        require(all(sum(row) == Z for row in margin), "marginal row")
+        def fixed(vertices):
+            keep = [i for i in range(n) if i not in vertices]
+            return prod(C[i][i] for i in vertices)*per(principal(C, keep))
+        pairs = {p: fixed(p) for p in combinations(range(n), 2)}
+        count = 0
+        for i in range(n):
+            t = margin[i][i]
+            j, k = sorted((a for a in range(n) if a != i),
+                          key=lambda a: -margin[i][a])[:2]
+            ell, q, c = [], [], []
+            for r in (j, k):
+                q.append(pairs[tuple(sorted((i, r)))])
+                c.append(Fraction(C[i][r], A[i][i]*A[r][r]))
+                ell.append(q[-1]*c[-1]**2)
+                require(margin[i][r]**2 <= ell[-1]*(Z-t), "arrow derivative")
+            X = wedge.get((i, j, k), 0)
+            T = fixed((i, j, k))
+            require(X == wedge.get((i, k, j), 0), "path reversal")
+            require(X**2 <= (c[0]*c[1])**2*T*(t-max(q)), "third deletion")
+            require(sum(ell) <= t+min(c)**2*T, "weighted union")
+            tail = Z-t-margin[i][j]-margin[i][k]
+            require(margin[i][j] <= ell[0]+X+tail and Z-t <= sum(ell)+2*X+2*tail,
+                    "remaining predecessors")
+            count += 1
+        return count
+
+    def check_inputs(extra):
+        count = paths = 0
+        for n in range(2, 8):
+            for idx, A in enumerate(matrix_cases(n, extra)):
+                P, D, Z = per(A), prod(A[i][i] for i in range(n)), per(power(A, 2))
+                require(P >= D >= 0, "diagonal product")
+                comparison(P, D, Z, 3, 50)
+                if idx in (0, 1) or n <= 3:
+                    comparison(P, D, Z, 1, 1)
+                if idx < 6:
+                    require(sum(mono(A, g) for g in permutations(range(n))) == P,
+                            "permutation expansion")
+                if n >= 3 and D and (idx < 7 or n <= 5):
+                    paths += triple_checks(A)
+                for k in range(3, 7):
+                    T = per(power(A, k, True))
+                    require(0 <= per(power(A, k)) <= T and T <= Z*D**(k-2),
+                            "higher powers")
+                count += 1
+        return {"matrices":count, "paths":paths, "orders":[2,3,4,5,6,7]}
+
+    def compose(g, h):
+        return tuple(g[i] for i in h)
+
+    def parity(g):
+        return sum(g[i] > g[j] for i, j in combinations(range(len(g)), 2)) % 2
+
+    def graph_law(x, y):
+        require(compose(y, x) == compose(x, y), "multiplication graph")
+
+    def plane_factor(m, factor_squared):
+        points = [(x, y, (-x-y) % m) for x in range(m) for y in range(m)]
+        kernels = [[x for x in points if x[i] == 0] for i in range(3)]
+        require(all(len({(x[i], x[j]) for x in points}) == len(points)
+                    for i, j in combinations(range(3), 2)), "plane projections")
+        L = sum(all((x[i]+y[i]+z[i]) % m == 0 for i in range(3))
+                for x, y, z in product(*kernels))
+        sizes = [len({x[i] for x in points}) for i in range(3)]
+        require(L == m and len(points)**2 == L*prod(sizes), "exact kernel cost")
+        require(len(points)**2 <= factor_squared*prod(sizes), "counting constant")
+
+    def check_groups():
+        G = list(permutations(range(3)))
+        generators = [(x, y, compose(x,y)) for x, y in product(G, repeat=2)]
+        reached = set(generators)
+        stack = list(generators)
+        while stack:
+            t = stack.pop()
+            for s in generators:
+                z = tuple(compose(i,j) for i,j in zip(s,t))
+                if z not in reached:
+                    reached.add(z)
+                    stack.append(z)
+        require(reached == {t for t in product(G, repeat=3) if sum(map(parity,t)) % 2 == 0},
+                "derived-axis subgroup")
+        for m in range(2, 13):
+            plane_factor(m, m)
+            A = gram([(1, (i*i+2*i) % 5-2) for i in range(m)])
+            u = [abs(mono(A, [(i+j) % m for i in range(m)])) for j in range(m)]
+            raw = sum(u[x]*u[y]*u[(x+y) % m] for x,y in product(range(m), repeat=2))
+            P = per(A)
+            require(raw <= sum(u)*sum(z*z for z in u) and sum(u) <= P, "cyclic graph")
+            for k in range(2, 7):
+                require(sum(z**k for z in u)**50 <= P**97*u[0]**(50*k-97),
+                        "twisted diagonal power")
+        # A nonabelian triangle, each individual kernel nontrivial.
+        functions = [[[(i*i+3*i+j*t+1) % 13 for j in range(6)] for i in range(6)]
+                     for t in range(1,4)]
+        total = sum(functions[0][i][j]*functions[1][j][k]*functions[2][k][i]
+                    for i,j,k in product(range(len(G)),repeat=3))
+        require(total**2 <= prod(sum(x*x for row in f for x in row) for f in functions),
+                "three projections")
+        return {"product_graph":len(generators), "generated":len(reached), "cyclic":11}
+
+    def pot():
+        z = [(0,0),(1,0),(0,1),(-1,0),(0,-1)]
+        def det(i,j):
+            return 6*sum((u-v)**2 for u,v in zip(z[i],z[j]))
+        s = 0
+        for t in combinations(range(5),4):
+            i = t[0]
+            for j in t[1:]:
+                k,l = [x for x in t if x != i and x != j]
+                s += 2*det(i,j)*det(k,l)
+        P = 2*(16*factorial(5)+81*factorial(4))
+        require((P,s) == (7728,4032) and 2*s > P and (2*s)**17 > 2*P**17,
+                "frame certificate")
+        return {"permanent":P, "norm_lower":2*s}
+
+    def check_packets(repeats):
+        # Matched orthogonal directions, exact reciprocal weight by projection
+        # and the matching mixed permanent lower bound.
+        rows = 0
+        for a in range(4, 72):
+            num = 18 if 5 <= a <= 11 else 19
+            for p, q in ((0,1),(3,5),(5,13),(8,17),(1,1)):
+                c = Fraction(p*p, q*q)
+                require((1+c**(2*a))**10 <= (1+c)**(a*num), "matched packets")
+                rows += 1
+        minors = 0
+        for n in range(2, 8):
+            for b in range(1, repeats+1):
+                V = [[int(i == j) or ((i+j+1)*b+i*j+3) % 8 for j in range(n)]
+                     for i in range(n)]
+                Z = per(V)
+                for i,j in combinations(range(n),2):
+                    W = [[v for k,v in enumerate(row) if k != j]
+                         for l,row in enumerate(V) if l != i]
+                    require(2*per(W) <= Z, "open path minor")
+                    minors += 1
+                for i in range(n):
+                    r = sum(V[i])-1
+                    e = sum(x*x for x in V[i])-1
+                    sub = principal(V, [j for j in range(n) if j != i])
+                    require(2*Z <= (2+r*r+e)*per(sub), "deletion ratio")
+        # Two four-point packets. Sum the entire S_4 x S_4 base directly
+        # for both signs and both top elements. The simultaneous translations
+        # form a proper subgroup of the full translation kernel.
+        N = list(permutations(range(4)))
+        count = 0
+        for b in range(1, repeats+1):
+            A = gram([(2, (i+b) % 5-2, (i*i+b*i) % 7-3, int(i < 4)) for i in range(8)])
+            P = per(A)
+            C = prod(per(principal(A, range(i, i+4))) for i in (0,4))
+            tau = [tuple((i+4*t) % 8 for i in range(8)) for t in range(2)]
+            def block(p,q):
+                return tuple(p)+tuple(4+i for i in q)
+            values = [[0,0],[0,0]]
+            for t, g in enumerate(tau):
+                for p,q in product(N,repeat=2):
+                    f = mono(A, compose(block(p,q), g))
+                    values[0][t] += f
+                    values[1][t] += (-1)**(parity(p)+parity(q))*f
+                cross = [[A[i][g[j]] for j in range(4)] for i in range(4)]
+                require(values[0][t] == (per(cross)**2 if t else C), "packet Gram")
+            require(P >= C, "packet cut")
+            for row in values:
+                require((row[0]**2+row[1]**2)**10 <= P**19*C, "base coset energy")
+            table = [[0]*4 for _ in range(4)]
+            for g in tau:
+                for d in range(4):
+                    vals = [mono(A, compose(block([i ^ u for i in range(4)],
+                                                   [i ^ u ^ d for i in range(4)]),g))
+                            for u in range(4)]
+                    for psi in range(4):
+                        fourier = sum((-1)**bin(psi & u).count("1")*vals[u] for u in range(4))
+                        table[psi][d] += fourier**2
+            for row in table:
+                require(sum(row)**10 <= P**19*C, "proper subgroup packet energy")
+                count += 1
+        return {"matched":rows, "minors":minors, "Fourier":count, "base_sums":4*repeats}
+
+    def walsh_upper_test(k):
+        """Necessary numerical condition for the raw comparison in the Walsh family."""
+        n = 1 << (2*k)
+        # If the raw bound holds then (sqrt(n)/243)^n < 4.
+        # Bernoulli supplies a smaller rational lower bound without large powers.
+        require(243+n*((1 << k)-243) < 4*243, "raw graph Walsh")
+
+    def negative_controls():
+        rejected = {}
+        def reject(label, reason, func, *args):
+            try:
+                func(*args)
+            except Failure as exc:
+                require(exc.args == (reason,), ("wrong rejection", label, str(exc)))
+                rejected.setdefault(reason, []).append(label)
+            else:
+                raise Failure(("accepted false claim",label))
+        for m in range(5,25):
+            data = ring_data([(m,1,1,1)])
+            comparison(*data,3,50)
+            reject("poles-"+str(m), "square comparison", comparison, *data,1,1)
+        for t in range(1,10):
+            data = ring_data([(6,9,t,1),(8,1,1,-1),(6,t,9,-1)])
+            comparison(*data,3,50)
+            reject("latitude-"+str(t), "square comparison", comparison, *data,99,100)
+        reject("sharp-879", "square comparison", comparison, *ring_data(RINGS),879,1000)
+        for n in range(3,18):
+            x, y = tuple((i+1) % n for i in range(n)), tuple(-i % n for i in range(n))
+            reject("dihedral-"+str(n), "multiplication graph", graph_law, x, y)
+        for n in range(2,16):
+            reject("cyclic-"+str(n), "counting constant", plane_factor, n, n-1)
+        for k in range(8,14):
+            reject("Sylvester-"+str(2*k), "raw graph Walsh", walsh_upper_test, k)
+        for n in range(3,13):
+            A = [[(n if i == j else 0)-1 for j in range(n)] for i in range(n)]
+            reject("simplex-"+str(n), "absolute dominance", require,
+                   per(power(A,1,True)) <= per(A), "absolute dominance")
+        witness = pot()
+        reject("S5-frame", "POT", require, witness["norm_lower"] <= witness["permanent"], "POT")
+        count = sum(len(v) for v in rejected.values())
+        require(count >= 50 and len({label for r in rejected.values() for label in r}) == count,
+                "control inventory")
+        return {"rejected":count, "instances":rejected}
+
+    out = {}
+    out['entropy'] = finite_cover(3072)
+    out['packet'] = packet_cover(64)
+    out['inputs'] = check_inputs(5)
+    out['packet_examples'] = check_packets(5)
+    out['groups'] = check_groups()
+    out['rings'] = check_rings()
+    out['third_power'] = third_power()
+    out['frame'] = pot()
+    neg = negative_controls()
+    return out, neg
+
+
+def run_wave2_f2():
+    class Rejected(ValueError):
+        """A proposed datum violated a checked identity or inequality."""
+
+    def check(ok, reason):
+        if not ok:
+            raise Rejected(reason)
+
+    def identity(n):
+        return tuple(range(n))
+
+    def mul(a, b):
+        return tuple(a[i] for i in b)
+
+    def inv(a):
+        answer = [0] * len(a)
+        for i, j in enumerate(a):
+            answer[j] = i
+        return tuple(answer)
+
+    def cycle(n, *indices):
+        p = list(range(n))
+        for i, j in zip(indices, indices[1:] + indices[:1]):
+            p[i] = j
+        return tuple(p)
+
+    def even(p):
+        return sum(x > y for i, x in enumerate(p) for y in p[i+1:]) % 2 == 0
+
+    def closure(generators):
+        base = identity(len(generators[0]))
+        todo = [base]
+        seen = {base}
+        for p in todo:
+            for g in generators:
+                q = mul(p, g)
+                if q not in seen:
+                    todo.append(q)
+                    seen.add(q)
+        return seen
+
+    def derived(gens):
+        # Normal closure of pair commutators, by closing a generating list
+        # under conjugation rather than enumerating all |G|^2 pairs.
+        seeds = [mul(mul(a, b), inv(mul(b, a))) for a in gens for b in gens]
+        size = len(seeds[0])
+        selected = [identity(size)]
+        subgroup = set(selected)
+        for s in seeds:
+            if s not in subgroup:
+                selected.append(s)
+                subgroup = closure(selected)
+                for g in gens:
+                    seeds.append(mul(mul(g, s), inv(g)))
+        # The new conjugates of every selected generator have been processed.
+        for g in gens:
+            for s in selected:
+                check(mul(mul(g, s), inv(g)) in subgroup, "normal closure")
+        return selected, subgroup
+
+    def gf8(a, b):
+        r = 0
+        while b:
+            if b & 1:
+                r ^= a
+            b >>= 1
+            a <<= 1
+            if a >= 8:
+                a ^= 11
+        return r
+
+    def exceptions():
+        p5 = [tuple((i + 1) % 5 for i in range(5)) + (5,),
+              tuple(2*i % 5 for i in range(5)) + (5,),
+              (5, 1, 3, 2, 4, 0)]
+        asl = [tuple(x ^ 1 for x in range(8))]
+        for i, j in itertools.permutations(range(3), 2):
+            asl.append(tuple(x ^ (((x >> i) & 1) << j) for x in range(8)))
+        pg = [tuple(x ^ 1 for x in range(8)) + (8,),
+              tuple(gf8(2, x) for x in range(8)) + (8,),
+              (8,) + tuple(next(y for y in range(1, 8) if gf8(x, y) == 1)
+                           for x in range(1, 8)) + (0,),
+              tuple(gf8(x, x) for x in range(8)) + (8,)]
+        out = []
+        for gens, target in ((p5, (120, 60)), (asl, (1344, 1344)), (pg, (1512, 504))):
+            group = closure(gens)
+            dgens, sub = derived(gens)
+            _, stable = derived(dgens)
+            check(stable == sub and stable <= group, "perfect residual")
+            check((len(group), len(stable)) == target, "exception orders")
+            n = len(gens[0])
+            check(len({(g[0], g[1]) for g in sub}) == n*(n-1), "double transitivity")
+            out.append([n, len(group), len(sub), len(group)//len(sub)])
+        return out
+
+    def matchings(points):
+        if not points:
+            yield ()
+            return
+        for j in range(1, len(points)):
+            for tail in matchings(points[1:j] + points[j+1:]):
+                yield ((points[0], points[j]),) + tail
+
+    def rank2(rows):
+        pivots = {}
+        for x in rows:
+            while x:
+                k = x.bit_length()
+                if k in pivots:
+                    x ^= pivots[k]
+                else:
+                    pivots[k] = x
+                    break
+        return len(pivots)
+
+    def action_checks(upper):
+        # The six factorizations of the edge set furnish the other action.
+        pairings = [frozenset(x) for x in matchings(tuple(range(6)))]
+        factors = [frozenset(x) for x in itertools.combinations(pairings, 5)
+                   if len(set().union(*x)) == 15]
+        check((len(pairings), len(factors)) == (15, 6), "six-point models")
+
+        def outer(g):
+            def push(m):
+                return frozenset(tuple(sorted((g[i], g[j]))) for i, j in m)
+            return tuple(factors.index(frozenset(push(m) for m in f)) for f in factors)
+
+        tri = cycle(6, 0, 1, 2)
+        other = outer(tri)
+        for g, want in ((tri, 2), (other, 4)):
+            rows = [(1 << i) ^ 1 ^ (1 << g[i]) ^ (1 << g[0]) for i in range(1, 6)]
+            check(rank2(rows + [63]) - 1 == want, "heart rank")
+        check(len(closure([outer(cycle(6, 0, 1, i)) for i in range(2, 6)])) == 360,
+              "faithful second six-point action")
+        proofs = []
+        for n in range(5, upper+1):
+            gens = [cycle(n, 0, 1, i) for i in range(2, n)]
+            unit = identity(n)
+            check(all(mul(g, mul(g, g)) == unit for g in gens), "cubic relations")
+            check(all(mul(mul(g, h), mul(g, h)) == unit
+                      for g, h in itertools.combinations(gens, 2)), "pair relations")
+            # Translation unknowns have one variable per generator per slot.
+            # Evaluate the linear part of relators modulo constants.
+            rels = [(j, j, j) for j in range(len(gens))]
+            rels += [(j, k, j, k) for j, k in itertools.combinations(range(len(gens)), 2)]
+            constraints = []
+            for rel in rels:
+                p = unit
+                word = [0]*n
+                for j in rel:
+                    for a in range(n):
+                        word[p[a]] ^= 1 << (n*j+a)
+                    p = mul(p, gens[j])
+                constraints.extend(x ^ word[0] for x in word[1:])
+            dim = (n-1)*len(gens) - rank2(constraints)
+            check(dim == n-1, "binary crossed maps modulo constants")
+            proofs.append([n, dim])
+        return proofs
+
+    def finite_modules():
+        # Put the first four coefficients in low bits and add 0, 1 or 2 binary ones.
+        out = []
+        for cyclic in (False, True):
+            for extra in range(3):
+                n = 4 << extra
+
+                def add(x, y):
+                    if cyclic:
+                        return ((x ^ y) & ~3) | ((x+y) & 3)
+                    return x ^ y
+
+                def invol(x):
+                    if cyclic:
+                        return (x & ~3) | ((-x) & 3)
+                    return x ^ ((x & 1) << 1)
+
+                def neg(x):
+                    return invol(x) if cyclic else x
+
+                subs = [frozenset([0])]
+                seen = set(subs)
+                for f in subs:
+                    for x in range(1, n):
+                        if x in f:
+                            continue
+                        powers = [0, x, add(x, x), add(add(x, x), x)]
+                        h = frozenset(add(y, z) for y in f for z in powers)
+                        if h not in seen:
+                            subs.append(h)
+                            seen.add(h)
+                cases = 0
+                for f in subs:
+                    if any(invol(x) not in f for x in f):
+                        continue
+                    for b in (5, 6, 7, 8):
+                        # A class in J is determined by a residue and the total sum.
+                        def times_b(x):
+                            y = 0
+                            for _ in range(b):
+                                y = add(y, x)
+                            return y
+
+                        def residue(x):
+                            return min(add(x, y) for y in f)
+
+                        elems = {(residue(x), add(times_b(x), z)) for x in range(n) for z in f}
+                        check(len(elems) == n, "order of J")
+                        comm, doubles = {(0, 0)}, {(0, 0)}
+                        for x, y in elems:
+                            check((residue(invol(x)), invol(y)) in elems, "invariance of J")
+                            comm.add((residue(add(invol(x), neg(x))), add(invol(y), neg(y))))
+                            doubles.add((residue(add(x, x)), add(y, y)))
+                            doubles.add((residue(add(x, invol(x))), add(y, invol(y))))
+                        check(len(comm | doubles) <= 2, "square and commutator bound")
+                        cases += 1
+                out.append([int(cyclic), extra, len(subs), cases])
+        return out
+
+    def permanent(a):
+        # Subset expansion by used columns, also valid for signed integer entries.
+        n = len(a)
+        row = {0: 1}
+        for v in a:
+            new = {}
+            for mask, coeff in row.items():
+                for j, x in enumerate(v):
+                    if x and not mask & (1 << j):
+                        s = mask | (1 << j)
+                        new[s] = new.get(s, 0) + x*coeff
+            row = new
+        return row.get((1 << n)-1, 0)
+
+    def diagonal_ones(n, c):
+        # Permanent of c I + J by selecting fixed slots.
+        return sum(math.comb(n, k)*c**k*math.factorial(n-k) for k in range(n+1))
+
+    def signed5():
+        parts = [0, 0]
+        standard = [0, 0]
+        split = [0, 0]
+        a = [[5 if i == j else int((i-j) % 5 in (1, 4)) for j in range(5)] for i in range(5)]
+        dbl = 0
+        for g in itertools.permutations(range(5)):
+            w = math.prod(a[i][g[i]] for i in range(5))
+            bit = int(not even(g))
+            parts[bit] += w
+            fixed = sum(i == j for i, j in enumerate(g))
+            standard[bit] += (fixed-1)*w
+            if not bit and fixed == 1:
+                dbl += w
+            if not bit and fixed == 0:
+                path = [0]
+                for _ in range(4):
+                    path.append(g[path[-1]])
+                check(len(set(path)) == 5, "five-cycle split")
+                split[int(not even(path))] += w
+        p = permanent(a)
+        det = parts[0]-parts[1]
+        check(p == sum(parts) and p >= det >= 0, "sign sums")
+        # 6 times the normalized split traces are q plus or minus r sqrt(5).
+        q = 6*5**5-2*dbl+sum(split)
+        r = split[0]-split[1]
+        check(r != 0 and 0 <= q <= 6*p and 5*r*r <= min(q, 6*p-q)**2,
+              "individual split estimates")
+        check(0 <= standard[0]+standard[1] <= 4*p and
+              0 <= standard[0]-standard[1] <= 4*p, "standard and transpose")
+        return parts, standard, [q, r, p, det]
+
+    def signs(ranks):
+        trivial, standard, split = signed5()
+        counts = 0
+        for rank in ranks:
+            for pair, denom in ((trivial, 1), (standard, 4)):
+                m = rank+1
+                data = {w: pair[1]**w * pair[0]**(m-w) for w in range(m+1)}
+                for t in (0, 1, (1 << (rank//2))-1, (1 << rank)-1):
+                    direct = 0
+                    for s in range(1 << rank):
+                        w = bin(s).count("1")
+                        term = data[w+(w & 1)]
+                        direct += term * (-1)**bin(s & t).count("1")
+                    k = bin(t).count("1")
+                    u, v = sum(pair), pair[0]-pair[1]
+                    check(2*direct == u**(m-k)*v**k + v**(m-k)*u**k,
+                          "annihilator average")
+                    check(0 <= direct <= (split[2]*denom)**m, "code bound")
+                    counts += 1
+        return {"checked": counts, "split_6I": split[:2], "sign_sums": trivial,
+                "standard_sums": standard}
+
+    LINEAR = tuple((0,)+p for p in itertools.permutations((1, 2, 3)))
+
+    def xor_conv(x, y):
+        return [sum(x[v]*y[t ^ v] for v in range(4)) for t in range(4)]
+
+    def walsh(x, k):
+        return sum(c*(-1)**bin(i & k).count("1") for i, c in enumerate(x))
+
+    def affine_costs(a, p, balanced, direct):
+        # a is the entrywise modulus of a Gram. The physical permanent p
+        # is evaluated separately, before discarding phases.
+        n = len(a)
+        b = n//4
+        check(4*b == n and b > 0 and p > 0, "packet sizes")
+        g = [[sum(a[4*i+x][4*j+y]**4 for x in range(4) for y in range(4))
+              for j in range(b)] for i in range(b)]
+        u = [[[[math.prod(a[4*i+x][4*j+(h[x] ^ v)] for x in range(4))
+                for v in range(4)] for j in range(b)] for i in range(b)] for h in LINEAR]
+        zsq = [[0]*b for _ in range(b)]
+        for i in range(b):
+            for j in range(b):
+                zsq[i][j] = sum(x*x for mat in u for x in mat[i][j])
+                sq = [[a[4*i+x][4*j+y]**2 for y in range(4)] for x in range(4)]
+                check(zsq[i][j] == permanent(sq), "all 24 affine maps")
+                check(32*zsq[i][j] <= 3*g[i][j]**2, "four-row permanent bound")
+                check(all(4*sum(mat[i][j]) <= g[i][j] for mat in u), "regular row bound")
+        table = []
+        for mat in u:
+            coeff = [permanent([[walsh(row[j], k) for j in range(b)] for row in mat])
+                     for k in range(4)]
+            check(all(walsh(coeff, v) % 4 == 0 for v in range(4)), "Walsh integral")
+            costs = [walsh(coeff, v)//4 for v in range(4)]
+            check(min(costs) >= 0 and sum(costs) <= p, "linear map slice")
+            if direct:
+                # Independent convolution in the group algebra over used columns.
+                row = {0: [1, 0, 0, 0]}
+                for arrows in mat:
+                    new = {}
+                    for mask, c in row.items():
+                        for j, ar in enumerate(arrows):
+                            if mask & (1 << j):
+                                continue
+                            nxt = mask | (1 << j)
+                            inc = xor_conv(c, ar)
+                            old = new.setdefault(nxt, [0]*4)
+                            for k in range(4):
+                                old[k] += inc[k]
+                    row = new
+                check(row[(1 << b)-1] == costs, "direct convolution vs Walsh")
+            table.append(costs)
+        energy = sum(x*x for row in table for x in row)
+        check(energy <= p*p, "affine square")
+        if balanced:
+            s = sum(x**4 for x in a[0])
+            check(all(sum(x**4 for x in row) == s for row in a), "fourth row sums")
+            scale = 4*s
+            check(all(sum(row) == scale for row in g), "balanced block rows")
+            check(p >= s**b, "capacity")
+            pg = permanent(g)
+            loss = b*scale-sum(g[i][i] for i in range(b))
+            check(pg*(2*b)**b <= (2*b*scale-loss)**b, "entropy exponent")
+            check(2*energy*16**b <= 3*pg*pg, "Young bound")
+            for i in range(b):
+                d = scale-g[i][i]
+                sub = permanent([row[:i]+row[i+1:] for k, row in enumerate(g) if k != i])
+                check(sub <= math.prod(scale-g[k][i] for k in range(b) if k != i),
+                      "survival of fixed column")
+                check(pg-g[i][i]*sub <= d*d*scale**(b-2) if b >= 2 else pg == g[i][i],
+                      "incoming and outgoing cost")
+                if energy > s**(2*b):
+                    check(2*loss < scale and zsq[i][i]*s**(2*b) >= energy*s*s,
+                          "superunit forces all diagonal bounds")
+        return table, p
+
+    def complex_fixture(b, seed):
+        # z=(1, i^k), root z tensor z.  Three orthogonal coordinates
+        # (1, sqrt(2)*i^k, i^(2k)) give an exact physical norm.
+        indices = [i % 4 for i in range(4*b)]
+        for t in range(len(indices)-1, 0, -1):
+            seed = (1664525*seed+1013904223) % (1 << 32)
+            j = seed % (t+1)
+            indices[t], indices[j] = indices[j], indices[t]
+        a = [[(4, 2, 0, 2)[(x-y) % 4] for y in indices] for x in indices]
+        # Formal powers of i encoded by an integer pair.
+        def rotate(x, k):
+            r, s = x
+            return ((r, s), (-s, r), (-r, -s), (s, -r))[k % 4]
+
+        poly = {(0, 0): (1, 0)}
+        for j in indices:
+            nxt = {}
+            for (u, v), val in poly.items():
+                for d, e, power in ((0, 0, 0), (1, 0, j), (0, 1, 2*j)):
+                    key = (u+d, v+e)
+                    x, y = rotate(val, power)
+                    r, s = nxt.get(key, (0, 0))
+                    nxt[key] = (r+x, s+y)
+            poly = nxt
+        fac = math.factorial
+        p = sum((x*x+y*y)*2**u*fac(u)*fac(v)*fac(4*b-u-v)
+                for (u, v), (x, y) in poly.items())
+        return a, p
+
+    def fixtures(b, kind, seed):
+        n = 4*b
+        if kind == 0:
+            return complex_fixture(b, seed)
+        if kind == 1:
+            return [[int(i//4 == j//4) for j in range(n)] for i in range(n)], 24**b
+        if kind == 2:
+            c = 3+seed % 17
+            return [[1+c*int(i == j) for j in range(n)] for i in range(n)], diagonal_ones(n, c)
+        if kind == 3:
+            return [[int(i == j) for j in range(n)] for i in range(n)], 1
+        # Real signed plane vectors. No assumption of prebalanced rows.
+        roots = [(1+(i+seed) % 3, (i*i+2*seed*i+7) % 11-5) for i in range(n)]
+        a = [[abs(x*u+y*v) for u, v in roots] for x, y in roots]
+        coeff = [1]
+        for x, y in roots:
+            prev = coeff
+            coeff = [x*t+y*s for t, s in zip(prev+[0], [0]+prev)]
+        p = sum(x*x*math.factorial(j)*math.factorial(n-j) for j, x in enumerate(coeff))
+        return a, p
+
+    def relations(tables, sizes):
+        # Affine relation with an h-dependent offset and different coordinates.
+        done = 0
+        for m in sizes:
+            for shift in range(4):
+                cost = 0
+                prod_p = math.prod(tables[j % len(tables)][1] for j in range(m))
+                for i, h in enumerate(LINEAR):
+                    values = [1, 0, 0, 0]
+                    for j in range(m):
+                        chart = LINEAR[(j+shift) % 6]
+                        h_j = mul(mul(inv(chart), h), chart)
+                        raw = tables[j % len(tables)][0][LINEAR.index(h_j)]
+                        values = xor_conv(values, [raw[inv(chart)[x]] for x in range(4)])
+                    cost += values[h[shift] ^ shift]
+                check(0 < cost <= prod_p, "translation relation")
+                done += 1
+        return done
+
+    def packet_tests(level):
+        sizes = ([1, 2, 5], [1, 2, 3, 5, 6], [1, 2, 3, 4, 5, 6, 7, 8])[level]
+        rounds = (1, 2, 5)[level]
+        digest = hashlib.sha256()
+        totals = []
+        count = 0
+        for b in sizes:
+            for kind in range(5):
+                for rep in range(rounds if kind in (0, 2, 4) else 1):
+                    a, p = fixtures(b, kind, 19*b+rep)
+                    data = affine_costs(a, p, kind != 4, True)
+                    digest.update(repr(data).encode())
+                    count += 1
+                    if b in (2, 5) and rep == 0:
+                        totals.append(data)
+        return [count, relations(totals, [2, 3, 4, 6, 9]), digest.hexdigest()]
+
+    def visible_models():
+        # Nonregular action on b two-point cells, plus an invariant five-set.
+        # A common flip of the pairs is tied to the reflection on the five-set.
+        # The pointwise kernel on the pairs is C5, properly inside D10.
+        rows = []
+        for name, top in (
+                ("D22", [tuple((s*x+t) % 11 for x in range(11))
+                         for t in range(11) for s in (1, -1)]),
+                ("A4", [g for g in itertools.permutations(range(4)) if even(g)]),
+                ("S4", list(itertools.permutations(range(4))))):
+            b = len(top[0])
+            check(len({p[0] for p in top}) == b and len(top) > b, "nonregular top")
+            check(all(mul(p, q) in top for p in top for q in top), "visible group")
+            hidden = set()
+            fixed = set()
+            rhs = lhs = trace = 0
+            a = [[3*int(x == y)+1 for y in range(5)] for x in range(5)]
+            for p, flip, t in itertools.product(top, range(2), range(5)):
+                q = tuple(2*p[x//2]+((x % 2) ^ flip) for x in range(2*b))
+                r = tuple((t+(-1)**flip*x) % 5 for x in range(5))
+                # Complement of constants in the five-point permutation module.
+                chi = sum(i == j for i, j in enumerate(r))-1
+                w = chi*math.prod(a[x][r[x]] for x in range(5))
+                trace += w*3**sum(i == j for i, j in enumerate(q))
+                if p == identity(b):
+                    hidden.add((q, r))
+                    lhs += w*math.prod(int(i == j) for i, j in enumerate(q))
+                if q == identity(2*b):
+                    fixed.add((q, r))
+                    rhs += w
+            check(fixed < hidden and (len(fixed), len(hidden)) == (5, 10), "two kernels")
+            check(lhs == rhs == 4*(4**5-1), "identity Gram restriction")
+            check(0 < trace <= 4*diagonal_ones(2*b, 2)*permanent(a), "visible trace")
+            rows.append([name, b, len(top)//b, len(hidden), len(fixed), lhs])
+        # Both a pointwise and a setwise constraint inside the same S6.
+        # A fixed slot has unit Gram, followed by independent 2- and 3-sets.
+        colors = (0, 1, 1, 2, 2, 2)
+        gram = [[int(x == y)*(1+(x+1)*int(i == j and i != 0))
+                 for j, y in enumerate(colors)] for i, x in enumerate(colors)]
+        all_sum = sub_sum = count = 0
+        for p in itertools.permutations(range(6)):
+            chi = sum(i == j for i, j in enumerate(p))-1
+            w = math.prod(gram[i][p[i]] for i in range(6))
+            all_sum += w*chi
+            if p[0] == 0 and set(p[1:3]) == {1, 2}:
+                count += 1
+                sub_sum += chi*math.prod(1+(colors[i]+1)*int(i == p[i]) for i in range(1, 6))
+            else:
+                check(w == 0, "orthogonal cut")
+        check(count == 12 and sub_sum == all_sum, "record kernel via orthogonality")
+        check(0 < all_sum <= 5*permanent(gram), "record trace")
+        return [rows, count, all_sum]
+
+    def invisible_models():
+        out = []
+        for title, r, law, actions in (
+                ("C3^2", 9, "ternary", [identity(9)]),
+                ("C4^2", 16, "quaternary", [identity(16)]),
+                ("C2^6", 64, "binary", [identity(64)]),
+                ("D22", 11, "cyclic", [identity(11), tuple((-i) % 11 for i in range(11))]),
+                ("A4", 4, "binary", [h for h in LINEAR if even(h)]),
+                ("S4", 4, "binary", LINEAR)):
+
+            def plus(x, y):
+                if law == "binary":
+                    return x ^ y
+                if law == "cyclic":
+                    return (x+y) % r
+                d = 3 if law == "ternary" else 4
+                return d*((x//d+y//d) % d)+(x % d+y % d) % d
+
+            def conv(x, y):
+                z = [0]*r
+                for i, a in enumerate(x):
+                    for j, b in enumerate(y):
+                        z[plus(i, j)] += a*b
+                return z
+
+            check(all(h[plus(i, j)] == plus(h[i], h[j]) for h in actions
+                      for i in range(r) for j in range(r)), "linear action")
+            check(all(mul(g, h) in actions for g in actions for h in actions), "linear closure")
+            check(len({tuple(plus(h[x], t) for x in range(r))
+                       for h in actions for t in range(r)}) == len(actions)*r, "quotient order")
+            gram_sums = []
+            budgets = []
+            for b, c in ((5, 2), (6, 3)):
+                counts = Counter(sum(i == j for i, j in enumerate(p))
+                                 for p in itertools.permutations(range(b)) if even(p))
+                check(sum(counts.values()) == math.factorial(b)//2, "alternating top")
+                # Every nonidentity top has a moved cell, whose translation is free.
+                flat = []
+                for h in actions:
+                    weights = [(1+c)**sum(plus(h[x], v) == x for x in range(r))
+                               for v in range(r)]
+                    cur = [1]+[0]*(r-1)
+                    for _ in range(b):
+                        cur = conv(cur, weights)
+                    residual = sum(m*r**(b-k-1)*sum(weights)**k
+                                   for k, m in counts.items() if k < b)
+                    row = [v+residual for v in cur]
+                    check(sum(row) == sum(m*r**(b-k)*sum(weights)**k for k, m in counts.items()),
+                          "total translation accounting")
+                    flat.extend(row)
+                p = diagonal_ones(b*r, c)
+                check(sum(v*v for v in flat) <= p*p, "invisible self-pair")
+                if r == 4:
+                    exact = affine_costs_for_even_top(b, c, actions)
+                    check(exact == flat, "independent affine top sum")
+                gram_sums.append(flat)
+                budgets.append(p)
+            product = [x*y for x, y in zip(*gram_sums)]
+            trace = sum(product)
+            # Inflation of the nonconstant summand of the natural affine action.
+            signed = sum(v*(sum(plus(actions[j//r][x], j % r) == x for x in range(r))-1)
+                         for j, v in enumerate(product))
+            check(0 <= signed <= (r-1)*trace and trace <= math.prod(budgets),
+                  "unequal invisible fiber")
+            out.append([title, r*len(actions), str(trace % 1000000007), str(signed % 1000000007)])
+        return out
+
+    def affine_costs_for_even_top(b, c, actions):
+        answer = []
+        for h in actions:
+            costs = [0]*4
+            for pi in itertools.permutations(range(b)):
+                if not even(pi):
+                    continue
+                row = [1, 0, 0, 0]
+                for i, j in enumerate(pi):
+                    weights = [math.prod(1+c*int(i == j and (h[x] ^ v) == x)
+                                         for x in range(4)) for v in range(4)]
+                    row = xor_conv(row, weights)
+                costs = [x+y for x, y in zip(costs, row)]
+            answer.extend(costs)
+        return answer
+
+    def obstructions():
+        # Arithmetic of the supplied abstract data only.
+        b = (0, 3, -3, 3, 3, 3, -3, -3, -3, 3, -3)
+        corr = [sum(x*b[(j+t) % 11] for j, x in enumerate(b)) for t in range(11)]
+        check(corr == [90]+[-9]*10 and sum(b) == 0 and 99 < 100, "D22 correlation")
+        words = []
+        for j in range(3):
+            for y in (0, 1):
+                words.append((1 << j, (1 << j)-1 + (y << j)))
+        words.append((0, 7))
+        for (a, z), (b1, w) in itertools.combinations(words, 2):
+            check((bin(a & w).count("1")+bin(b1 & z).count("1")) % 2 == 1,
+                  "binary anticommutation")
+        check(8*8 > 9*len(words), "binary positivity")
+        for a, k in itertools.product(range(4), repeat=2):
+            if not (a % 2 or k % 2):
+                continue
+            for x, t in itertools.product(range(2), repeat=2):
+                y, u = (x+a) % 2, (t+k) % 2
+                r = 2*k*x+4*u*((x+a)//2)
+                s = 2*k*y+4*t*((y+a)//2)
+                check(((r-s)//2-(x ^ t)+(y ^ u)) % 2 == 1, "quaternary phase")
+        ratios = [Fraction(4, 3), Fraction(64, 49), Fraction(64+9*len(words), 121),
+                  Fraction(100+corr[0], 169)]
+        check(min(ratios) > 1, "abstract witnesses")
+        return [str(x) for x in ratios]
+
+    def verify_relation(chart, proposed):
+        # Kernels of a coupled sum must be invariant under the prescribed action.
+        for h in LINEAR:
+            action = mul(mul(inv(chart), h), chart)
+            check(mul(h, proposed) == mul(proposed, action), "linear transport")
+
+    def verify_offset(table):
+        for h in LINEAR:
+            for k in LINEAR:
+                check(table[mul(h, k)] == (table[h] ^ h[table[k]]), "affine offset")
+
+    def negative_controls():
+        rejected = []
+
+        def reject(name, reason, test, *args):
+            try:
+                test(*args)
+            except Rejected as error:
+                check(str(error) == reason, "unintended rejection "+name)
+                rejected.append(name)
+            else:
+                raise Rejected("accepted mutation "+name)
+
+        for i, a in enumerate(LINEAR):
+            verify_relation(a, a)
+            for j, b in enumerate(LINEAR):
+                if i != j:
+                    reject("bad_chart_%d_%d" % (i, j), "linear transport", verify_relation, a, b)
+        for v in range(4):
+            good = {h: v ^ h[v] for h in LINEAR}
+            verify_offset(good)
+            for i, h in enumerate(LINEAR[1:], 1):
+                bad = dict(good)
+                bad[h] ^= 1+(i % 3)
+                reject("broken_offset_%d_%d" % (v, i), "affine offset", verify_offset, bad)
+
+        def entropy(g):
+            b = len(g)
+            scale = sum(g[0])
+            numer = b*scale+sum(g[i][i] for i in range(b))
+            check(permanent(g)*(2*b)**b <= numer**b, "collision entropy")
+
+        for b in range(2, 11):
+            entropy([[1]*b for _ in range(b)])
+            reject("omit_psd_%02d" % b, "collision entropy", entropy,
+                   [[int(j == (i+1) % b) for j in range(b)] for i in range(b)])
+
+        def code_check(m, frequency, value):
+            e, o = signed5()[0]
+            count = 0
+            for s in range(1 << (m-1)):
+                w = bin(s).count("1")
+                w += w % 2
+                count += (-1)**bin(frequency & s).count("1") * e**(m-w) * o**w
+            check(count == value, "code frequency")
+
+        e, o = signed5()[0]
+        for m in range(3, 11):
+            naive = (e+o)**(m-1)*(e-o)
+            other = (e-o)**(m-1)*(e+o)
+            code_check(m, 1, (naive+other)//2)
+            reject("one_extension_%02d" % m, "code frequency", code_check, m, 1, naive)
+
+        def split_equal():
+            check(signed5()[2][1] == 0, "different split values")
+
+        reject("equal_split_claim", "different split values", split_equal)
+
+        def energy_claim(ratio):
+            check(ratio <= 1, "abstract square")
+
+        for name, ratio in zip(("C3x3", "C4x4", "C2six", "D22"), obstructions()):
+            reject("abstract_"+name, "abstract square", energy_claim, Fraction(ratio))
+
+        def wrong_bound(matrix, bound):
+            check(permanent(matrix) <= bound, "unit row constant")
+
+        reject("unit_cll_in_four", "unit row constant", wrong_bound, [[1]*4 for _ in range(4)], 16)
+
+        # Corrupt a Walsh frequency in an actual nonuniform packet computation.
+        for kind in (0, 2, 4):
+            a, p = fixtures(3, kind, 6)
+            table, _ = affine_costs(a, p, kind != 4, True)
+            for h, vals in enumerate(table):
+                coeffs = [walsh(vals, i) for i in range(4)]
+                coeffs[1+(h % 3)] += 4
+
+                def reconstruction(c, row):
+                    check(all(walsh(c, j) == 4*row[j] for j in range(4)), "Walsh recovery")
+
+                reject("wrong_total_%d_%d" % (kind, h), "Walsh recovery",
+                       reconstruction, coeffs, vals)
+        check(len(rejected) == len(set(rejected)) and len(rejected) >= 50, "control coverage")
+        return rejected
+
+    info = {}
+    info['primitive'] = exceptions()
+    info['cocycle_dimensions'] = action_checks(10)
+    info['modules'] = finite_modules()
+    info['signs'] = signs([6, 8, 10])
+    info['packet_checks'] = packet_tests(1)
+    info['visible_quotients'] = visible_models()
+    info['invisible_quotients'] = invisible_models()
+    info['abstract_only'] = obstructions()
+    neg = negative_controls()
+    return info, neg
+
+
+def run_wave2_f3():
+    it = itertools
+    class Rejection(ValueError):
+        """A failed certificate condition."""
+
+    def need(ok, reason):
+        if not ok:
+            raise Rejection(reason)
+
+    S = 10**12
+
+    L2 = 693147180559
+
+    def up(x, y):
+        return -(-x//y)
+
+    def sqrtup(t):
+        return math.isqrt(t*S)+1
+
+    def basic_log(x, y):
+        # 1 <= x/y <= 2
+        a=(x-y)*S//(x+y)
+        b=a*a//S
+        p=a
+        v=0
+        for k in range(1,28,2):
+            v+=p//k
+            p=p*b//S
+        return 2*v
+
+    def loglo(x,y=S):
+        need(x>0 and y>0,'nonpositive logarithm')
+        k=x.bit_length()-y.bit_length()
+        if (x<<max(0,-k)) < (y<<max(0,k)):
+            k-=1
+        return k*(L2+(k<0))+basic_log(x<<max(0,-k),y<<max(0,k))
+
+    def loghi(x,y=S):
+        return -loglo(y,x)
+
+    def expup(x):
+        if x < -30*S:
+            return 1
+        k=x//L2
+        t=x-k*(L2+(k<0))
+        need(0<=t<=7*S//10,'exponential range')
+        a=S
+        for v in range(15,0,-1):
+            a=S+up(a*t,v*S)
+        return up((a+1)<<max(k,0),1<<max(-k,0))
+
+    def log_tests():
+        # Exact rational series bounds for log(2) and the exponential remainders.
+        from fractions import Fraction as F
+        value=sum(F(2,j*3**j) for j in range(1,40,2))
+        need(L2<=S*value and S*(value+F(3,3**41))<L2+1,'log two')
+        need(2*S*7**16 < 10**16*math.factorial(16),'exp remainder')
+        need(30*S>40*(L2+1) and 2**40>S,'small exp')
+        for j in range(1,401):
+            x=(j**4*12345678901)//111
+            lo,hi=loglo(x),loghi(x)
+            need(lo<=hi and hi-lo<400,'log width')
+            need(expup(hi)>=x,'exp cover')
+        harm=sum(up(S,j) for j in range(1,1001))
+        gamma=harm-loglo(1000,1)
+        need(2*L2-2*gamma-up(S,36)>S//5,'pair constant')
+        need(S+gamma<loglo(5,1),'rank base')
+        need(200**2*3**50<4**50,'small infinite-range cutoff')
+        need(2*loghi(50,1)+loghi(4,1)<10*S,'infinite range')
+        need(2*((S+loghi(50,1))//50+1-S)+loghi(5,1)<0,'factorial tail')
+
+    def hbound(j):
+        # tau = j+3/2
+        tau=(2*j+3)*S//2
+        if j==1:
+            return tau
+        a,b=S,32*S
+        need(loglo(tau)>=S,'tau too small')
+        for _ in range(21):
+            m=(a+b)//2
+            if loglo(tau*m,S*S)>=m:
+                a=m
+            else:
+                b=m
+        return min(tau,a+S+S*S//a)
+
+    def stars(n,N):
+        # Lower logarithms.  The second field in the pair case is the
+        # endpoint x=1 correction on the center.
+        f=math.factorial(n)**2
+        c=loghi(f,n**n)
+        H=sum(up(S,i) for i in range(1,n))
+        # cumulative lower log of the rising factorial
+        acc=sum(loglo(i,1) for i in range(n,2*n))
+        result=[]
+        for j in range(1,N+1):
+            s=j+1
+            acc+=sum(loglo(i,1) for i in range(n*s,n*(s+1)))
+            L=acc-n*s*H
+            if n==2:
+                m=2*j+3
+                E=loglo((2*m-1)**3,2*m**4)
+                result.append((L,E))
+            else:
+                tau=(2*j+3)*S//2
+                a=L-j*c+n*(hbound(j)+j*loglo(tau)-(s+1)*loghi(s+1,1)+s*S-tau)
+                b=L+loglo(1+2*n,1)-n*loghi(3,1)
+                result.append((a,b))
+        return result
+
+    def rows(bounds):
+        # upper concave hull of the prefix logs
+        stack=[]
+        prev=0
+        for y in bounds:
+            a,b=y-prev,1
+            prev=y
+            while stack and a*stack[-1][1]>b*stack[-1][0]:
+                c,d=stack.pop()
+                a+=c
+                b+=d
+            stack.append((a,b))
+        r=e=0
+        for a,b in stack:
+            v=expup(up(a,b))
+            r+=v*b
+            e+=v*v*b
+        return r,up(e,S)
+
+    def quad_ok(a,b,c,z):
+        # quadratic a*u^2+b*u+c on [0,z/S]
+        return c>=0 and a*z*z+b*z*S+c*S*S>=0 and (
+            b>=0 or 2*a*z+b*S<=0 or 4*a*c>=b*b)
+
+    def discount(p,z,e):
+        delta=up(max(0,p-2*S)*e,2*p)
+        if delta>=S//2:
+            return S//2
+        # Compare the two endpoints after the diagonal correction.
+        lo,hi=0,S//2
+        for _ in range(19):
+            g=(lo+hi)//2
+            a=(S+g)*S
+            good=True
+            for w in (0,p-S+delta):
+                b=(2*g+S)*w-S*S
+                c=g*(S+2*w-2*delta)-S*w
+                good=good and quad_ok(a,b,c,z)
+            if good:
+                hi=g
+            else:
+                lo=g
+        return hi
+
+    def price(r,e,g):
+        return S+up(g*r*r+(S-g)*e*S,S*S)
+
+    def residual(r,e,g,x):
+        return price(r-x,e-x*x//S,g)
+
+    def pairbound(r,e,z,lo):
+        # Every deletion submatrix, full price and price after losing the edge
+        a=price(r,e,S//2)
+        b=residual(r,e,S//2,lo)
+        v=up((b+z)**2,S)-2*z
+        return min(up(a*b,S),v)
+
+    def general_step(n,z,r,e,N):
+        data=stars(n,N)
+        p=price(r,e,S//2)
+        lp=loghi(p)
+        lz=loghi(z)
+        bounds=[]
+        for j,(a,b) in enumerate(data,1):
+            # Any trial t splits the possible geometric means at t.
+            def image(t):
+                Q=max(S,p-r*t//S)
+                h=lp+j*loghi(Q)
+                return min(j*lz,up(h-2*a,2),up(h-2*b,2*n))
+            ub=image(0)
+            if j<=22 and ub<j*lz:
+                te=min(z,expup(up(ub,j)))
+                v=expup(up(image(te),j))
+                ub=min(ub,max(image(v),j*loghi(v)))
+            elif j<=22:
+                ub=min(ub,max(image(z*9//10),j*loghi(z*9//10)))
+            bounds.append(ub)
+        rr,ee=rows(bounds)
+        F=math.factorial(n)**2
+        tail=up(sqrtup(p)*F*5**n,n**n*(n-1)*N**(n-1))
+        return min(r,rr+tail), min(e,ee+up(tail*z,S),up((rr+tail)*z,S))
+
+    def binary_step(z,r,e,g,N):
+        data=stars(2,N)
+        p=price(r,e,g)
+        lp=loghi(p)
+        lz=loghi(z)
+        half=math.isqrt(S*S//2)
+        bounds=[]
+        for j,(a,F) in enumerate(data,1):
+            # log upper bound on the product of the first j edges
+            if j==N:
+                bounds.append(up((j+1)*lp,2)-a)
+                break
+            m=2*j+3
+            def image(t):
+                q=max(S,residual(r,e,g,t))
+                d=p
+                if g==S//2 and r>=2*S and residual(r,e,g,t)>=S:
+                    # smooth upper prices q(t)=p-rt on the feasible range
+                    q=p-r*t//S
+                    d=min(d,q+2*t-(2*S*t-t*t)//q)
+                h=loghi(d)+j*loghi(q)-2*a
+                cap=min(j*lz,up(h,2))
+                v0=max(1,up(m*expup(up(h,4*j))-half,m-1))
+                v1=max(1,up(m*expup(up(h-2*F,4*j))-half,m-1))
+                return min(cap,j*loghi(max(v0*v0,up(v1*v1,2)),S*S))
+            ub=image(0)
+            if j<=36:
+                low=1
+                high=min(z,expup(up(ub,j)))
+                for _ in range(12 if j<=6 else 4):
+                    t=(high+low)//2
+                    cut=image(t)
+                    if cut>j*loghi(t):
+                        low=t
+                        ub=min(cut,ub)
+                    else:
+                        high=t
+                        ub=min(ub,j*loghi(t))
+            bounds.append(ub)
+        rr,ee=rows(bounds)
+        tail=up(2*sqrtup(p),N)
+        return min(r,rr+tail), min(e,ee+up(tail*2*sqrtup(p),S*N*N),up((rr+tail)*z,S))
+
+    def try_box(n,l,z,N):
+        r=e=(110 if n==2 else 10**4)*S
+        g=S//2
+        jval=0 if n==2 else S*S//expup(-n*S//5)
+        target=max(S+n*l,jval*l//S)
+        for itn in range(80):
+            p=price(r,e,g)
+            if n==2:
+                nr,ne=binary_step(z,r,e,g,N)
+            else:
+                nr,ne=general_step(n,z,r,e,N)
+            r,e=nr,ne
+            if r<l or e*S<l*l:
+                return itn+1
+            if n==2 and z<=72*S//100:
+                g=discount(price(r,e,g),z,e)
+            a=price(r,e,g)
+            b=residual(r,e,g,l)
+            val=min(pairbound(r,e,z,l),up(a*b,S))
+            if val*S<=target**2:
+                return itn+1
+            if p<=a+10:
+                return -itn-1
+        return -80
+
+    def check_cover(n,m,boxes):
+        need(2<=n<50 and m==(20000 if n==3 else 10000),'degree or cutoff')
+        x=S//m
+        for l,z,k in boxes:
+            need(x==l and l<z<=S and 1<=k<=80,'invalid interval cover')
+            x=z
+        need(x==S,'incomplete interval cover')
+
+    def verify_degree(n,extra=False):
+        m=20000 if n==3 else 10000
+        if n>=3:
+            need((5*n)**(2*n)*math.factorial(n)**4*(n+m)
+                 <= n**(3*n)*(n-1)**(2*n)*m**(n-1),'small cap')
+        N={2:136,3:140}.get(n,80)
+        # Some cuts avoid retrying larger intervals. Success is tested afresh.
+        if n==2:
+            cuts=[S//m]+[S//2**i for i in range(9,0,-1)]+[
+                S*i//32 for i in range(20,33)]
+        else:
+            cuts=[S//m,S//1000,S//100,S//10,S//4,S//2,S]
+        if extra:
+            cuts=sorted(set(cuts+[S//137,3*S//23,7*S//13,99*S//100]))
+        todo=list(zip(cuts,cuts[1:]))[::-1]
+        boxes=[]
+        while todo:
+            l,z=todo.pop()
+            k=try_box(n,l,z,N)
+            if k>0:
+                boxes.append((l,z,k))
+            else:
+                need(z-l>10**5,'unproved interval '+str((n,l,z)))
+                mid=(l+z)//2
+                todo.extend([(mid,z),(l,mid)])
+        check_cover(n,m,boxes)
+        return boxes
+
+    def compose(g,h):
+        return tuple(g[t] for t in h)
+
+    def inverse(g):
+        return tuple(g.index(i) for i in range(len(g)))
+
+    def generated(gs):
+        e=tuple(range(len(gs[0])))
+        found={e}
+        todo=[e]
+        while todo:
+            x=todo.pop()
+            for g in gs:
+                y=compose(x,g)
+                if y not in found:
+                    found.add(y)
+                    todo.append(y)
+        return found
+
+    def normal_orders(gs,order):
+        G=generated(gs)
+        need(len(G)==order,'wrong generated order')
+        E=tuple(range(len(gs[0])))
+        def orbit(x):
+            return {compose(compose(g,x),inverse(g)) for g in G}
+        # Normal closure by adding conjugates outside the current subgroup.
+        rem=G-{E}
+        closures={frozenset((E,))}
+        classes=1
+        while rem:
+            cls=orbit(min(rem))
+            classes+=1
+            rem.difference_update(cls)
+            basis=[]
+            C={E}
+            for x in sorted(cls):
+                if x not in C:
+                    basis.append(x)
+                    C=generated(basis)
+                    if len(C)==order:
+                        break
+            closures.add(frozenset(C))
+        # In a chain every union of normal closures is another member.
+        arr=sorted(closures,key=len)
+        need(all(a<b for a,b in zip(arr,arr[1:])),'closures not a chain')
+        return classes,[len(h) for h in arr]
+
+    def affine_gens():
+        return [tuple(x^1 for x in range(8)),
+                tuple((x>>1)+4*(x%2) for x in range(8)),
+                tuple(x^((x>>1)&1) for x in range(8))]
+
+    def projective_gens(q):
+        if q==5:
+            return [(1,2,3,4,0,5),(0,2,4,1,3,5),(5,1,3,2,4,0)]
+        def prod(a,b):
+            c=0
+            for _ in range(3):
+                if b&1:c^=a
+                a=(a<<1)^(11 if a&4 else 0)
+                b>>=1
+            return c
+        return [tuple([v(x) for x in range(8)]+[8]) for v in (
+               lambda x:x^1,lambda x:prod(2,x),lambda x:prod(x,x))]+[
+               (8,)+tuple(next(y for y in range(1,8) if prod(x,y)==1)
+                          for x in range(1,8))+(0,)]
+
+    def group_checks():
+        out=[]
+        for gs,order,lattice in [(projective_gens(5),120,[1,60,120]),
+                                 (affine_gens(),1344,[1,8,1344]),
+                                 (projective_gens(8),1512,[1,504,1512])]:
+            c,v=normal_orders(gs,order)
+            need(v==lattice,'exceptional lattice')
+            out.append((c,v))
+        c,v=normal_orders(affine_gens()[1:],168)
+        need(v==[1,168],'linear quotient')
+        # All generator pairs for the affine fiber act on two parallel planes.
+        for g in generated(affine_gens()[1:]):
+            for u,v in it.product(range(8),repeat=2):
+                h=tuple((g[x%8]^(u if x<8 else v))+(x//8)*8 for x in range(16))
+                need(len(set(h))==16 and all(h[x]==((x&8) ^ g[x&7] ^ u ^
+                     ((v^u) if x&8 else 0)) for x in range(16)),'affine embedding')
+        return out
+
+    def permanent(A):
+        dp={0:1}
+        for row in A:
+            nx={}
+            for m,t in dp.items():
+                for j,x in enumerate(row):
+                    if x and not m&(1<<j):
+                        k=m|(1<<j)
+                        nx[k]=nx.get(k,0)+x*t
+            dp=nx
+        return dp.get((1<<len(A))-1,0)
+
+    def plane():
+        # Gaussian integers as pairs. No conversion to binary floating point.
+        def times(z,w):
+            a,b=z;c,d=w
+            return a*c-b*d,a*d+b*c
+        def gauss(z):
+            return z[0],-z[1]
+        def add(z,w):
+            return z[0]+w[0],z[1]+w[1]
+        def alpha(j):
+            return ((0,0),(1,0),(0,1),(-1,0),(0,-1))[j]
+        characters=[(0,0)]*7
+        charrows=[]
+        for g in it.permutations(range(5)):
+            f=(1,0)
+            for i,j in enumerate(g):
+                f=times(f,add((2,0),times((3,0),times(gauss(alpha(i)),alpha(j)))))
+            m=sum(i==j for i,j in enumerate(g))-1
+            q=sum(g[g[i]]==i for i in range(5))-1
+            sign=(-1)**sum(x>y for i,x in enumerate(g) for y in g[i+1:])
+            d=(m*m+q)//2-1-m
+            row=[1,sign,m,m*sign,d,d*sign,(m*m-q)//2]
+            charrows.append(row)
+            characters=[add(a,times((t,0),f)) for a,t in zip(characters,row)]
+        for i,j in it.product(range(7),repeat=2):
+            need(sum(r[i]*r[j] for r in charrows)==120*int(i==j),'S5 orthogonality')
+        need(9**10<2**10*5**5*6**4,'degree six bound')
+        need(characters==[(x,0) for x in (7728,0,16848,0,14976,0,0)],'S5 traces')
+        r=0
+        for e in range(5):
+            i,*v=[j for j in range(5) if j!=e]
+            for j in v:
+                h,k=[l for l in v if l!=j]
+                def sq(x,y):
+                    return 6*sum((u-vv)**2 for u,vv in zip(alpha(x),alpha(y)))
+                r+=2*sq(i,j)*sq(h,k)
+        need(2*r==8064>7728,'S5 operator')
+        # Recovery of the two-square matching form by independent matchings.
+        def match(indices):
+            if not indices:
+                yield ()
+            else:
+                i=indices[0]
+                for a,j in enumerate(indices[1:],1):
+                    for m in match(indices[1:a]+indices[a+1:]):
+                        yield ((i,j),)+m
+        coeff=[0]*9
+        y=[alpha(i) for i in range(1,5)]
+        y+= [times(z,(1,1)) for z in y]
+        for pairing in match(list(range(8))):
+            poly=[1]
+            for i,j in pairing:
+                f=[0]*3
+                f[2*(i//4)]+=sum(t*t for t in y[i])
+                f[2*(j//4)]+=sum(t*t for t in y[j])
+                f[i//4+j//4]-=2*sum(a*b for a,b in zip(y[i],y[j]))
+                pol=[0]*(len(poly)+2)
+                for k,x in enumerate(poly):
+                    for l,w in enumerate(f):pol[k+l]+=x*w
+                poly=pol
+            coeff=[x+y0 for x,y0 in zip(coeff,poly)]
+        need(coeff==[24,0,1280,0,8128,0,5120,0,384],'A8 polynomial')
+        need(80**2<4*3*568,'A8 quadratic')
+        return {'S5':[2*r,7728],'A8':coeff}
+
+    def dot(x,y):
+        return sum(a*b for a,b in zip(x,y))
+
+    def gram(X):
+        return [[dot(x,y) for y in X] for x in X]
+
+    def packet_checks(count):
+        total=0
+        for n in range(2,6):
+            for t in range(count):
+                def root(i):
+                    return tuple(((j+1)**2*(i+2)+i*i+5*t*j+7*t*t+3**(j+1))%11-5
+                                 for j in range(3))+(1+int(i==t),)
+                X=[root(i) for i in range(3*n)]
+                P=permanent(gram(X))
+                # Trial metric bound W_ij^2 <= min(P_i P_j, F_i * product(loads)).
+                Z=[[0]*3 for _ in range(3)]
+                B=[X[i*n:(i+1)*n] for i in range(3)]
+                Ps=[permanent(gram(U)) for U in B]
+                for i,U in enumerate(B):
+                    for j,V in enumerate(B):
+                        if n==2:
+                            Z[i][j]=n**n*permanent([[abs(dot(x,y)) for y in V]
+                                                  for x in U])**2
+                        else:
+                            Z[i][j]=min(n**n*Ps[i]*Ps[j],math.factorial(n)**2*
+                                      math.prod(sum(dot(x,y)**2 for x in U) for y in V))
+                need(0<permanent(Z)<=P**2*n**(3*n),'packet instance')
+                total+=1
+        return total
+
+    def minors(V):
+        return [[permanent([row[:j]+row[j+1:] for k,row in enumerate(V) if k!=i])
+                 for j in range(len(V))] for i in range(len(V))]
+
+    def deletions(count):
+        for t in range(count):
+            n=4+t%3
+            a=11
+            V=[[a if i==j else (t*(i+j+2)+2*i*j+3*i+3*j+1)%12
+                for j in range(n)] for i in range(n)]
+            M=minors(V)
+            Z=permanent(V)
+            for i,j in it.combinations(range(n),2):
+                need(2*a*M[i][j]<=Z,'half cofactor')
+                W=[row[2:] for row in V] if (i,j)==(0,1) else [
+                    [x for k,x in enumerate(row) if k not in (i,j)] for row in V]
+                B=permanent([row for k,row in enumerate(W) if k not in (i,j)])
+                r=max(sum(W[k]) for k in (i,j))
+                e=max(sum(v*v for v in W[k]) for k in (i,j))
+                d=2*a*a+r*r+e
+                need(4*a*a*Z<=B*((d+2*a*V[i][j])**2-8*a**3*V[i][j]),
+                     'joint deletion')
+        return count
+
+    def fiber_checks():
+        # S3 x S3 over S3, with extra nontrivial independent S3 kernels.
+        # Each projection is S3 x S3 on a 3-by-3 grid.
+        G=list(it.permutations(range(3)))
+        def sg(g):
+            return (-1)**sum(x>y for i,x in enumerate(g) for y in g[i+1:])
+        def char(g):
+            return sum(i==j for i,j in enumerate(g))-1
+        def mono(A,g,k):
+            return math.prod(A[3*i+j][3*g[i]+k[j]] for i in range(3) for j in range(3))
+        A,B=[gram([((i+1)%5-2,(i*i+c*i)%7-2,1,c-2) for i in range(9)]) for c in (1,3)]
+        P,Q=permanent(A),permanent(B)
+        for f,h,d in [(char,char,4),(char,sg,2),(sg,sg,1)]:
+            total=0
+            for g in G:
+                left=sum(mono(A,g,k)*f(k) for k in G)
+                right=sum(mono(B,g,k)*h(k) for k in G)
+                joint=sum(mono(A,g,k)*mono(B,g,k2)*f(k)*h(k2)*char(g)
+                          for k in G for k2 in G)
+                need(joint==left*right*char(g),'nontrivial kernel factorization')
+                total+=joint
+            need(0<=total<=2*d*P*Q,'grid trace')
+        # A quotient with no homomorphic section: C4 -> C2, times S3.
+        def add4(i,j):return (i+j)%4
+        need(all(add4(i,i)!=0 for i in (1,3)),'nonsplit square')
+        for a,b in it.product(range(4),repeat=2):
+            need(add4(a,b)%2==(a+b)%2,'quotient')
+        # C4 x S3 on 4 x 3 letters, matching parity and the S3 factor.
+        # Character i^(x+y) times the standard character on S3. Both axes
+        # act nontrivially. The parity-one lift always has order divisible by 4.
+        def mon(D,x,g):
+            return math.prod(D[3*i+j][3*((i+x)%4)+g[j]]
+                             for i in range(4) for j in range(3))
+        def weight(D,x,g):
+            prod=1
+            for r in range(2):
+                for j in range(3):
+                    C=[[abs(D[3*i+j][3*h+g[j]]) for h in range((r+x)%2,4,2)]
+                       for i in range(r,4,2)]
+                    prod*=permanent(C)
+            return prod
+        M,L=[gram([((i+3*c)%7-2,(i*i+2*c)%11-4,c+i%3,2) for i in range(12)])
+             for c in (1,2)]
+        p,r=permanent(M),permanent(L)
+        v=w=cost=trace=0
+        active=0
+        for g,x in it.product(G,range(2)):
+            a,b=weight(M,x,g),weight(L,x,g)
+            c=(mon(M,x,g)-mon(M,x+2,g))*(mon(L,x,g)-mon(L,x+2,g))
+            u=sum((-1)**((h+j)//2)*mon(M,h,g)*mon(L,j,g)
+                  for h in range(x,4,2) for j in range(x,4,2))
+            need(u==(-1)**x*c and abs(u)<=a*b,'nonsplit operator')
+            active+=int(u!=0 and x==1)
+            trace+=char(g)*u
+            cost+=abs(u)
+            v+=a*a
+            w+=b*b
+        need(active>0 and 0<=trace<=2*cost and cost**2<=v*w and
+             v<=p*p and w<=r*r,'nonsplit price')
+        return {'split':18,'nonsplit':12,'odd_nonzero':active}
+
+    def polygon_traces(n):
+        """Projected subset norms at the two extreme values of cos(m theta)."""
+        from fractions import Fraction
+        from math import comb, factorial
+        m=n//2
+        d=2*m
+        def add(q,key,value):
+            q[key]=q.get(key,0)+value
+            if q[key]==0:
+                del q[key]
+        factor=[]
+        for k in range(m+1):
+            dim=comb(n,k)-(comb(n,k-1) if k else 0)
+            need(factorial(n)%dim==0,'subset dimension')
+            factor.append(factorial(n)//dim)
+        result=[{},{}]
+        for j in range(d+1):
+            # Subsets involving the optional pole have zero coefficient.
+            nums=[(sum(x<m for x in u),sum(x%m for x in u),sum(1<<x for x in u))
+                  for u in it.combinations(range(d),j)]
+            total={}
+            for a,h,i in nums:
+                for b,g,l in nums:
+                    add(total,(a,b,(i&l).bit_count(),(h-g)%m),1)
+            weights=[]
+            for k in range(min(j,n-j)+1):
+                E=[]
+                for l in range(j+1):
+                    x=comb(l,k)-sum(comb(j-u,k-u)*comb(n-u-k,j-k)*weights[u][l]
+                                    for u in range(k))
+                    E.append(Fraction(x,comb(n-2*k,j-k)))
+                weights.append(E)
+                R={}
+                for (a,b,l,u),v in total.items():
+                    add(R,(a,b,u),factor[k]*v*E[l])
+                for a in range(m+1):
+                    for b in range(m+1):
+                        coeff=[R.get((a,b,u),0) for u in range(m)]
+                        need(coeff[1]==coeff[-1],'imaginary residue')
+                        re=coeff[0]-coeff[m//2]
+                        need((a-b)%m==0 or re==0,'phase support')
+                        need(re==int(re),'nonintegral trace')
+                        if not re:
+                            continue
+                        for t in range(2):
+                            p=result[t].setdefault((k,j%m),{})
+                            add(p,(a+b,2*j-a-b),int(re)*(-1 if a!=b and t else 1))
+        return result
+
+    def bern_check(poly,d):
+        # integer-scaled tensor Bernstein coefficients after compactification
+        need(all(0<=i<=d and 0<=j<=d for i,j in poly),'polynomial degrees')
+        mat=[[poly.get((i,j),0)*math.factorial(i)*math.factorial(j)*
+              math.factorial(d-i)*math.factorial(d-j) for j in range(d+1)]
+             for i in range(d+1)]
+        todo=[(mat,0)]
+        leaves=0
+        while todo:
+            mat,depth=todo.pop()
+            if all(min(row)>=0 for row in mat):
+                leaves+=1
+                continue
+            need(depth<24,'unresolved Bernstein box')
+            left=[];right=[]
+            for row in mat:
+                a=[];b=[]
+                for k in range(d+1):
+                    a.append(row[0]<<(d-k))
+                    b.append(row[-1]<<(d-k))
+                    row=[s+t for s,t in zip(row,row[1:])]
+                left.append(a)
+                right.append(b[::-1])
+            todo.append((list(zip(*left)),depth+1))
+            todo.append((list(zip(*right)),depth+1))
+        return leaves
+
+    def family():
+        out={}
+        for n in (7,8):
+            d=n//2*2
+            leaves=0;tests=0
+            for polynomials in polygon_traces(n):
+                P=polynomials[0,0]
+                for k in range(n//2+1):
+                    for j in range(n//2):
+                        vals=[polynomials.get((k,j),{})]
+                        if n==8 and (k,j)==(2,2):
+                            D={(4,0):10752,(0,4):10752,(2,2):32256}
+                            F={(i+4,h+4):v for (i,h),v in D.items()}
+                            need((D|F)==vals[0],'middle traces')
+                            D[4,4]=F[4,4]=10752
+                            vals=[D,F]
+                        for v in vals:
+                            p={key:2*P.get(key,0)-v.get(key,0) for key in P.keys()|v.keys()}
+                            leaves+=bern_check(p,d);tests+=1
+            need(tests==(24 if n==7 else 42),'missing polygon test')
+            out[n]=(tests,leaves)
+        return out
+
+    def negative():
+        rejected=[]
+        def refuse(name,check,*args):
+            try:
+                check(*args)
+            except Rejection:
+                rejected.append(name)
+            else:
+                raise Rejection('accepted mutation '+name)
+        def compare_lattice(ans,actual):
+            need(sorted(ans)==actual,'spurious normal subgroup')
+        def check_mon(V,i,j,bound):
+            need(permanent(V)*bound>=2*V[i][i]*minors(V)[i][j],'cofactor certificate')
+        def check_q(g,h,hom):
+            need(hom[compose(g,h)]==compose(hom[g],hom[h]),'not a homomorphism')
+        def cover_log(x,a,b):
+            need(a<=loglo(x)<=loghi(x)<=b,'false logarithm')
+        def check_gain(X,Y,claimed):
+            cross=[[abs(dot(x,y)) for y in Y] for x in X]
+            actual=permanent(gram(X+Y))
+            need(actual>=permanent(gram(X))*permanent(gram(Y))
+                 +claimed*permanent(cross)**2,'excess pair constant')
+        # Each identity matrix plus one isolated transposition block has a
+        # sharp half-cofactor. The proposed factors are strictly smaller.
+        from fractions import Fraction
+        for k in range(1,13):
+            V=[[k,k,0],[k,k,0],[0,0,k+1]]
+            refuse('minor'+str(k),check_mon,V,0,1,Fraction(k,k+1))
+            x=(k+4)*S
+            refuse('log'+str(k),cover_log,x,0,loglo(x)-k)
+            # The proposed cover loses one of twelve distinct positive intervals.
+            cut=k*S//16
+            refuse('cover'+str(k),check_cover,2,10000,
+                   [(S//10000,cut,2),(cut+1,S,4)])
+            # Orthogonal pairs at pi/4 give equality in the exchange bound.
+            X=[(1,k),(-k,1)]
+            Y=[(1-k,1+k),(1+k,k-1)]
+            refuse('pair'+str(k),check_gain,X,Y,Fraction(2*k+1,k))
+        G=list(it.permutations(range(3)))
+        for x,y in it.combinations(G,2):
+            p={g:g for g in G}
+            p[x],p[y]=p[y],p[x]
+            bad=next(((g,h) for g in G for h in G if
+                      p[compose(g,h)]!=compose(p[g],p[h])),None)
+            if bad is not None:
+                refuse('quotient'+str(x)+str(y),check_q,bad[0],bad[1],p)
+        actual=normal_orders(affine_gens(),1344)[1]
+        for k in (2,3,4,5,6,7,12,14,16,21,24,28):
+            refuse('affine'+str(k),compare_lattice,[1,8,k,1344],actual)
+        need(len(set(rejected))==len(rejected)>=50,'negative count')
+        return rejected
+
+    log_tests()
+    report = {}
+    neg = negative()
+    report['groups'] = group_checks()
+    report['spectral'] = plane()
+    report['polygon_families'] = family()
+    report['cosets'] = fiber_checks()
+    report['deletions'] = deletions(30)
+    report['instances'] = packet_checks(4)
+    data = {}
+    for deg in range(2, 50):
+        data[deg] = verify_degree(deg, False)
+    report['intervals'] = sum(map(len, data.values()))
+    report['iterations'] = sum(k for boxes in data.values() for _, _, k in boxes)
+    report['two'] = len(data[2])
+    report['cover_sha256'] = hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return report, neg
+
+
 def main():
     audit = ast_audit()
     cat, details = catalogue()
@@ -5405,9 +7579,18 @@ def main():
     mutations(cat, orders, p, t, o, f, curves, s, c)
     two_orbit = run_two_orbit_suite()
     korbit, korbit_neg = run_korbit_suite()
+    w2_chollet, w2_f1_neg = run_wave2_f1()
+    w2_solvable, w2_f2_neg = run_wave2_f2()
+    w2_recip, w2_f3_neg = run_wave2_f3()
     need(len(set(rejected)) == len(rejected) == 100, "two_orbit control count")
     check(len(controls) == 70, "reduction control count")
     check(len(korbit_neg) == 87, "korbit control count")
+    f1_names = sorted(label for grp in w2_f1_neg["instances"].values() for label in grp)
+    f2_names = sorted(w2_f2_neg)
+    f3_names = sorted(w2_f3_neg)
+    check(len(f1_names) == 76, ("f1 control count", len(f1_names)))
+    check(len(f2_names) == 91, ("f2 control count", len(f2_names)))
+    check(len(f3_names) == 75, ("f3 control count", len(f3_names)))
     all_controls = dict(controls)
     for k in sorted(rejected):
         check(k not in all_controls, ("duplicate merged negative", k))
@@ -5415,7 +7598,12 @@ def main():
     for k in sorted(korbit_neg):
         check(k not in all_controls, ("duplicate korbit negative", k))
         all_controls[k] = "rejected"
-    check(len(all_controls) == 257, "merged control count")
+    for prefix, names in (("chollet_", f1_names), ("solvable_", f2_names), ("recip_", f3_names)):
+        for k in names:
+            key = k if k not in all_controls else (prefix + str(k))
+            check(key not in all_controls, ("duplicate wave2 negative", key))
+            all_controls[key] = "rejected"
+    check(len(all_controls) == 499, ("merged control count", len(all_controls)))
     out = dict(
         ast=audit,
         catalogue=cat,
@@ -5434,6 +7622,9 @@ def main():
         diagonal=chollet(),
         two_orbit=two_orbit,
         korbit=korbit,
+        wave2_chollet=w2_chollet,
+        wave2_solvable=w2_solvable,
+        wave2_reciprocal=w2_recip,
         negative_controls=all_controls,
         negatives=len(all_controls),
         result="all_finite_checks_passed",

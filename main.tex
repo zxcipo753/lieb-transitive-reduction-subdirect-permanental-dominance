@@ -15,8 +15,11 @@
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{2}
 \allowdisplaybreaks[2]
-\widowpenalty=7000
-\clubpenalty=7000
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=1500
+\usepackage{needspace}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -51,7 +54,9 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that Lieb's permanental dominance conjecture for all finite permutation groups is equivalent to its restriction to transitive groups in all degrees. A failed character inequality on several orbits yields a failed square inequality on two copies of a smaller collection of orbits. Iteration and a common translation of tensor powers turn this failure into a transitive one. Under specified companion estimates and permutation-group classification results, only four families of tests remain, with local degrees two through five and unbounded numbers of blocks. We also sharpen the square form of Chollet's inequality by a factor involving the diagonal product, establish absolute dominance for all multi-orbit diagonals with at least two faithful projections, prove a balanced binary tree operator reduction yielding vector dominance for all multi-orbit subdirect products with solvable coordinate axes (and trace dominance for all mixed-degree subdirect products of natural symmetric and alternating groups), classify the abelian quotients for which subgroup traces imply fiber-product traces on arbitrary positive-type data, and prove such a transfer for the symmetric group of degree three. An explicit rank-two Gram matrix violates vector-state dominance on the alternating group of degree nine.
+Lieb's permanental dominance conjecture for arbitrary finite permutation groups is equivalent to its restriction to transitive groups in all degrees. We convert a failed trace bound to a failed character square on two copies, then amplify before inducing to a transitive action. We also prove
+\(\per(A\circ\bar A)^{50}\le(\per A)^{97}(\prod_i A_{ii})^3\)
+and a squared reciprocal packet inequality in every local degree. For arbitrary positive-type functions we classify abelian quotients admitting transfer from subgroup traces. For Gram monomials, under the solvable, primitive, non-giant top, capacity and packet comparisons specified in Section~\ref{sec:solinputs}, all solvable couplings reduce to local actions on individual parts. A balanced tree gives vector dominance for solvable axes under the solvable, primitive, non-giant top and packet inputs of Theorem~\ref{ko:solvable}. Mixed-degree subdirect products of symmetric and alternating groups satisfy trace dominance under the natural giant trace bounds. Under the full classification and comparison hypotheses of Section~\ref{sec:inputs} and the small-block theorems, the remaining tests have local degrees two, three and four, with unbounded packet counts. The solvable coupling reduction then leaves only permanent packets and single-copy character tests. An explicit rank-two example violates vector dominance on \(A_9\), whereas two continuous polygon families satisfy the full operator bound on \(A_7\) and \(A_8\).
 \end{abstract}
 \input{sec_01_intro}
 \input{sec_02_transitive_reduction}
@@ -60,6 +65,11 @@ We prove that Lieb's permanental dominance conjecture for all finite permutation
 \input{sec_05_pot_boundary_A9}
 \input{sec_korbit}
 \input{sec_06_grand_unification_wall}
+
+\clearpage
+\appendix
+\input{app_reciprocal}
+\input{app_packet_gain}
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

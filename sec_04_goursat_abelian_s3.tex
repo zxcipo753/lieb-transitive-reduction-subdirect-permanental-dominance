@@ -1,5 +1,5 @@
 \section{What subgroup trace tests imply on a fiber product}\label{sec:goursat}
-A graph has no kernel sum. In a general fiber product, the sums over the two kernels precede the pairing on the quotient. We first determine the consequences of positivity and subgroup tests alone. We then recover an additional reduction from the geometry of the permutation action.
+A graph has no kernel sum. In a general fiber product, the sums over the two kernels precede the pairing on the quotient. We first determine the consequences of positivity and subgroup tests alone. The second half of this section asks why these tests can give such different answers for Gram monomials. For example, an abstract obstruction over \(C_3^2\) survives all subgroup tests. In a permutation action the quotient can move whole cells, and the cost of a coset is then constrained by the geometry of the roots. We develop this constraint in \sref{sec:recip} and \sref{sec:hidden}. For solvable coupling we must also treat quotients acting trivially on every kernel orbit. Theorem~\ref{thm:solcouple} handles this case by passing to the actions within the individual parts.
 
 \subsection{Quotient Fourier transforms and the extension question}
 For \(X,Y\succeq0\), the Schur product is positive by tensoring Gram vectors pointwise. Apply this to \(X\) and \(\|Y\|I-Y\), and interchange the two roles, to obtain
@@ -37,7 +37,7 @@ Let \(H=S_3\times_{C_2} S_3\) with the sign maps. Write \(r=(123)\) and \(\omega
 \[
  C=\begin{pmatrix}4&1&-i\\1&4&1\\i&1&4\end{pmatrix}.
 \]
-This matrix is positive definite by strict diagonal dominance. Its monomials are \(64\), three copies of \(4\), and \(i,-i\). Thus \(P(C)=76\), and the two normalized sums are \(4099,4093\), with average \(4096\). Indeed on the rotations the two nontrivial Fourier values are \(64\pm\sqrt3\), giving the mean of their squares and their product respectively. The coset sums of the trivial character are \(64,12\), with squared sum \(4240>Z(C)=4146\). This illustrates both the loss from averaging and the distinction between \eqref{eq:energy} and \eqref{eq:bessel}.
+This matrix is positive definite by strict diagonal dominance. Its monomials are \(64\), three copies of \(4\), and \(i,-i\). Thus \(P(C)=76\), and the normalized sums on \((C,\bar C)\) are \(a-b\mapsto4099\) and \(a+b\mapsto4093\), with average \(4096\). Indeed on the rotations the two nontrivial Fourier values are \(64\pm\sqrt3\), giving the mean of their squares and their product respectively. The coset sums of the trivial character are \(64,12\), with squared sum \(4240>Z(C)=4146\). This illustrates both the loss from averaging and the distinction between \eqref{eq:energy} and \eqref{eq:bessel}.
 \end{example}
 
 \begin{lemma}[Projection with a vector bound]\label{lem:projection}
@@ -98,6 +98,7 @@ For each isotropic \(L\) containing \(R\), deleting terms outside \(L\) from \(T
 When condition (iii) holds, the odd part of every subgroup is cyclic and contributes no commutators. Pairings of elements of coprime orders are trivial. The 2-primary subgroup has at most five generators because its subgroup killed by two has dimension at most five. Its double is cyclic because it lies in the double of the ambient 2-primary part, which is cyclic. Thus at most one cyclic factor has order exceeding two. Every commutator has order at most two, since distinct cyclic generators include one of order two. Consequently \(E/R\) is elementary binary of rank at most five. Its nondegenerate alternating form makes that rank even. Indeed choose a pair pairing to \(-1\), split off its plane by subtracting the two pairing coordinates, and continue on the orthogonal complement. The possibilities are \(0,2,4\).
 
 \subsection{Third moments on the fifteen isotropic planes}\label{sec:planes}
+The nondegenerate corners are the usual symplectic projective representations \cite{Zmud1972}. In the binary case a maximal isotropic subgroup gives a commuting Pauli algebra. Testing each joint eigenline is the positive-operator stabilizer alignment test of \cite[Definition 13 and Lemmas 14--15]{Rubboli2024}. In rank four Yu's two-qubit alignment theorem \cite[Lemma 2 and Theorem 3]{Yu2026Stabilizer} gives the required bound directly. The maximum stabilizer expectation dominates \(\sqrt{\tr(T^2)}/2\). We include the moment argument to fix the trace normalization.
 We show in each such corner, with normalized trace denoted again by \(\tau\), that \(\tau(T^2)\le1\). Rank zero is scalar. In positive rank make the nonidentity basis symbols Hermitian involutions by adjusting phases. Write \(T=xI+\sum_{v\ne0}a_v U_v\) with real coefficients. Restriction to a line gives \(0\le x\pm a_v\le1\). In rank two the bound follows from \(x^2+3\min(x,1-x)^2\le1\) by convexity on the two half intervals.
 
 \subhead{The rank-four step}In rank four we need the joint restrictions to isotropic planes. If \(x=1\) the line inequalities suffice. Otherwise write
@@ -142,11 +143,11 @@ Pair this function with its complex conjugate on a second copy. On the fiber the
 
 We now construct the three required matrices. In the clock and shift examples, \(X e_j=e_{j+1}\), \(Z e_j=\omega^j e_j\) with cyclic indices and a primitive root \(\omega\). The matrices \(X^aZ^b\) are orthonormal since a nonzero shift has trace zero and a nonconstant clock sums to zero. The commutator is the standard nondegenerate alternating pairing. Rephasing preserves these facts. In such a basis deletion to \(J\) is also the average of conjugations by the symbols in \(J^\perp\), since each symbol transforms by its commutator character and \((J^\perp)^\perp=J\) by character extension and nondegeneracy.
 
-\subhead{\(C_p^2\), \(p\) odd prime}Take \(U_{a,b}=\omega^{ab/2}X^a Z^b\) with division in the field. Then \(\sum_{a,b}U_{a,b}=pF\), \(F e_j=e_{-j}\), since summation in \(b\) requires \(j+a/2=0\). Put \(T=I-F\). Its second moment is \(2(1-1/p)>1\). On each line deletion gives \(I-p^{-1}\sum_{\text{line}}U_{a,b}\), the complement of a projection, since these phased matrices multiply genuinely along a line. All proper isotropic subgroups lie on lines.
+\subhead{\(C_p^2\), \(p\) odd prime}Take \(U_{a,b}=\omega^{ab/2}X^a Z^b\) with division in the field. Then \(\sum_{a,b}U_{a,b}=pF\), \(F e_j=e_{-j}\), since summation in \(b\) requires \(j+a/2=0\). This is the finite phase-space parity operator \cite{Gross2006}. Put \(T=I-F\). For \(p=3\), \(T=2ss^*\) for the qutrit Strange state \(s=(e_1-e_2)/\sqrt2\) of \cite{Veitch2014}. Its second moment is \(2(1-1/p)>1\). On each line deletion gives \(I-p^{-1}\sum_{\text{line}}U_{a,b}\), the complement of a projection, since these phased matrices multiply genuinely along a line. All proper isotropic subgroups lie on lines.
 \subhead{\(C_4^2\)}Use the unphased \(X^a Z^b\) and \(\omega=i\). In the basis \(u_{p,t}=(e_p+(-1)^t e_{p+2})/\sqrt2\), \(p,t=0,1\), take \(v\) with coordinates \((1,\eta,\eta,1)\) in lexicographic order, \(\eta=e^{\pi i/4}\). Put \(T=4vv^*/7\). Its second moment is \(64/49\). The even subgroup \(2W\) is diagonal in this basis, with distinct joint characters, so deletion to it has diagonal \(4/7\). A primitive \((a,b)\) generates its own orthogonal complement, since it has order four and that complement has order four. Thus all other isotropic groups are contained in such a cyclic line. This generator sends \(u_{p,t}\) to \(u_{p',t'}\) times \(\eta^r\), where \(p'=p+a,\ t'=t+b\) modulo two and \(r=2bp+4t'\lfloor(p+a)/2\rfloor\). It exchanges two pairs. The square is a scalar times the nontrivial even symbol at \((2a,2b)\), so its two pair eigenvalues for the square are distinct, each occurring twice.
 
 Each pair gives two simple eigenlines with relative exponent \((r-r')/2\) modulo four, \(r'\) the reverse exponent. This exponent has parity \(ab\). The phase difference in \(v\) has parity \(a+b\), so the difference from the eigenline phase is odd in all three nonzero parity classes. The squared projection of \(v\) onto either line is \(1\pm1/\sqrt2\). Deletion to this cyclic subgroup is averaging conjugation by its generator, hence diagonal in those eigenlines, with maximum at most \(4(1+1/\sqrt2)/7<1\).
-\subhead{\(C_2^6\)}Use three tensor factors of the binary clock and shift, with Hermitian phases. Write \(Y=iXZ\). The seven matrices \(Z^{\otimes j}\otimes V\otimes I^{\otimes(2-j)}\) for \(j=0,1,2\), \(V=X,Y\), together with \(Z^{\otimes3}\), are involutions anticommuting in pairs by their first differing active slot. Their sum \(G\) has \(G^2=7I\). For \(T=(8I+3G)/11\), positivity follows from \(64>63\). Isotropic deletion keeps at most one of the seven, hence the norm is at most one. The second moment is \(127/121\).
+\subhead{\(C_2^6\)}Use three tensor factors of the binary clock and shift, with Hermitian phases. Write \(Y=iXZ\). The seven matrices \(Z^{\otimes j}\otimes V\otimes I^{\otimes(2-j)}\) for \(j=0,1,2\), \(V=X,Y\), together with \(Z^{\otimes3}\), are involutions anticommuting in pairs by their first differing active slot. Their sum \(G\) has \(G^2=7I\). The operator \(T=(8I+3G)/11\) is precisely the specialization \(s=3/8\) of the three-qubit stabilizer-polar family \((I+sG)/(1+s)\) of \cite{Omega2026}. The passage to every radical corner and then to a genuine fiber character is the additional step here. For this \(T\), positivity follows from \(64>63\). Isotropic deletion keeps at most one of the seven, hence the norm is at most one. The second moment is \(127/121\).
 
 Failure of condition (iii) gives one of these quotients by the primary cyclic decomposition. This proves \textup{(ii)}\(\Rightarrow\)\textup{(iii)}, completing the classification. In particular the two-dimensional binary estimate cannot be extrapolated to arbitrary elementary abelian groups just by using more subgroup characters. The actual Gram problem outside condition (iii) is a separate question.
 
@@ -200,7 +201,7 @@ Induct on \(r\), separating the first coordinate. Both projections contain the c
 \end{proof}
 
 \subhead{Two nonabelian obstructions}
-Even all subgroup trace tests on arbitrary positive-type data do not always suffice. On \(Q=D_{22}\) of order 22 set \(v(1)=10/13\), set the other rotations to zero, and set the values on \(r^js\) to \(b_j/13\) with
+Even all subgroup trace tests on arbitrary positive-type data do not always suffice. We use three times the quadratic character modulo eleven, extended by zero, as in the Paley construction \cite{Paley1933}. On \(Q=D_{22}\) of order 22 set \(v(1)=10/13\), set the other rotations to zero, and set the values on \(r^js\) to \(b_j/13\) with
 \[
              b=(0,3,-3,3,3,3,-3,-3,-3,3,-3).
 \]
@@ -216,7 +217,7 @@ Only the transform \(F\succeq0\) at \(\rho\) is nonzero, so \(v\) is positive ty
 These two constructions use arbitrary coefficients. Neither supplies permutation monomials violating PDC.
 
 \subsection{Removing the action on kernel orbits}\label{sec:metric}
-We return to Gram matrices. A coset moving an entire orbit must use cross entries in every one of its monomials. Reciprocal changes of metric exploit this constraint while leaving the relevant inner product unchanged.
+We return to Gram matrices. We use the reciprocal metrics and coset argument of \cite[Lemma 2.1]{WuPeng2026LogWreath} and \cite[Theorem 1 and Lemma 2]{WuPeng2026ImprimTrace}. A coset moving an entire orbit must use cross entries in every one of its monomials. Reciprocal changes of metric exploit this constraint while leaving the relevant inner product unchanged.
 
 \begin{proposition}\label{prop:metric}
 Assume \(B_i\) transitive. Let \(R_i\le Q\) be the kernel of the action on the set of \(N_i\)-orbits. Suppose both induced images are regular, allowing a single point. This is automatic for abelian \(Q\), since stabilizers in a transitive abelian group all coincide. Put \(R=R_1\cap R_2\). Then it suffices to prove PDC for
@@ -242,9 +243,11 @@ For each cell action \(\tau\) write \(v_\tau=\prod_i w_{i,\tau i}\), including t
 \begin{proof}
 Let \(v\) be the ordered tensor of conjugate roots, \(\pi\) the slot action, \(\sigma\) the testing representation, \(E\) the kernel average of \(\pi\otimes\sigma\). On a representative \(u\), the sum of the coefficients on \(uK\) for \(v\otimes e_j\) equals \(|K|\langle E(v\otimes e_j),(\pi\otimes\sigma)(u)E(v\otimes e_j)\rangle\). Allow an independent positive scaling on the destination slots of each cell on the left and its inverse pulled back to the source on the right. They commute with \(E\) because \(K\) fixes every cell, and cancel in the inner product. Apply Cauchy--Schwarz, taking the direct sum over \(e_j\) with equal weights for a trace, or a single unit vector in the vector case. The two squared norms times \(|K|\) are the kernel comparisons for the two scaled lists. Each may be made cell-orthogonal, since kernel monomials never use other entries. Their permanent bounds therefore multiply over cells. Optimizing independently gives the claim. The same calculation works with a subgroup of the cell permutation group, without choosing multiplicative representatives.
 
-When the image permutes singleton cells and the kernel is trivial, \(v_\tau=\prod_i w_{i,\tau i}\) is exactly the normalized monomial modulus. In fact \(W_{ij}\ge|\langle x_i,x_j\rangle|\) by Cauchy--Schwarz, while \(D=x_jx_j^*+\epsilon I\) gives the reverse bound in the limit.
+When every letter is a singleton cell, \(v_\tau=\prod_i w_{i,\tau i}\) is exactly the normalized monomial modulus. In fact \(W_{ij}\ge|\langle x_i,x_j\rangle|\) by Cauchy--Schwarz, while \(D=x_jx_j^*+\epsilon I\) gives the reverse bound in the limit.
 
-Let \(\rho_i\) be the one-slot marginal of a normalized symmetric cell tensor. Then
+If a residual cell is present, the product on the singleton cells accounts only for those letters. The remaining internal permutation can decrease the normalized modulus even for a trivial cell kernel.
+
+For cells \(i,j\) of size \(a\) let \(\rho_i,\rho_j\) be the one-slot marginals of their normalized symmetric tensors. The following bounds concern only these cells. The first includes \(i=j\), so \(1\le a\tr(\rho_i^2)\) for these cells. The second concerns distinct cells.
 \begin{equation}\label{eq:onebody}
           w_{ij}^2\le a\tr (\rho_i\rho_j),\qquad
           P_{ij}^{\rm union}/(P_iP_j)\ge1+a w_{ij}^2.
@@ -261,4 +264,523 @@ In the product expansion every nonempty subproduct of the selected squared weigh
 \begin{proof}[Proof of Proposition~\ref{prop:metric}]
 For \eqref{eq:orbitmetric} first remove the cell action on the first family, then on the second within the first kernel. The second image is a subgroup of a regular group and is still free. Transitivity gives constant orbit sizes on each side. If the cell size is one, faithfulness gives \(N_i=1\), so \(B_i\) itself is regular. The regular-action argument in \sref{sec:regular} and Lemma~\ref{lem:projection} give the conclusion directly if the kernel on the other side has PDC. Under \eqref{eq:orbitmetric} alone with \(N_i=1\) we have \(R_i=1\), so \eqref{eq:orbitmetric} is exactly that kernel.
 \end{proof}
-This proves the remaining assertion of Theorem~\ref{thm:fiber}.
+This proves the regular-image assertion of Theorem~\ref{thm:fiber}.
+
+\subsection{A square comparison for every packet size}\label{sec:recip}
+Two different actions of a quotient need not move the same number of cells. If each action is faithful, however, a sum over quotient elements selects distinct terms of a permanent on either side. Cauchy--Schwarz then asks for a square comparison on each side separately. This is why a square suffices even when the unsquared comparison is unavailable.
+
+\begin{theorem}[All-degree squared reciprocal packet inequality]\label{thm:reciprocal}
+Let \(A=X^*X\succeq0\) with \(X=[X_1,\ldots,X_b]\), each list having \(a\) roots. Set
+\[
+ W_{ij}=W(X_i,X_j)=\inf_{D\succ0}
+ \sqrt{\per(X_i^*DX_i)\per(X_j^*D^{-1}X_j)} .
+\]
+For every \(a\ge2\) and \(b\ge1\),
+\begin{equation}\label{eq:recip}
+                   \per(W^{\circ2})\le P(A)^2 .
+\end{equation}
+The last assertion holds also for \(a=1\).
+\end{theorem}
+
+For \(a=1\) use the singleton identity above and Theorem~\ref{thm:square}. For \(a\ge2\) Appendix~\ref{app:square} gives the proof independently of any packet comparison. Its key steps are the two-packet gain \eqref{rec:13}, a simultaneous estimate \eqref{rec:18} for neighbors of a two-dimensional center, and the joint deletion bound \eqref{rec:25}. No positivity of \(W\) is required. Appendix~\ref{app:gain} gives an independent proof of a bound with a diagonal gain for \(a\ge4\).
+
+For comparison, \cite[Theorem 3]{PengWu2026SmallBlock} gives \(\per(W^{\circ p})\le P(A)^p\) for \(p\ge p_a\), with
+\[
+ (p_2,p_3,p_4,p_5)=(49/20,2,9/5,7/4),\qquad p_6=\cdots=p_{19}=17/10 .
+\]
+At \(a=2\) its exponent is above two. For \(3\le a\le19\) it already implies the square estimate. Indeed put \(C=\prod_i P_i\), \(R=P(A)/C\) for positive diagonals. Each \(W_{ij}/\sqrt{P_iP_j}\) lies in \([0,1]\), so whenever \(p_a\le2\) the comparison gives \(\per(W^{\circ2})\le C^2R^{p_a}\). For \(a\ge20\) the same argument with exponent one uses \cite[Theorem 11.1]{PengWu2026Packets}. None of these comparisons enters the proof in Appendix~\ref{app:square}.
+
+\subsection{Faithful actions and different hidden subgroups}\label{sec:hidden}
+Here and below VD and AD abbreviate vector and absolute dominance. We use the trace-norm argument of \cite[Theorem 1]{WuPeng2026ImprimTrace}. Let \(H=B_1\times_Q B_2\) with kernels \(N_i\). Suppose \(B_i\) permutes cells of size \(a_i\), fixed setwise by \(N_i\), and write \(\sigma_i(q)\) for the induced permutation. Define
+\[
+ w_i(q)=\prod_C W(X_C,X_{\sigma_i(q)C}),\qquad
+ C_q=\sum_{\phi_1(g)=\phi_2(h)=q} f_{A_1}(g)f_{A_2}(h)\rho(g,h).
+\]
+Here \(w_i(q)\) is unnormalized. The index \(C\) runs through cells on side \(i\).
+
+\begin{theorem}[Two visible actions]\label{thm:faith}
+If both \(N_i\) have PDC then for every unitary \(\rho\) of dimension \(d\),
+\begin{equation}\label{eq:trcos}
+ |\tr C_q|/d\le\|C_q\|_1/d\le w_1(q)w_2(q).
+\end{equation}
+Here the trace norm is the sum of singular values. Under VD of both kernels, \(\|C_q\|\le w_1(q)w_2(q)\). If both cell actions of \(Q\) are faithful, the respective conclusions are PDC and VD for \(H\), for arbitrary identifications, sizes and cell counts.
+\end{theorem}
+\begin{proof}
+For a group \(L\) fixing cells, arbitrary lists \(Y,Z\) on its letters and any unitary \(\tau\), write
+\[
+ T(Y,Z)=\sum_{k\in L}\prod_s\langle y_s,z_{k s}\rangle\,\tau(k).
+\]
+The matrix of four blocks \(T(U,V)^{\mathsf T}\), \(U,V=Y,Z\), is a Gram matrix. In fact let \(U_g\) move slot \(s\) to \(gs\), let \(J_Y e=(\otimes_s y_s)\otimes e\), and let \(E\) average \(U_g\otimes\overline{\tau(g)}\) over \(L\). Then
+\[
+ T(Y,Z)^{\mathsf T}=|L| J_Y^*EJ_Z
+\]
+by substituting \(g=k^{-1}\). This is a transpose on the representation indices within each block. Hilbert--Schmidt Cauchy--Schwarz, or taking a unitary polar factor in the trace, gives
+\[
+ \|T(Y,Z)\|_1\le
+ \sqrt{\tr T(Y,Y)\tr T(Z,Z)} .
+\]
+The operator analogue uses the geometric mean of the two diagonal operator norms. Transposition preserves singular values.
+
+For a lift \(s_0\) permuting cells place
+\(y_s=D_C^{1/2}x_s,\ z_s=D_C^{-1/2}x_{s_0s}\) for \(s\in C\), in mutually orthogonal copies for different source cells. Then the mixed coefficient is \(f_A(s_0k)\). The two diagonal Grams are block diagonal. PDC of \(L\) bounds the normalized trace norm by the product of the cellwise geometric means. Infimize independently over the metrics. VD of \(L\) gives the operator version. This calculation works for every unitary representation of \(L\), including one that has no extension to any larger group.
+
+Choose one lift \(s=(s_1,s_2)\in H\). Exactly,
+\[
+ C_q=\rho(s)
+ \left(\sum_{k\in N_1} f_{A_1}(s_1k)\rho(k,1)\right)
+ \left(\sum_{l\in N_2} f_{A_2}(s_2l)\rho(1,l)\right).
+\]
+On each kernel isotypic summand the product after the unitary is \(T_1\otimes T_2\otimes I_m\) for the relevant two kernel types. Its singular values are products, with multiplicity \(m\). Normalized trace norms therefore average the products with weights \(m d_1 d_2/d\). This proves \eqref{eq:trcos}, including types permuted by \(s\). The same argument gives the operator bound under VD. The normalized Hilbert--Schmidt bound follows under VD as well. Under PDC alone a trace norm estimate yields only a dimension-dependent conversion to the other norms.
+
+For injections, summation of \eqref{eq:trcos} costs at most
+\[
+ \prod_{i=1}^2\left(\sum_q w_i(q)^2\right)^{1/2}
+ \le\prod_{i=1}^2\per (W_i^{\circ2})^{1/2}
+ \le P(A_1)P(A_2)\le P(A).
+\]
+Each injection simply selects distinct terms of a nonnegative permanent. Absolute dominance follows if both cell sizes belong to \(\{1,2\}\), by the size-two identity of \sref{rec:s5.1} and summing the moduli over all bijections on each cell. With a full symmetric base and a representation trivial there, the scalar sum on that side is exactly \(\prod_C\per (X_C^*X_{sC})\) by independent bijections. It is bounded in modulus by \(w_i(q)\) even without PDC of the base. Thus two such scalar sides work in every size.
+\end{proof}
+
+\subhead{The exact hypothesis on a joint kernel}
+For any cell system of \(H\) with cell image \(S\) and kernel \(D\), suppose
+\begin{equation}\label{eq:sumcell}
+ \sum_{\sigma\in S}\prod_C W(X_C,X_{\sigma C})\le P(A)
+\end{equation}
+for all inputs. This includes the two faithful systems together. PDC of \(H\) is then equivalent to
+\begin{equation}\label{eq:avgcell}
+ \frac1{|\mathcal O|}\sum_{\nu\in\mathcal O}
+ L(D,\nu,\bigoplus_C A_C)\le \prod_C P(A_C)
+\end{equation}
+for every orbit \(\mathcal O\) of \(H\) on \(\Irr(D)\) and all cell Grams. On a cell-orthogonal input only \(D\) contributes. Clifford restriction has constant multiplicity on a single orbit, and every orbit occurs in the regular representation. This proves necessity. Conversely the proof with \(T(Y,Z)\) requires only the two diagonal comparisons for \(\rho|_D\) on orthogonal cells. These follow from \eqref{eq:avgcell}, and summing the trace norms gives the claim by \eqref{eq:sumcell}. The analogous vector criterion is VD on \(D\), necessary by compression and sufficient by the operator form of the mixed estimate. In particular for \(D=N_1\times N_2\) the summand factors, but one must retain the joint orbit average.
+
+\subhead{Full split bases}
+Suppose \(B_i=L_i^{b_i}\rtimes T_i\), with the top permuting the factors and acting faithfully on the cells, and suppose that each \(T_i\) is identified with the common quotient \(Q\). The identifications can differ. For \(H=B_1\times_Q B_2\) one has
+\[
+              \Ddom(H)\quad\Longleftrightarrow\quad
+              \Ddom(L_1)\ \text{and}\ \Ddom(L_2).
+\]
+Indeed the reverse implication follows from Theorem~\ref{thm:faith}, using the direct products of local groups on the two bases. For necessity choose the constant type \(\psi^{\otimes b_i}\) on one base and the trivial type opposite. This gives a singleton orbit in \eqref{eq:avgcell}, since base conjugations are inner and the top only permutes the factors. Use the desired Gram on one of the cells on side \(i\) and identities on all other cells. This gives exactly the test for \(L_i,\psi\). The same equivalence holds for VD by compression and Theorem~\ref{thm:faith}.
+
+\begin{theorem}[Separate doubles]\label{thm:hidden}
+Let \(K_i\) be the full cell kernel, \(N_i\le K_i\), and \(R_i=\phi_i(K_i)\). For arbitrary \(Q\),
+\begin{equation}\label{eq:separate}
+ \Ddom(K_i\times_{R_i}K_i)\quad(i=1,2)
+ \quad\Longrightarrow\quad \Ddom(B_1\times_Q B_2).
+\end{equation}
+If \(R_1=R_2=R\), it suffices instead to test \(K_1\times_R K_2\).
+\end{theorem}
+\begin{proof}
+If the joint test is given in the equal case, apply the coset argument to the joint kernel and sum by the two faithful actions of \(Q/R\). If \(R_1\ne R_2\), the visible group \(Q/(R_1\cap R_2)\) repeats each term on side \(i\) with multiplicity \([R_i:R_1\cap R_2]\). For the separate hypotheses, regardless of whether the subgroups agree, use Lemma~\ref{lem:self} first. On each \(B_i\times_Q B_i\) the joint kernel is \(K_i\times_{R_i}K_i\), with visible group \(Q/R_i\) faithful on each copy. Apply the equal case, then \eqref{eq:cs}. In either argument \eqref{eq:avgcell} suffices for each required comparison.
+\end{proof}
+
+For a finer partition on one side, with \(K\) possibly not containing \(N\), let \(R=\phi(K)\) and \(\pi:B/K\to Q/R\). The doubled top is \((B/K)\times_{Q/R}(B/K)\), since lifts agreeing modulo \(R\) can be adjusted by \(K\). Cauchy--Schwarz on the images suffices if
+\begin{equation}\label{eq:coarse}
+ \sum_{t\in Q/R}\left(\sum_{\pi(\sigma)=t}\prod_C W(X_C,X_{\sigma C})\right)^2
+ \le P(A)^2 .
+\end{equation}
+An unsquared comparison on \(B/K\) implies this. The square alone controls only the diagonal terms. A one-cell partition yields no reduction.
+
+If each cell stabilizer acts primitively on its cell, the kernel tests in \eqref{eq:separate} follow under \textbf{G}, \textbf{N} and \textbf{S} from Proposition~\ref{prop:primitive} below. Indeed each double projects onto the full cell kernel \(K_i\) on either side. Since \(K_i\triangleleft B_i\), its cell image is normal in the corresponding primitive group. The same argument works for the joint test when \(R_1=R_2\). The primitive stabilizer condition holds for minimal nonsingleton blocks, though the axis need not fix these blocks setwise.
+
+\subsection{Nonabelian quotients of transitive projections}\label{sec:nonab}
+Assume \textbf{N} and \textbf{S} of \sref{sec:inputs} for the following classification and the affine comparison. After VD projections are handled by Lemma~\ref{lem:projection}, the candidate projections are natural giants (G), the three primitive exceptions (E), and nonsolvable imprimitive actions (I). These are possibilities, not assertions of failure. We enumerate the cases for nonabelian \(Q\).
+
+\subhead{G paired with G or E}
+Every nonabelian quotient of a natural giant in degree at least five is faithful, by simplicity of the alternating group and triviality of its centralizer. Among the exceptions the nontrivial proper normal subgroups are respectively
+\(\mathrm{PSL}_2(5)\) in \(\mathrm{PGL}_2(5)\),
+the eight translations in \(\mathrm{AGL}_3(2)\), and
+\(\mathrm{PSL}_2(8)\) in \(\mathrm{P}\Gamma\mathrm L_2(8)\).
+Indeed the projective socles are simple and self-centralizing, with prime outer indices. In the affine case a normal subgroup meeting the translations trivially centralizes them, and the linear quotient is simple and irreducible on the translations. Thus the only mixed primitive possibility with a giant is \(S_5\simeq\mathrm{PGL}_2(5)\) on five and six letters. All the resulting graphs have AD by \eqref{eq:graph}, including outer twists.
+
+For completeness the normal subgroup orders, including the endpoints, in degrees six, eight and nine are respectively
+\[
+ (1,60,120),\qquad (1,8,1344),\qquad (1,504,1512).
+\]
+The finite check generates the projective actions by translations, scaling and inversion, adding squaring over \(\mathbb F_2[t]/(t^3+t+1)\). For the affine group it uses a translation, a cyclic permutation of the bits and an elementary transvection. It verifies the group orders and generates the normal closure of each conjugacy class. These closures form a chain, so each normal subgroup equals the largest closure among its classes. To see the identification in degree six, the involutions of \(\mathrm{PSL}_2(5)\) lift to trace-zero matrices of determinant one with eigenvalues \(2,-2\). Choice of eigenbasis with determinant one gives a single projective class. The projective centralizer consists of the diagonal and antidiagonal elements modulo signs and is a four-group. Thus the 15 involutions each lie in a unique Sylow four-group, giving five such groups. The order-120 group permutes them transitively, already transitively on restriction to its index-two subgroup. The normal chain makes this action faithful.
+
+\subhead{E paired with E}
+Besides graphs, only the affine pair over \(\mathrm{GL}_3(2)\) remains. The untwisted double embeds into \(\mathrm{AGL}(4,2)\) by
+\[
+ (x,\epsilon)\longmapsto(gx+u+\epsilon(v-u),\epsilon).
+\]
+This ambient group is two-transitive and non-giant, with AD by \textbf{N}. On two identical Grams the double sum is the sum of squares of the absolute translation-coset sums, hence at most \(P(A)^2\) for a single input \(A\). Cauchy--Schwarz allows any twist.
+
+\subhead{I paired with G, E or I}
+A faithful map to \(Q\) on letters uses singleton cells. Every primitive side just listed has a self-comparison, including the affine linear quotient. Thus for I paired with G or E it suffices to check the imprimitive double. A faithful \(Q\)-action on its cells needs only PDC of the imprimitive axis, or VD of that axis for the operator conclusion by the same coset argument and the absolute affine square bound. When both sides are imprimitive and faithful on cells, Theorem~\ref{thm:faith} applies with no top hypothesis. Two-letter cells on both sides even give AD, as does a two-letter family opposite a faithful action on letters. Otherwise use \eqref{eq:separate} or \eqref{eq:coarse} on the respective systems. These conclusions leave actual kernel tests when the quotient is invisible.
+
+\begin{proposition}[A fixed quotient with transitive kernels]\label{prop:hard}
+Fix a finite nonabelian \(Q\). Universal PDC is equivalent to PDC on pairs over \(Q\) with both kernels transitive and both projections transitive, imprimitive and failing VD.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:transitive} it suffices to turn a transitive failure into one of this form.
+Now suppose a transitive \(B\) violates PDC on \(A,\psi\). It fails VD. Let \(V=\mathbb F_2^{Q}\) and let \(Q\) permute the basis regularly. The faithful affine group \(T=V\rtimes Q\) is transitive on \(V\), with transitive normal translations. On each side use \(W=B\wr T\) in its imprimitive action and match the quotient \(Q\). Both kernels contain the entire base and translations, so are transitive. Each \(W\) fails VD by the one-cell subgroup, padding with orthogonal unit roots. On the fiber extend the external tensor power of \(\psi\) on the two bases by permuting the representation factors according to the two top permutations. This is genuine because tensor permutation implements exactly the base conjugations. Use orthogonal direct sums of \(A\) on all \(2|V|\) cells. Every nonidentity top moves a whole cell and contributes zero. The normalized trace is \(L(B,\psi,A)^{2|V|}\), exceeding \(P(A)^{2|V|}\). This proves the reverse implication by contrapositive.
+\end{proof}
+
+\subsection{Solvable couplings of Gram monomials}\label{sec:solinputs}
+For abstract positive-type data the first obstruction already occurs on two ternary coordinates. In a permutation action one can change the cut. The orbits of a perfect normal subgroup are actual sets of letters, so we can compare cosets in different metrics and use zeros between sets to isolate the required trace. The last possible obstruction is a relation between translation totals on four-letter cells.
+
+A \textbf{local action} of \(B\le S_X\) here means the image of a subgroup \(U\le B\) on a \(U\)-invariant subset of \(X\). This includes \(B\) itself. Taking another such action stays in the family, by taking inverse images and then restricting the letter set. This convention specifies exactly which projection tests may be used. No inheritance of trace dominance by restriction is assumed.
+
+\begin{theorem}[Solvable coupling]\label{thm:solcouple}
+Assume the comparison results specified below. Let \(X_1,\ldots,X_k\) be disjoint, \(B_i\le S_{X_i}\), and let \(H\le\prod_i B_i\) project onto every \(B_i\). Write
+\[
+ N_i=\{u\in B_i:(1,\ldots,u,\ldots,1)\in H\}.
+\]
+If all \(B_i/N_i\) are solvable, trace dominance in the local actions of the individual \(B_i\) implies trace dominance of \(H\). There is no transitivity, equal-degree, or splitting hypothesis. In particular, in a degree induction, PDC in all smaller degrees suffices whenever at least two parts are nonempty. For two parts this covers every fiber product over a solvable group, with arbitrary identifications of the quotients.
+\end{theorem}
+
+In particular no least-degree counterexample can be such a subdirect product on two or more nonempty parts. The hypotheses allow \(C_3^2,C_4^2,C_2^6,D_{22},A_4,S_4\) and every finite solvable quotient. They concern local actions on individual parts. Testing just the original axes and projections is a different question.
+
+\subhead{Equivalent conditions} Write \(P_i^*=B_i^{(\infty)}\) for the final term of the derived series, a perfect subgroup. It lies in the kernel of every map to a solvable group and the quotient by it is solvable. The following conditions are equivalent.
+
+\begin{enumerate}
+\item Every axis quotient \(B_i/N_i\) is solvable.
+\item \(H\) contains \(\prod_i P_i^*\).
+\item Every two-coordinate projection has solvable Goursat quotient.
+\item In one ordering of the parts, every Goursat quotient obtained by adjoining the next coordinate to the projection on the preceding ones is solvable.
+\end{enumerate}
+
+The first two conditions are equivalent by the definition of the axes. They imply the pairwise condition by projection. Conversely fix \(i\) and, for each \(j\ne i\), put \(K_j=\ker(H\to B_j)\). The pairwise condition gives \(\pi_i(K_j)\supseteq P_i^*\). For normal subgroups \(U,V\) with this property, \([U,V]\le U\cap V\) and \(\pi_i([U,V])\supseteq[P_i^*,P_i^*]=P_i^*\). Inducting over \(j\) gives \(\pi_i(\bigcap_{j\ne i}K_j)=N_i\supseteq P_i^*\). This also shows why pairwise tests work even though the pairwise projections need not determine the group. The second condition implies the fourth in every order, by the axis of the new coordinate. Conversely, the fourth implies the third, since the new axis at a given step projects into the axis on that coordinate for each of its pairs with earlier coordinates. No transitivity of a partial projection enters. Thus even pairwise \textbf{abelian} quotients suffice without requiring the multiway quotient itself to be abelian.
+
+\subhead{Comparison results used for Theorem~\ref{thm:solcouple}}
+We use \textbf{S}, \textbf{N} and the non-giant primitive top comparison in \textbf{T} of \sref{sec:inputs}
+\cite{PengWu2026Solvable,WuPeng2026Primitive,WuPeng2026NonGiantTops}.
+The three possible primitive non-giant exceptions to AD are listed in \sref{sec:nonab}. In particular \(\mathrm{AGL}(4,2)\) has AD. The following scalar and packet comparisons are the parts of \textbf{P} we need.
+ Use Chollet's square inequality \(\sum_{g\in S_X}|f_A(g)|^2\le P(A)^2\) by Theorem~\ref{thm:square}. Use the fourth-power capacity inequality
+\begin{equation}\label{sol:1}
+ \inf_{d_r>0}\prod_r \sum_s |A_{rs}|^4 d_s/d_r\le P(A)^4
+\end{equation}
+from \cite[Section 24, inequality (A1)]{PengWu2026Packets} at exponent four. Its exponent \(99/25\) suffices by normalizing the diagonal and using \(P\ge1\).
+
+ For lists \(X,Y\) of the same size put
+\[
+ W(X,Y)=\inf_{D>0}\sqrt{P(X^*DX)P(Y^*D^{-1}Y)},\qquad
+ U_L(X,Y)=\sum_{l\in L}\prod_r |(X^*Y)_{r,l(r)}|.
+\]
+For a list of packets \(X_i\) write \(P_i=P(X_i^*X_i)\). The reciprocal comparison \(\sum_{\pi\in T}\prod_i W(X_i,X_{\pi i})\le P(A)\) holds for primitive non-giant \(T\) of degree \(b\ge5\), cell size \(a\ge2\) \cite[Main Theorem A]{WuPeng2026NonGiantTops}, and for all tops at \(a\ge20\) \cite[Theorem 11.1]{PengWu2026Packets}. The hybrid comparison has diagonal \(P_i\) and off-diagonal
+\begin{equation}\label{sol:2}
+ \min(W,U_L),\quad\text{also including}\quad
+ K_{c,d}(X,Y)=\sum_{\sigma\in S_d}\prod_{j=1}^d W(X_j,Y_{\sigma j})
+\end{equation}
+in the minimum when there are \(d\) specified subcells of size \(c\). Its full permanent is bounded by \(P(A)\) for a primitive non-giant local group \(L\) at \(5\le a\le19\), and for \(L=S_c\wr S_d\), \(c,d\ge2,\ 6\le cd\le19\). See \cite[Theorems 24.1 and 27.2 and the inventory of primitive bases and imprimitive cells]{PengWu2026Packets}. In particular the two triples use the separate \(16/9\) comparison. We do not invoke a four-letter hybrid theorem. At \(cd\ge20\) the same conclusion follows from the reciprocal comparison.
+
+The small-quotient results used below are Proposition~\ref{prop:abel} and the scalar \(S_3\) estimate in the proof of Proposition~\ref{prop:s3}. No giant trace theorem is needed for this implication.
+
+\subhead{Projection and bases}
+
+In Lemma~\ref{lem:projection}, write \(X,Y\) for the two sets, \(G\) for the group and \(V\) for its pointwise stabilizer of \(X\), viewed on \(Y\). With VD on the projection to \(X\), for trace transfer it even suffices to have PDC on \textbf{any} \(V\le K\le G\) in the given action on \(X\sqcup Y\). For a fixed test \(\rho\) of \(G\), apply this PDC to \(\rho|_K\) on \(I_X\oplus A[Y]\). The only nonzero monomials in the sum over \(K\) have their index in \(V\). Thus
+\[
+ \frac{1}{\dim\rho}\sum_{v\in V} f_{A[Y]}(v)\tr \rho(v)
+   = L(K,\rho|_K,I_X\oplus A[Y])\le P(A[Y]).
+\]
+This is exactly the identity value needed above. It does not assert individual trace inequalities on \(V\) for arbitrary irreducibles of \(V\).
+
+Two further useful consequences are AD on any twisted graph of an isomorphism, by Cauchy--Schwarz and Theorem~\ref{thm:square}, and AD for any transitive action on \(n\) letters with a pointwise base of size \(s\le n/4\). For the latter, normalize to unit roots and translate the base uniformly. Each letter has inclusion probability \(s/n\). H\"older with these probabilities applied to the base products of \(|A_{i,gi}|^4d_{gi}/d_i\) bounds \(\sum_g |f_A(g)|^{4s/n}\) by \(\big(\prod_i\sum_j |A_{ij}|^4d_j/d_i\big)^{s/n}\), since the images of a base determine the group element. Use \eqref{sol:1} and \(P\ge1\). The trivial action is immediate.
+
+\subsection{The visible action on cells}\label{sol:s3}
+
+The proof of Lemma~\ref{lem:metric} bounds a coset of a cell kernel \(D\) using independent metrics at all source cells. We need a refinement when the minimum in the packet comparison uses different terms at different cells.
+
+For the minimum \eqref{sol:2}, on source cells choosing \(U_L\) prescribe the entire local map. On cells choosing \(K_{c,d}\) prescribe only the subcell permutation. For fixed records the lifts form an empty set or a coset of the subgroup of \(D\) fixing the former letters pointwise and the latter subcells setwise. Remove the prescribed monomials and apply the mixed Gram computation in Theorem~\ref{thm:faith} on the remaining source slots, pulling the target list back by the lift. Sum the bounds over independent records to obtain the product of the chosen prices. This works simultaneously on several invariant sets. No assumption about compatible lifts or about a Cartesian product inside the kernel enters.
+
+In fact PDC for \(D\) alone suffices for all these choices. To see this, let \(D'\) denote the subgroup for fixed records. The projector argument for a coset of \(D'\) needs only the two sums on \(D'\) with the restricted test \(\rho|_{D'}\). In each diagonal Gram used there, place each omitted letter in its own orthogonal unit direction. Place source subcells required to be preserved in distinct orthogonal summands, orthogonal also to all other units. Use the corresponding transformed lists in these summands, on both occasions indexed by the source. Any element of \(D\) outside \(D'\) now has a zero monomial. The test of \(\rho|_D\) on this Gram gives exactly the required estimate on \(D'\), with permanent the product of the indicated packet permanents. The full list of trace inequalities for \(D'\) would also suffice. This refinement uses no inheritance assertion.
+
+For a small top on at most four cells of size \(a\ge5\), the reciprocal comparison follows directly. Normalize \(w_{ij}=W_{ij}/\sqrt{P_iP_j}\in[0,1]\), \(w_{ii}=1\) by reciprocal Cauchy--Schwarz. With \(\rho_i\) the one-slot density, trial \(D=(\rho_j+\epsilon I)^{1/a}\) and slotwise AM--GM give
+\(w_{ij}^2\le a\tr (\rho_i\rho_j)\), since \(\operatorname{rank}\rho_j\le a\). The two normalized squared costs are bounded by \(\tr (\rho_i(\rho_j+\epsilon I))\) and \(\tr (\rho_j(\rho_j+\epsilon I)^{-1})\). Now the expansion before \eqref{eq:cut} gives \(P_{ij}/(P_iP_j)\ge1+a w_{ij}^2\). Pad to four cells with orthogonal packets. For the three opposite pairs of edges write \(p_i\ge q_i\) for their two weights. The four triangle products form one parity class of choices and sum to at most
+\[
+ \tfrac12\{\prod(p_i+q_i)+\prod(p_i-q_i)\}
+ \le \tfrac13\sum_i (p_i^3+3p_iq_i^2).
+\]
+The four-cycles cost at most \(2\sum_i p_i^2q_i^2\). The mean of the three matching lower bounds \((1+5p_i^2)(1+5q_i^2)\) thus beats the permanent of \(w\) by at least
+\(\frac23\sum_i[p_i^2(1-p_i)+q_i^2(1-3p_i+8p_i^2)]\ge0\).
+This is the four-cell matching argument of \cite{WuPeng2026ImprimTrace}.
+
+\textbf{Visible solvable tops.} For a transitive projection \(B_i\to Q\) with kernel \(N_i\), the \(N_i\)-orbits are blocks. Their action is a faithful transitive action of \(Q/R_i\), where \(R_i\) is its kernel in \(Q\). For abelian \(Q\) the image is regular, since all point stabilizers coincide. For solvable \(Q\), PDC of the fiber above \(R_1\cap R_2\) \textbf{alone} implies PDC of the original fiber, for all cell sizes. In fact it suffices that the two visible images \(Q/R_i\) are solvable. There is the following general form.
+
+\begin{lemma}[Visible action lemma]\label{lem:visible} Assume solvable VD and the non-giant top bound of \sref{sec:solinputs}. Suppose \(G\) preserves a partition of its letters, and its permutation image on the cells is solvable. If the setwise cell kernel \(K\) has PDC then \(G\) has PDC. The cells can have different sizes and the action can be intransitive.
+
+\end{lemma}
+\begin{proof}
+First remove visible motions of the cells of size at least five. Use one nontrivial orbit of such cells at a time, treating its complement as fixed in the coset calculation, meaning one invariant packet, with unrestricted internal action. On a transitive family coarsen to a maximal proper block system of the image, using singleton blocks of cells if primitive. On the resulting packets the top is primitive solvable. With five or more packets it is non-giant, and with fewer packets the preceding matching argument applies. Pass to the kernel on those packets and continue on finer families inside them. Equivalently induct on the order of the image on large cells, since each step removes a nontrivial visible permutation, leaves the original partition invariant, and preserves its kernel \(K\).
+
+At the last step the current group \(G_0\) fixes each large cell setwise. Its projection to all small cells together is solvable, being an extension of a subgroup of a product of symmetric groups of degrees at most four by a solvable cell image. This projection has VD by \sref{sec:solinputs}. The pointwise kernel on the small letters is contained in \(K\le G_0\). Apply the identity-Gram argument of \sref{sec:solinputs} to \(K\). If there are no small cells then \(G_0=K\). \end{proof}
+
+For the fiber product, the cell image embeds in the product of the two visible images, and the setwise kernel is precisely the fiber above the intersection. For an arbitrary number of parts use all the \(N_i\)-orbits. Their image on each side factors through \(B_i/N_i\), so the same implication applies. Nothing here requires applying a vector bound to the price matrix \(W\).
+
+\subhead{Synchronized actions}
+If a common quotient acts faithfully on two families of cells, apply the same coset estimate on both, regarding any unused complement as one fixed cell. With the kernel comparison in hand, the cost of summing the top is bounded by
+\[
+ \prod_{i=1}^2\left(\sum_{\sigma}\prod_C W(X_C^{(i)},X_{\sigma C}^{(i)})^2\right)^{1/2}
+ \le P(A_1)P(A_2)
+\]
+on the two families by Theorem~\ref{thm:reciprocal}. A faithful whole-orbit action uses singleton cells. The complement contributes its permanent. This argument works for any joint kernel and any two identifications. Thus two synchronized orbits can be removed even when both have binary cells.
+
+\subsection{Normal types and central quotients}\label{sol:s4}
+
+For a group preserving two sets let \(B,C\) be the projections. The elements on either axis form normal subgroups by lifting conjugators. Pairing lifts identifies the two quotients, independently of the lifts by taking differences. Multiplying by the two axes gives all pairs over the same element. Write \(G=B\times_Q C\), \(N\) for the axis in \(B\).
+
+For any normal subgroup supported on the \(B\) side, restriction of an irreducible of \(G\) has isotypic spaces forming one orbit. Their sum over any orbit is invariant. Equivalence of the spaces under transport gives equal dimensions. Only elements stabilizing a space contribute to that diagonal trace. Thus if all proper stabilizers arising this way have PDC, an offending character restricts homogeneously to every such subgroup. Indeed the trace is the dimension-weighted mean of normalized traces on the individual stabilizers, acting on those spaces. The stabilizers are restrictions on the \(B\) side alone.
+
+Suppose the \(N\)-type \(\nu\) of such a character extends to \(B\). Factoring out the extension on its isotypic space leaves a genuine representation \(\sigma\) of \(C\), by Schur's lemma and \(G/N=C\). The tested sum is
+\begin{equation}\label{sol:5}
+ \sum_{q\in Q}u(q)v(q),\qquad
+ u(q)=\sum_{g\mapsto q} f_X(g)\tr \widetilde\nu(g)/\dim\nu ,
+\end{equation}
+with \(v\) defined on the other side using \(\sigma\). Both functions are of positive type by normal averaging as in \eqref{eq:peter}. For a subgroup \(J\le Q\), all trace tests on \(u|_J\) are tests on the corresponding preimage, by tensoring with inflated representations. The same holds for \(v\). Divide by the respective permanents in what follows.
+
+\textbf{Central calculation.} A positive-type function passing these tests with budget 1 has counting squared norm at most 1 if \(Q\) is abelian, if \(Q/Z\simeq S_3\) for a central subgroup \(Z\), or if \(Q/Z\simeq C_2^2\) for such a subgroup. In the abelian case each Fourier sum belongs to \([0,1]\) and one applies Plancherel. In the other cases fix a section \(s\) taking the identity to the identity and use
+\[
+ u_\lambda(q)=\sum_{z\in Z} u(s(q)z)\lambda(z),\quad q\in Q/Z,\quad \lambda\in\widehat Z.
+\]
+Its coefficients arise by projection onto the \(\bar\lambda\)-summand in a representation realizing \(u\), multiplied by \(|Z|\). They are projective coefficients with the central multiplication factors evaluated at \(\bar\lambda\). On a cyclic subgroup rescale a generator by a root of its scalar power to obtain ordinary coefficients. Explicitly, with \(s(q)s(r)=c(q,r)s(qr)\), choose phases \(d(q)\) so that \(d(q)\pi(s(q))\) on the selected summand is an ordinary representation there. Then \(d(q)d(r)=d(qr)\lambda(c(q,r))\). Thus \(s(q)z\mapsto d(q)\lambda(z)\theta(q)\) is a genuine character on the preimage for each linear character \(\theta\) of the cyclic group. It tests \(d(q)u_\lambda(q)\) exactly. The same calculation applies after a global rephasing. For \(C_2^2\) this gives \(0\le x=u_\lambda(1)\le1\) and \(|u_\lambda(q)|\le\min(x,1-x)\) elsewhere. The squared sum is at most \(x^2+3\min(x,1-x)^2\le1\). For \(S_3\) the phases can be chosen globally. Normalize lifts \(R,S\) of a rotation and reflection to have \(R^3=S^2=1\). If \(SRS^{-1}=\zeta R^{-1}\), then \(\zeta^3=1\), and replacing \(R\) by \(\zeta R\) removes the phase. Use the scalar \(S_3\) input. Averaging the squared sums over \(\lambda\) is exactly \(\sum_Q|u|^2\) by Plancherel on \(Z\). Cauchy--Schwarz now proves \eqref{sol:5} in these cases.
+
+We will also use the following extension observation. Write \(P_*=B^{(\infty)}\) for the terminal derived subgroup, the smallest normal subgroup with solvable quotient. It is perfect, commutes with taking images in the sense \(\phi(B^{(\infty)})=(\phi B)^{(\infty)}\), and, for solvable \(Q\), lies in \(N\). Suppose the homogeneous \(P_*\)-type extends to \(B\). Put \(L=B/P_*, M=N/P_*\). The type on \(N\) is the restriction of that extension tensored with a \(B\)-invariant irreducible of \(M\), again by the commutant on the multiplicity space. If \(M\) is central in \(L\) and \(M\cap L'=1\), the latter is a character extending to \(L/L'\) after identifying \(M\) with its image. Characters of finite abelian subgroups extend by adjoining one generator at a time, taking a root for its first power in the previous subgroup. Consequently the \(N\)-type extends. The same conclusion holds for abelian \(L\). If a normal abelian subgroup of \(M\) has no nontrivial \(L\)-invariant character and the restriction to its inverse image over \(P_*\) is homogeneous, we may first discard it on the multiplicity space. All these uses of homogeneity are on subgroups supported on one side only.
+
+\subsection{Four-letter packets with a common linear map}\label{sol:s5}
+
+Write \(V=\mathbb F_2^2\), \(L={\rm GL}(V)\simeq S_3\). On \(b\) copies of \(V\) allow the permutations
+\[
+ (i,x)\longmapsto(\pi i,hx+v_i),\qquad \pi\in S_b,\ h\in L,\ v_i\in V.
+\]
+The map to \((\sum_i v_i,h)\in V\rtimes L\) is a homomorphism. Put
+\[
+ F(h,t)=\sum_{\pi,\,(v_i):\,\sum v_i=t}|f_A(\pi,h,(v_i))|.
+\]
+
+\begin{lemma}[Four-letter affine sums]\label{lem:affine} Under the scalar capacity estimate \eqref{sol:1}, on every such Gram matrix
+\begin{equation}\label{sol:6}
+ \max_h\sum_t F(h,t)\le P(A),\qquad
+ Z:=\left(\sum_{h,t}F(h,t)^2\right)^{1/2}\le P(A).
+\end{equation}
+Here all sums are unnormalized. In particular there is no factor depending on the number of cells.
+
+\end{lemma}
+\begin{proof}
+For positive diagonal, scale the roots so \(T=|A|^{\circ4}\) is symmetric doubly stochastic. Indeed minimize \(\frac12\sum_{rs}T_{rs}e^{x_r+x_s}-\sum_r x_r\) using the original \(T\). Its diagonal terms make the objective coercive, and stationarity gives the scaling \(e^{x_r/4}\) of each root. All terms in \eqref{sol:6} have identical homogeneity. In these coordinates \(P(A)\ge1\) by \eqref{sol:1}, because Jensen on each row gives capacity 1. Also \(T\succeq0\) by Schur products. On the packets let
+\[
+ g_{ij}=\tfrac14\sum_{r\in i,\,s\in j}T_{rs},\qquad
+ \epsilon_i=1-g_{ii},\qquad D=\sum_i\epsilon_i.
+\]
+Then \(g\) is positive semidefinite and doubly stochastic.
+
+On an arrow \(i\to j\) write \(u_{ij,h}(v)=\prod_{x\in V}|A_{(i,x),(j,hx+v)}|\). For every \(h\), H\"older on \(v\) and then AM--GM give
+\(\|u_{ij,h}\|_1\le\prod_{r\in i}(\sum_{s\in j}T_{rs})^{1/4}\le g_{ij}\).
+Thus \(\sum_t F(h,t)\le\per g\le1\).
+Since the 24 affine bijections are exactly all four-letter bijections,
+\begin{equation}\label{sol:7}
+ z_{ij}:=\Big(\sum_{h,v}u_{ij,h}(v)^2\Big)^{1/2}
+ =\sqrt{\per (|A_{ij}|^{\circ2})}
+ \le c\,g_{ij},\qquad c=\sqrt{3/2}.
+\end{equation}
+For the last step the permanent of a nonnegative four-square matrix of Euclidean unit rows is at most \(24/4^2\). To see this choose a maximizer with largest norm of its row sum. Holding two rows free gives a symmetric nonnegative bilinear form of operator norm at most the global maximum, by taking moduli. Equality on the two maximizing rows \(x,y\) implies the associated matrix maps \(x\) to the maximum times \(y\) and conversely. Replacing both rows by their normalized sum preserves the maximum and strictly improves the secondary objective unless \(x=y\). Thus all rows coincide, and AM--GM gives the bound. Restore row norms, take the square root and use AM--GM again. On the diagonal we also have \(z_{ii}\le P_i\) by the square input.
+
+For any chosen row \(i\), convolve the \(u\)'s on \(V\) for fixed \(\pi,h\), putting the \(i\)-th factor in \(\ell^2\) and the others in \(\ell^1\). This inequality follows by the triangle inequality for translates. Sum squares over \(h\), then use the triangle inequality over \(\pi\). It follows that
+\begin{equation}\label{sol:8}
+ Z\le\sum_\pi z_{i,\pi i}\prod_{j\ne i}g_{j,\pi j}\le c\per g.
+\end{equation}
+
+We give the collision estimate for this last permanent. Draw a permutation with probabilities proportional to its monomials in \(g\) and reveal its values in uniformly random row order independent of the permutation. Log permanent equals entropy plus mean log monomial. By the entropy chain rule and the elementary inequality \(\sum p_j\log(g_j/p_j)\le\log\sum g_j\), the contribution of a row is at most the expected log of its remaining row mass. Given the entire permutation, its assigned column survives, and every other column is still available with probability \(1/2\). Jensen followed by the arithmetic mean over rows gives
+\begin{equation}\label{sol:9}
+ \log\per g\le b\log\left(\frac{1+b^{-1}\mathbb E\sum_i g_{i,\pi i}}2\right)
+ \le b\log(1-D/(2b))\le-D/2.
+\end{equation}
+The middle step follows from \(2g_{ij}\le g_{ii}+g_{jj}\) for a Gram matrix. Zero-weight permutations are omitted.
+
+If \(Z>1\), \eqref{sol:8} and \eqref{sol:9} imply \(D<\log(3/2)<1/2\). Return to \eqref{sol:8}, separating permutations fixing \(i\). The remaining principal permanent is at most the product of its row sums, at most \(e^{-\epsilon_i}\). The weight of permutations moving \(i\) in \(g\) is at most \(\epsilon_i^2\), by prescribing the outgoing and incoming arrows independently and bounding the remaining subpermanent by 1. Thus
+\[
+ Z\le z_{ii} e^{-\epsilon_i}+c\epsilon_i^2.
+\]
+For \(0\le d\le1/2\), \(1-e^{-d}\ge d-d^2/2\ge c d^2\). Hence \(z_{ii}\ge Z\) for \textbf{every} \(i\). Now \(P(A)\ge\prod_iP_i\ge Z^b\ge Z\), completing the proof. \end{proof}
+
+\begin{corollary}\label{cor:affine} Suppose on \(m\ge2\) disjoint families of this kind the linear maps are all determined by one common \(h\), each depending injectively on \(h\). Suppose also that for each \(h\) the totals obey
+\begin{equation}\label{sol:10}
+                         \sum_j l_j(t_j)=r(h)
+\end{equation}
+with each \(l_j\) an additive isomorphism onto the same four-element space. The joint projection has AD.
+
+\end{corollary}
+\begin{proof}
+Enlarge to all tuples with these constraints. For fixed \(h\) use Cauchy--Schwarz on two of the translation totals, the second determined bijectively by the first when all others are fixed. The other families cost their \(\ell^1\) bounds from \eqref{sol:6}. Apply Cauchy--Schwarz over \(h\) using the two joint \(\ell^2\) bounds, then \eqref{eq:cut}. No condition is needed on the offset function. In particular \eqref{sol:10} need not be an equality between two individual totals.
+\end{proof}
+
+\subsection{Minimality, primitive tops and their identifications}\label{sol:s6}
+
+Fix the original families of local actions. Among failing instances choose one with least total number of letters and then least group order. Allow a current part to be any local action of the corresponding original group, omitting empty parts. The class of couplings is closed under imposing subgroup conditions separately on the current parts, under projection onto invariant subsets within them, and under omitting parts. Indeed it is equivalent to containment of \(\prod_i B_i^{(\infty)}\) in the current subdirect product. The product of the terminal derived subgroups of the restricted projections is still contained, since each is contained in its old axis and satisfies the imposed conditions by itself. Images commute with terminal derivation. After projection or restriction always use the actual images. Thus every smaller group invoked by such operations has PDC. When removing a VD projection, impose pointwise fixation and delete its letters. For a block calculation impose the indicated conditions within each part. This argument does not allow imposing an arbitrary new relation between different parts.
+
+There is one preliminary simplification. The orbits of the terminal derived group of the current group are cells with a solvable visible image. They can be found part by part, since the terminal derived group is exactly the product of the terminal derived groups of the projections. Indeed its image in the product of their solvable quotients is trivial, and the product of the residuals is itself a perfect subgroup contained in the current group. Fixing all cells setwise is an admissible condition. Hence a nontrivial visible image would be eliminated by \sref{sol:s3} and minimality in order. The terminal derived group must already be transitive on each actual orbit.
+
+Take each actual orbit separately. In a transitive imprimitive orbit choose a coarsest proper system of nonsingleton cells, giving a primitive top \(T\) on \(b\) cells. The set stabilizer of a cell induces a transitive group \(L_0\) on it. Transports from a reference cell give the usual embedding in \(L_0\wr T\), since a local map, composed with the two transports, stabilizes the reference cell. A non-giant top of degree at least five is eliminated by \sref{sol:s3} and the packet inputs. At \(b\le4\), either the size is at least five and the four-cell estimate applies, or the whole orbit group is solvable. At cell size at least twenty use the reciprocal comparison. At size \(5\le a\le19\), if \(L_0\) is primitive non-giant use the hybrid comparison. If it is imprimitive, pick any proper nonsingleton block system inside the reference cell and transport it. This gives \eqref{sol:2} with \(cd=a\ge6\). All subcell conditions occur on just one original part and are covered by the orthogonal construction of \sref{sol:s3}. This disposes of \textbf{every nested chain} in this range without requiring that a kernel projection itself be primitive. At size four the imprimitive action is contained in \(D_8\) and will be treated separately. Here \(D_8\) has order eight.
+
+Consequently every remaining imprimitive orbit has \(T=A_b,S_b\), \(b\ge5\), and \(2\le a\le19\). At \(a\ge5\) the cell group contains \(A_a\). The orbit's base kernel \(D_0\) projects on a cell to a normal subgroup of \(L_0\), hence to \(1,A_a,S_a\). Indeed a normal subgroup meeting the simple alternating group trivially centralizes it, and its centralizer is trivial by the point stabilizers. If \(D_0=1\), one point from each cell is a base and \sref{sec:solinputs} applies. Otherwise \(D_0^{(\infty)}\) is subdirect in \(A_a^b\). A subdirect product of nonabelian simple groups is a product of diagonals, allowing isomorphisms. Induct on the coordinates. The last axis is full or trivial by simplicity. If trivial the last coordinate is a simple quotient of the preceding product, so comes from exactly one factor since the factor images commute and are normal. The resulting partition is intrinsic, by testing pair projections for being graphs. Thus the primitive top either leaves all factors independent, or gives one diagonal. In the latter case every base element is determined by its action on any cell, by normalization of the diagonal and the trivial centralizers. Fix \(a-2\) letters in one cell and one in each of \(b-2\) further cells. These force the top to be trivial. At most one nonidentity base element survives the first \(a-2\) letters. Choose one of the further points to kill it, possible by faithfulness on that cell. The size \(a+b-4\le ab/4\) gives AD. This proof includes outer twists in degree six. In the remaining case the full \(A_a^b\) is present.
+
+A transitive primitive orbit has VD except possibly the natural giants in degrees at least five and the three listed exceptions. Here and below a statement about what might remain uses only the stated input range. The exception data are
+\[
+\begin{array}{c|c|c}
+\text{action}&\text{terminal derived group}&\text{all solvable quotients}\\ \hline
+{\rm PGL}_2(5),6&{\rm PSL}_2(5)&1,C_2\\
+{\rm ASL}(3,2),8&{\rm ASL}(3,2)&1\\
+{\rm P\Gamma L}_2(8),9&{\rm PSL}_2(8)&1,C_3 .
+\end{array}
+\]
+The projective socles are simple, of indices two and three respectively. Their centralizers are trivial by double transitivity. The field automorphism has order three modulo the linear group, since a fractional linear map fixing \(0,1,\infty\) is the identity. For the affine group, its simple linear part acts irreducibly and nontrivially on translations, so its commutators with translations generate them. A normal subgroup disjoint from translations centralizes them and hence is trivial, since the centralizer of regular translations consists of translations. Thus every nontrivial affine quotient maps onto \({\rm GL}_3(2)\). The natural giants have only the trivial solvable quotient and, for \(S_b\), the sign quotient.
+
+For two parts this already deals with every primitive projection under the appropriate trace tests. A solvable projection or a nonexceptional primitive non-giant uses just the opposite axis bound. In the other primitive cases a solvable shared quotient has order one, two or three by the table and the giant calculation. The projection and axis tests on both sides suffice by the small quotient input. In particular none of the six named quotients can require a new argument on a pair with a primitive projection.
+
+For subsequent grouping use the following observation. Every nonsolvable quotient of a remaining imprimitive orbit group maps onto its \textbf{whole top}. Indeed a normal kernel mapping nontrivially to the top covers \(A_b\). If there is an independent \(A_a^b\), the kernel then contains it. Its intersection with that product is a product of factors invariant under the transitive top, and trivial intersection would force centralization, impossible for a nontrivial top permutation. After killing these factors the base is solvable. At \(a\le4\) it was already solvable. Thus a quotient with nontrivial kernel image on the top is solvable. For a primitive almost simple orbit the corresponding assertion follows from the trivial socle centralizer. For the affine exception use its simple linear quotient as top.
+
+For an epimorphism from a subdirect product onto an almost simple group, the map factors through one coordinate. The two kernels from splitting off one coordinate commute, and their images are normal. Nontrivial normal subgroups contain the simple socle and cannot commute. Iterate. In particular the only orbits that can supply the simple affine top of order 168 are other affine exceptions, and the only ones that can supply the semilinear top with socle of order 504 are copies of that same exception. Indeed neither order equals \(b!/2\) for \(b\ge5\), and after quotient by a giant's independent base its only nonabelian simple composition factor is \(A_b\). More explicitly, a surjection from one remaining orbit group onto an almost simple group must kill the solvable radical of its base image. If the independent simple base survived, its image would be a normal product of \(b\ge5\) simple factors, impossible in an almost simple group (a normal product intersects the socle and then centralizes it on all but one factor). Thus the surjection factors through the top. An isolated affine or semilinear exception has the input trace bound. With nonempty complement, a solvable coupling to the rest in either case is settled by the small quotient input. Impose the preimage of any subgroup of that quotient on the exceptional orbit and project onto either side. This condition lies within one original part, and either projection has smaller degree, giving all required tests. For a nonsolvable coupling the two linked semilinear orbits give a graph. Two affine orbits have linked linear images. On one such orbit the absolute sums over translations for each linear map have squared norm at most \(P(A)^2\). Indeed the doubled action with the same linear part on both copies embeds in \({\rm AGL}(4,2)\) by
+\((x,t)\mapsto(Mx+u+t(v-u),t)\).
+Use AD there on \(A\oplus\bar A\). Cauchy--Schwarz allows any twist of the linear isomorphism. Either linked projection therefore has AD and can be removed. A remaining whole-group orbit is \(A_b,S_b\) in the natural action or \(S_5\) on six letters.
+
+Group the remaining orbits by equality of the kernels of the maps from \(H\) to their tops. No class meets two original parts. Indeed the axis of each part contains its terminal derived group, mapping onto \(A_b\) on its own top and acting trivially elsewhere. If a class contains two orbits, impose triviality of their common top, an admissible condition in one original part. The kernel has smaller order. The synchronized comparison in \sref{sol:s3} now rules out this class. Hence every class is a single orbit. If there is just one class in total, the action is local on a single part and satisfies the assumed tests.
+
+For a class with projection \(B\) and complement with projection \(C\), the shared quotient \(Q\) is solvable. Otherwise the preceding quotient argument supplies a map onto the whole top of \(B\) from \(C\), through one of its orbits and hence through its top. Such a surjection between the remaining almost simple tops is an isomorphism by simplicity of the socle and triviality of its centralizer. The kernels from \(H\) would coincide.
+
+For this cut all intermediate preimage tests on both sides follow by minimality. For \(J\le Q\) first restrict the class projection to its preimage of \(J\). Projecting away the class gives the corresponding preimage in \(C\), and keeping just the class gives that in \(B\). Both operations stay in the permitted family and lower the degree. Here it matters that the entire class is in one part, even when its complement meets several parts. Homogeneity in \sref{sol:s4} is also available for this cut. In particular \(P_*=B^{(\infty)}\) acts on its own in \(H\). The remaining problem is to analyze the solvable quotient of this single class.
+
+\subsection{Translation modules, including inequivalent six-point actions}\label{sol:s7}
+
+We give details of the small module arguments to keep track of possible nonsplit lifts. Write \(T=A_b\) or \(S_b,\ A=A_b\triangleleft T,\ b\ge5\). Here \(A\) denotes a group only in the module calculations. For an abelian group \(R\) let \(M_R=R^b\), and let \(E_R\) be the subgroup with zero sum. The letters here are the cells, with the natural \(A\)-action or its transport through an automorphism.
+
+\textbf{Differences.} For an \(A\)-invariant subgroup \(U\le M_R\), let \(F\le R\) be generated by differences of two entries of words in \(U\). Then
+\begin{equation}\label{sol:11}
+                  [A,U]=E_F\le U,\qquad U\bmod F\ \text{is constant}.
+\end{equation}
+For a triple of labels take the difference between a word and its three-cycle translate. This gives a word in \([A,U]\) supported on the triple, with any specified original difference in one position. Take its difference with a three-cycle moving just that position and two unused labels. This isolates the difference and its negative. Double transitivity gives all such pairs, which generate \(E_F\). The reverse inclusion in \eqref{sol:11} follows by taking sums and reducing modulo \(F\). In particular \([A,E_F]=E_F\).
+
+\textbf{Lifts modulo constants.} For a finite abelian 2-group \(R\), a crossed homomorphism \(A\to M_R/\mathrm{const}\) is a coboundary. In the semidirect product a lift of each three-cycle modulo constants can be chosen with translation supported on its triple. Indeed cubing a lift gives a constant, forcing all outside entries equal since multiplication by three is invertible. Subtract this common entry. The supported lifts of \(g_i=(1\,2\,i)\) satisfy \(g_i^3=1\) and \((g_i g_j)^2=1\) for \(i\ne j\), because each relation has support in at most four letters yet has constant translation. These relations present \(A_b\). Here is an elementary check. In the group with these generators and relations let \(K\) be generated by the old generators and let \(x\) be the newest. Right cosets with subgroup written on the left are represented by
+\(1,x,x^{-1},x^{-1}y\) for old generators \(y\). To check the list, \(xy=y^{-1}x^{-1}\), \(x^{-1}y^2=yx\), and for \(z\ne y\) old,
+\[
+ x^{-1}y z=x^{-1}z^{-1}y^{-1}=z x y^{-1}=z y^{-1}x^{-1}y.
+\]
+Finally \(yx=x^{-1}y^{-1}\) gives \(x^{-1}yx=xy^{-1}=y^{-1}x^{-1}y\). Thus the list is closed under right multiplication up to \(K\). Starting at one generator of order three gives the upper bound \(b!/2\), attained by the indicated permutations (they generate all three-cycles by conjugation and products). The supported lifts therefore define an ordinary cocycle into \(M_R\). Its value on the stabilizer of letter 1 at that letter is a homomorphism \(A_{b-1}\to R\), zero for a 2-group since three-cycles generate. Choose transports \(g\) to each \(i\) and give \(i\) the value of this cocycle at \(g\) in entry \(i\). The stabilizer assertion makes that value well defined, and the cocycle law gives a coboundary. This proves the needed statement.
+
+\textbf{Binary modules together.} Consider a perfect group \(P\) in \((\bigoplus_j M_{R_j})\rtimes A\) mapping onto \(A\), with finite abelian 2-groups \(R_j\). Combine identical actions into one \(R_j\). Let \(U\) be its top kernel. Each projection \(U_j\) lies in \(E_{R_j}\) since total translation is a homomorphism on \(P\). Apply \eqref{sol:11}. Modulo \(F_j\) the translation of a lift, taken modulo constants, is a cocycle. By the lift calculation, changing origins makes every translation constant modulo \(F_j\). A homomorphism from \(P\) to these constants is zero by perfectness. Thus \(U_j=E_{F_j}\) and the projected lifts have translations in \(E_{F_j}\).
+
+For completeness different actions cause no additional relation. A transported natural \(A_b\)-action is equivalent to the natural one unless \(b=6\), in which case an inequivalent transport takes three-cycles to double three-cycles. Indeed an order-three element with \(k\) triples has centralizer order \(3^k k!(b-3k)!/2\). Equality with the single-triple value for \(k\ge2\) occurs just at \(b=6,k=2\), by checking the minimum \(b=3k\) of \((b-3)!/(b-3k)!\) and increasing \(k\). An automorphism preserving triples preserves their incidence. Two distinct cyclic subgroups on triples generate groups of orders \(9,60,12\) as their supports meet in zero, one, two points (conjugating the cycles gives the alternating groups in the last two cases). Maximal families pairwise meeting in two points consist of all triples through a pair or all triples in a four-set. This follows by starting with two intersecting triples and testing a third missing their common pair. The generated groups distinguish the two kinds, even at six. Hence pairs are recovered, with adjacency given by having a common triple. On pairs the maximal cliques of size \(b-1>3\) are the stars, recovering the points. The induced point bijection intertwines the two actions by conjugation on these families.
+
+In characteristic two \(E_{\mathbb F_2}\) has unique simple quotient its quotient by the constants it contains, by \eqref{sol:11}. The two possible six-point actions have inequivalent simple quotients. On the four-dimensional quotient a single triple has rank two for \(g-1\), and a double triple rank four, since the images on each triple have sum zero there and contain no global nonzero constant. For a finite abelian 2-group of coefficients, a simple quotient of \(E_F\) factors through reduction modulo \(2F\), since doubling is nilpotent and \(2E_F=E_{2F}\). Thus the two actions share no simple module quotient. A proper subdirect sum would give a common nonzero quotient and hence a common simple quotient, by the elementary pairing of lifts. Therefore \(U=\bigoplus_j E_{F_j}\), and after the origin changes \(P=U\rtimes A\). In particular \([P,U]=U\).
+
+Now allow an ambient group normalizing \(P\), acting by the top and possibly a common automorphism of the coefficient group on each family, preserving \(F_j\). If the top on a family is \(S_b\), it still acts by permutations on the identified cells. Identifications intertwining the alternating actions also intertwine the full actions, since the centralizer of \(A_b\) on the cells is trivial. For a normalizing element its translations modulo \(U\) are \(A\)-invariant, by conjugation of the pure lifts. On each family the group of possibilities is
+\begin{equation}\label{sol:12}
+ J(R,F)=(M_R/E_F)^A
+ =\{w:w_i\bmod F\text{ is constant}\}/E_F,\qquad |J(R,F)|=|R|.
+\end{equation}
+For the equality use invariance modulo \(F\) and the sum-zero property of permutation differences. The order follows by choosing the common residue and then the sum of the corrections in \(F\). All permutations on the family act trivially on \eqref{sol:12}.
+
+In particular with \(r\) binary columns and no coefficient automorphisms the residual quotient embeds in \(C_2^{r+1}\), counting the top sign. If there is one column \(R=C_4\) or \(C_2^2\) with one involutory automorphism and at most two additional binary columns, the quotient embeds in
+\begin{equation}\label{sol:13}
+                   (J\rtimes C_2)\times C_2,\qquad |J|\le16.
+\end{equation}
+The commutator of this group has order at most two. Indeed the difference between the automorphism and identity has image of size at most two on the coefficients. Its image on \eqref{sol:12} lies in the image of \(J(R',R'\cap F)\) for that coefficient image \(R'\), combining the aligned columns first. The same bound holds for doubles, in the same subgroup when \(R=C_4\), and doubles vanish on the coefficient group in the Klein case. All squares in \eqref{sol:13} thus belong to a fixed central group of order at most two. A nonabelian subgroup or quotient of a subgroup has center of index four, since the centralizer inside \(J\) of the involution has index at most two, giving a central subgroup of index at most four before taking subgroups and quotients. A group with cyclic central quotient is abelian.
+
+\subsection{The remaining cell actions}\label{sol:s8}
+
+Let \(D\) denote the kernel of \(B\to T\) in \sref{sol:s6}. We analyze the possible images of \(B/P_*\). We state the module bounds allowing up to two additional binary permutation columns. For the single orbit now under consideration those extra columns are absent. Keeping the bounds in this form permits coefficient actions to be separated from top signs.
+We use the following two consequences of \sref{sol:s4} and \sref{sol:s7} repeatedly.
+
+\begin{itemize}
+\item A binary permutation module situation with at most four columns gives an elementary binary quotient of rank at most five by \eqref{sol:12}, so the small quotient theorem applies. If a normal subgroup already lies in \(P_*\), it may be factored out when \textbf{computing the quotient}. No assertion about descent of a trace to that quotient is required.
+\item In the situations in which \(\nu_{P_*}\) is shown to be trivial on the kernel of \(P_*\to A_b\), it extends to \(B\). Indeed the resulting \(A_b\)-type is \(T\)-invariant by homogeneity. Across a cyclic inertia quotient take an intertwiner \(V\) for a generator lift \(t\). If its order modulo the subgroup is \(d\), \(V^d\) is a scalar times the given operator for \(t^d\). Rephase \(V\) to enforce the power relation, which along with the conjugation relation defines the extension. Inflate to \(B\).
+\end{itemize}
+
+In using the second observation, any abelian normal subgroup supported inside \(P_*\) acts by a single invariant character, by minimality. Thus if it is generated by its commutators with \(P_*\), the character is trivial. This argument can be repeated on a quotient after killing such a subgroup, since preimages of the new normal subgroups are still supported on the class and still have homogeneous restriction. In particular the binary kernel \(U\) of \sref{sol:s7} can always be discarded in this argument.
+
+\subsubsection{No larger cell, or a giant cell of size at least five}\label{sol:s8.1}
+
+Without a larger cell the binary argument suffices. For \(a\ge5\) factor out the independent \(A_a^b\) of \sref{sol:s6}, contained in \(P_*\) by perfectness. There is only one additional binary column, the signs. Conjugation by the top permutes this column in the ordinary way, also for nonsplit lifts. Apply the first observation.
+
+\subsubsection{A remaining three-letter action}\label{sol:s8.2}
+
+We give the calculation for any subgroup of \((C_3\rtimes C_2)\wr T\) with the binary companions, without imposing local transitivity. This permits its use on a quotient of a four-letter action as well. Write \(C=B\cap C_3^b\), taking the identity on all companions. Let the signs of \(D\) in the three-letter family be its image in \(\mathbb F_2^b\).
+
+If these signs are not all constant, the signs of \(P_*\cap D\) contain the binary augmentation by commutators and \eqref{sol:11}. The actions on \(C\) are coordinate sign changes, with some sign nontrivial at every coordinate. Their average over the image (a 2-group, acting in characteristic three) vanishes on every coordinate. Hence \([P_*\cap D,C]=C\). After killing \(C\) only binary columns remain.
+
+If the signs of \(D\) are constant, the signs on \(P_*\) define a cocycle modulo constants on \(A_b\). Change the signs of the cell charts by \sref{sol:s7}. The signs of \(P_*\) now are constant, hence zero by perfectness. Normalization by \(B\) then makes the signs of \textbf{all} its elements constant, since the difference of a sign word and each alternating translate is zero. Consequently \(P_*\) acts on ternary translations by ordinary permutations. If \(C\) has a nonconstant word then \(C\cap P_*\) contains \(E_{C_3}\) by \eqref{sol:11}. Otherwise \(|C|\le3\). In either case \(C/(P_*\cap C)\) has order at most three. The quotient by \(C\) is binary with a separate common sign, so
+\begin{equation}\label{sol:14}
+ 1\longrightarrow C/(P_*\cap C)\longrightarrow B/P_*
+       \longrightarrow \text{elementary binary group of rank at most four}
+       \longrightarrow1.
+\end{equation}
+Here the binary companions give at most two ranks, the common sign one, and the top sign one. Taking the derived residual commutes with the quotient. A Sylow 2-subgroup splits \eqref{sol:14} when the kernel has order three, by the orders alone. Thus the quotient is abelian of the allowed form or \(S_3\times C_2^r\). If the ternary kernel survives in \eqref{sol:14}, \(C\cap P_*\) is either zero or \(E_{C_3}\), and in the latter case is generated by its commutators with \(P_*\). Kill it in the homogeneous type and apply the binary argument on the image modulo \(C\). This gives the second observation. In particular the case of a constant ternary kernel \textbf{already inside} \(P_*\) requires no extension or assertion about a triple cover of \(A_6\).
+
+For a nonabelian actual quotient \(Q\) of \(L=S_3\times C_2^r\), \(M=N/P_*\) is disjoint from \(L'=C_3\), hence central since \([L,M]\subseteq L'\cap M\). The \(N\)-type extends by \sref{sol:s4}. The image of the central binary factor gives a central quotient of \(Q\) isomorphic to \(S_3\), so \eqref{sol:5} applies. Abelian actual quotients satisfy the small quotient input.
+
+\subsubsection{Four letters with a dihedral local overgroup}\label{sol:s8.3}
+
+Use \(D_8\) in its square action. Its center \(Z_0\) has order two and \(D_8/Z_0=\mathbb F_2^2\). Commutation is the nondegenerate alternating pairing there, as seen with a quarter-turn and a reflection. Take the image \(W\) of the four-letter coordinates of \(D\) modulo the centers. It is invariant under the alternating top because conjugations by base elements act trivially on the quotient. Use the difference space \(F\) of \eqref{sol:11}.
+
+If \(\dim F=2\), the image of \(P_*\cap D\) contains \(E_{\mathbb F_2^2}\), using lifts of \(A_b\) inside \(P_*\) and their commutators with \(D\). Two words supported on pairs meeting at one position, with independent values there, give by commutation that one central bit. The companions commute on the base. Thus the entire central column is in \(P_*\), and after factoring it out at most four binary columns remain.
+
+If \(\dim F\le1\), take a line containing \(F\) and its preimage \(R\le D_8\). This is \(C_4\) or \(C_2^2\). It has a complementary reflection, so \(D_8=R\rtimes C_2\). The quotient signs of \(D\) are constant. As in \sref{sol:s8.2} the binary cocycle calculation permits relabeling so the signs of \(P_*\) are zero and those of \(B\) constant. Here \(R\) need only be an abelian normal subgroup of the abstract cell group. It need not act regularly. Apply \eqref{sol:12}--\eqref{sol:13}. The homogeneous \(P_*\)-type extends by the second observation.
+
+Let \(L=B/P_*\). If \(L\) is abelian use character extension as in \sref{sol:s4}, even if there are six binary ranks. If \(L\) is nonabelian then its order is at most 64, and all squares lie in a group of order at most two. An abelian quotient has order at most 32 with cyclic double, so is covered. For a nonabelian quotient \(Q\), \(M=N/P_*\) is disjoint from \(L'\) of order two and central. Apply extension and the central calculation in \sref{sol:s4}, since \(Q\) has central quotient \(C_2^2\).
+
+\subsubsection{The full tetrahedral and symmetric actions}\label{sol:s8.4}
+
+This exhausts the transitive local groups on four letters. Indeed the order is divisible by 4 and divides 24, so unless the group is a 2-group in a Sylow \(D_8\) it has order 12 or 24, and the unique index-two subgroup is \(A_4\). Identify four letters with \(V=\mathbb F_2^2\) and \(S_4=V\rtimes {\rm GL}(V)\). Write \(C=B\cap V^b\), trivial on companions, and \(D_L\le S_3^b\) for the linear image of the four-letter coordinates of \(D\). Let \(O=D_L\cap C_3^b\).
+
+If \(O=1\), \(D_L\) embeds in the binary signs, so its cell projections are normal 2-subgroups of \(C_3\) or \(S_3\), hence trivial. The base of the four-letter \textbf{orbit projection} consists only of translations. One point per cell is a determining set, so that orbit has AD by \eqref{sol:1}. Remove it by \sref{sec:solinputs}.
+
+Suppose that the linear image of \(P_*\cap D\) meets \(O\) nontrivially. That intersection projects onto \(C_3\) at every position by transitivity. Its averaging operator on \(V^b\) is zero, as a nontrivial element of order three on \(V\) fixes no nonzero vector. Averaging is legitimate in characteristic two, by odd order. It follows that \([P_*\cap D,C]=C\). Remove \(C\) in computing the quotient and in the homogeneous type. The image modulo \(C\) has the form of \sref{sol:s8.2}, settling this case.
+
+Otherwise \(O\ne1\) and commutators with \(P_*\) act trivially on \(O\), meaning that \(P_*\) centralizes \(O\) in the linear wreath image. Indeed these commutators lie both in \(O\) and in the image of \(P_*\cap D\). A word in \(O\) is therefore determined by its value at one cell, since the top of \(P_*\) is transitive. Relabel to make \(O\) the diagonal \(C_3\). Its normalizer in \(S_3^b\) has constant sign. Thus \(D_L\) is diagonal \(C_3\) or can be made diagonal \(S_3\) by conjugating its simultaneous reflection by separate rotations. The linear part of \(P_*\cap D\) is now trivial. In fact its image is normal in \(D_L\) and disjoint from \(O\). We describe carefully when the linear maps of all lifts can be made uniform.
+
+The translation space \(C\) is a subspace over \(\mathbb F_4\), using the common order-three scalar. In the four-letter orbit projection the kernel on cells has exactly this translation subgroup. To see this with binary companions, any pure translation word there has a lift with binary base components. Commuting with a lift of the diagonal order-three element kills the binary components and applies the invertible map \(h-I\) to the word. The inverse of \(h-I\) is a polynomial in \(h\) preserving \(C\), proving the assertion.
+
+If \(C\ne V^b\), the kernel on cells modulo \(C\) acts affinely on \(V^b/C\) with linear parts \(D_L\). The order-three rotation has a unique fixed point there, fixed by the whole group by normality. Change origin to this point. If \(D_L=C_3\), any nonzero vector has trivial stabilizer. For \(D_L=S_3\) and \(d=\dim_{\mathbb F_4} V^b/C\ge2\), each reflection has at most \(2^d\) fixed points. It conjugates the common scalar to its inverse, so its fixed binary space has zero intersection with its multiple by a primitive cube root. The three fixed sets do not cover \(4^d\) points. In either situation choose a class with trivial stabilizer and one letter in each cell from a representative word. Fixing them forces the top to be trivial, then the common linear map to be trivial, then every translation to be zero. This proves AD on the orbit by \eqref{sol:1}.
+
+In the remaining proper case \(d=1\), the linear wreath action of \(P_*\) on \(V^b/C\) is trivial, since it maps a perfect group to \({\rm GL}_2(2)\). The quotient map restricted to any coordinate is an isomorphism, by transitivity and scalar invariance. Use these maps as the cell charts. Then \(P_*\) has pure permutation linear action and \(C\) is the kernel of the sum. If \(C=V^b\), either \([P_*,C]=C\), returning to \sref{sol:s8.2}, or there is a nonzero invariant binary functional. In the latter case the quotient of \(V^b\) by \([P_*,C]\) is invariant under the common scalar since \(P_*\) is normal. Its coordinate images coincide by transitivity of \(P_*\) acting trivially on this quotient. Each coordinate map has kernel invariant under the common scalar, so is an isomorphism. These charts again make the linear action of \(P_*\) pure permutation.
+
+Normalization of the pure alternating permutations in the linear wreath group now forces every linear word of \(B\) to be constant. Apply \sref{sol:s7} to \(P_*\) on translations and binary companions. Its type extends to \(B\). If \(C=E_V\), then \(C\subset P_*\) by \eqref{sol:11}. Pass to \sref{sol:s8.2}, with \(C\) also killed on the type by \([P_*,C]=C\). If \(C=V^b\), its augmentation lies independently in \(P_*\), and the image of \(P_*\) in this column has sum zero. In the notation of \eqref{sol:12} this splits off exactly a \(V\)-factor with map the sum. The quotient \(L=B/P_*\) therefore embeds in
+\begin{equation}\label{sol:15}
+            (V\rtimes L_0)\times E,\qquad
+            C_3\le L_0\le S_3,\quad E\text{ elementary binary of rank }\le3,
+\end{equation}
+contains the indicated \(V\) independently and projects onto the entire affine group shown. Indeed its projection to the linear maps contains the diagonal \(C_3\), and the extra binary coordinates in \eqref{sol:12} are unaffected by the linear maps. Taking the image modulo \(V\) gives a subgroup of \(L_0\times E\) projecting onto \(L_0\). It is either abelian with a single ternary factor or \(S_3\times C_2^r\), since in the latter case its derived group is \(C_3\) and a Sylow 2-subgroup acts by a single sign.
+
+If \(N/P_*\) contains \(V\), the multiplicity representation over \(P_*\) is trivial on \(V\) by homogeneity on its inverse image in \(B\) and the absence of invariant nonzero linear characters under \(C_3\). Hence the extension on \(P_*\) already agrees with the irreducible type on that inverse image. Apply \sref{sol:s4} to the quotient just described, exactly as in \eqref{sol:14}. Otherwise \(N/P_*\) intersects \(V\) trivially by irreducibility. This is the only case still to be handled.
+
+\subsection{Closing the last case in any number of parts}\label{sol:s9}
+
+By minimality \textbf{every} remaining class must satisfy \eqref{sol:15}, with its independent \(V\) missing from the axis. Index the classes by \(j\). Their terminal derived groups occur independently in \(H\) by \sref{sol:s6}. Divide by their product. The resulting group \(G\) is subdirect on the groups in \eqref{sol:15}. Let
+\[
+             W=G\cap\prod_j V_j,\qquad L=G/W .
+\]
+The group \(L\) embeds in a product of the \(L_{0,j}\)'s and binary factors. Its commutator is abelian of exponent dividing three. The projection of \(W\) to \(V_j\) is invariant under \(L_{0,j}\) and cannot be zero. Otherwise \(L\) would surject onto \(V_j\rtimes L_{0,j}\), whose commutator contains \(V_j\) by the action of \(C_3\). Thus \(W\) is a subdirect binary subspace, with no single \(V_j\) as an axis. Indeed an axis downstairs would lift to an axis after correcting the other components by their independent derived residuals.
+
+Each \(V_j\) is a simple \(L\)-module. Choose a minimal set \(J\) of indices on which projection of \(W\) fails to be onto the product. Such a set exists, and has at least two members. Projecting away the last coordinate of \(J\) is onto. Its kernel in that last coordinate is invariant, hence zero or full, and cannot be full. The projected subspace is therefore the graph of an \(L\)-linear map to the last \(V_j\) from the product of the others. Every component map is nonzero by minimality of \(J\), hence an isomorphism. In particular the projected linear maps are all conjugate under fixed isomorphisms \(l_j\) onto a single \(V\). After assigning the last component the identity, the relation is \(\sum_{j\in J}l_j(t_j)=0\).
+
+For arbitrary elements of \(G\), the corresponding sum is constant at each fixed common linear map \(h\). To prove this detail, the sum of their translation components is a crossed homomorphism \(G\to V\) for \(h\), by the multiplication law of \eqref{sol:15} and equivariance of the \(l_j\). It vanishes on \(W\) and so factors through \(L\). On the kernel \(K\) of \(h:L\to L_{0,j}\) it is an additive homomorphism. It kills \([L,K]\) since that group has odd order, while conjugation of the value by \(L\) acts through \(h\). Thus its image on \(K\) is fixed by \(C_3\), forcing it to vanish. This proves the claimed constancy even in the presence of additional binary coordinates and classes outside \(J\).
+
+Apply Corollary~\ref{cor:affine} to the four-letter families indexed by \(J\). Their joint projection has AD. Fix these letters pointwise and delete them. The resulting kernel is smaller and admissible by \sref{sol:s6}. Lemma~\ref{lem:projection} contradicts minimality. This proves Theorem~\ref{thm:solcouple} and completes Theorem~\ref{thm:fiber}.\hfill\(\square\)
+
+\subsection{Six families with transitive perfect kernels}\label{sol:s12}
+These families distinguish the structural reduction from a restriction on the abstract isomorphism type of the quotient. Let \(R\) be a nonzero finite abelian group written additively, \(L\le\operatorname{Aut}(R)\), and \(b\ge5\). Use
+\[
+ B_b=R^b\rtimes(L\times A_b),\qquad
+ (i,x)\mapsto(\pi i,hx+v_i),\qquad
+ B_b\twoheadrightarrow R\rtimes L,\quad g\mapsto\big(\textstyle\sum_i v_i,h\big).
+\]
+Composition adds the translation of the second map transformed by the first linear part, up to reindexing the other translation. Thus the formula is an epimorphism. Its kernel \(E_R\rtimes A_b\) is transitive, since any desired translation at one cell can be offset in another. It is perfect by \eqref{sol:11} and perfectness of \(A_b\). These are nonsolvable imprimitive projections. In pairs formed from these actions, each kernel has just one orbit, so both \(R_i\) in \sref{sol:s3} are all of \(Q\).
+
+Take two different packet counts and match the displayed quotients. The following choices give AD of the fiber on \textbf{every} Gram, using only the proved scalar capacity inequality \cite[Section 24, (A1)]{PengWu2026Packets}, Theorem~\ref{thm:square} and the physical cut. There is no local PDC assumption or group classification hypothesis in these examples.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(Q\)&\(R\)&\(L\)&Degrees for \(b=5,6\)\\
+\midrule
+\(C_3^2\)&\(C_3^2\)&trivial&45, 54\\
+\(C_4^2\)&\(C_4^2\)&trivial&80, 96\\
+\(C_2^6\)&\(C_2^6\)&trivial&320, 384\\
+\(D_{22}\)&\(C_{11}\)&inversion group&55, 66\\
+\(A_4\)&\(\mathbb F_2^2\)&\(C_3\)&20, 24\\
+\(S_4\)&\(\mathbb F_2^2\)&\(\mathrm{GL}_2(2)\)&20, 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first three rows one point per cell is a base. For the fourth, use zero in every cell and one more nonzero letter in a single cell. The base fractions are at most \(1/4\), so the individual projections have AD. For the last two rows the sum of the two totals must be zero, with the same linear part. Corollary~\ref{cor:affine} applies. Indeed an arbitrary matching isomorphism is allowed here as well. Pair the two absolute coset lists by that bijection and apply \eqref{sol:6} and Cauchy--Schwarz.
+
+There is no bound on the complexity of an invisible solvable quotient coming just from transitivity. For any finite group \(Q\), let it act faithfully by coordinate permutations on \(R=\mathbb F_2^m\), \(m\ge\max(4,|Q|)\), using its regular permutation action and fixed extra coordinates. In the construction above take translations only from \(E_R\) and take the quotient to be the common linear part \(Q\). The same transitive perfect kernel occurs. A base consists of zero in each cell and the \(m\) coordinate vectors in one cell. Since \(b+m\le b2^m/4\), \eqref{sol:1} again gives AD. This last construction does not require solvability.
