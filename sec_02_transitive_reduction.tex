@@ -1,0 +1,115 @@
+\section{From a failed orbit cut to a transitive witness}\label{sec:trans}
+
+\subsection{The least permanent of a completion}\label{sec:cut}
+Use the Gaussian norm on polynomials in \(d\) complex variables with density
+\(\pi^{-d}\exp(-\|z\|^2)\). Polar integration shows that the monomials \(z^\alpha\) are orthogonal with squared norms \(\alpha!\). For \(p=\prod_i v_i^{\mathsf T}z\), expanding the two products pairs the coordinate choices in all possible ways, with precisely these factorials. Thus \(\|p\|^2=P(A)\), or equivalently \(n!\) times the squared norm of the symmetric projection of \(\bigotimes_i v_i\). We use the same notation for lists and their Grams when writing \(P\). The empty permanent is one.
+
+For nonzero homogeneous \(p,q\) of degrees \(a,b\), let \(\rho_p^{(j)}\) and \(\rho_q^{(j)}\) be the trace-one reductions to \(j\) slots of the corresponding unit symmetric tensors. Then
+\[
+ \frac{\|pq\|^2}{\|p\|^2\|q\|^2}
+ =1+\sum_{j=1}^{\min(a,b)}\binom aj\binom bj
+       \tr(\rho_p^{(j)}\rho_q^{(j)}).
+\]
+Indeed \(a!b!\binom aj\binom bj\) permutations exchange \(j\) slots each way. Up to internal permutations on the left and right they swap the first \(j\) slots of the two lists. Summing coordinates on the untouched slots gives the two partial traces, and contracting the exchanged slots gives the displayed trace of their product. The symmetrizer denominator cancels the factorial for the product polynomial. Each trace is nonnegative by conjugating one factor by a positive square root of the other. Cutting successively, we obtain Lieb's inequality and then the diagonal bound \cite{Lieb1966,Marcus1964}
+\begin{equation}\label{eq:cut}
+ P(A)\ \ge\ P(A_1)P(A_2)\ \ge\ D(A)
+\end{equation}
+for complementary principal blocks. A zero diagonal entry forces a zero row, so all divisions by permanents below may assume nonzero roots. If some off-diagonal entry is nonzero, cutting out the corresponding pair proves \(P(A)>D(A)\) under this convention.
+
+When \(H\) preserves both index sets, every monomial of \(H\) uses only their principal blocks. Thus \(I_\chi^H(A)=I_\chi^H(A_1\oplus A_2)\). The direct sum attains the minimum in the first inequality of \eqref{eq:cut}. This is an equivalence for each individual character. The same argument applies to any number of invariant parts. For independent direct products the trace factors, since taking an isotypic space for one factor leaves the other acting on its multiplicity space, and irreducibles are external tensor products.
+
+\subsection{The binary character formula}\label{sec:binary}
+
+Let \(B_i\) be the actual image of \(H\) on part \(i\) and \(N_1=\{x:(x,1)\in H\}\), with \(N_2\) defined symmetrically. Surjectivity lets us lift conjugators, so \(N_i\triangleleft B_i\). All partners of \(x\) form one coset of \(N_2\), and taking that coset defines an epimorphism with kernel \(N_1\). Identifying the quotients gives Goursat's description
+\begin{equation}\label{eq:goursat}
+ H=B_1\times_Q B_2,\qquad Q=B_1/N_1\simeq B_2/N_2.
+\end{equation}
+The projections themselves may act on several orbits. We keep all their relations.
+
+Fix one presentation \(B\to Q\) with kernel \(N\). Write \(\nu\) for an irreducible \(N\)-module of degree \(d\), and \(Q_\nu\) for the stabilizer of its equivalence class. Choose lifts \(s_t\) and unitary intertwiners \(U_t\) implementing conjugation by \(s_t\) for \(t\in Q_\nu\), with identity choices at \(1\). An isomorphism can be made unitary since its squared modulus is scalar. Set
+\begin{equation}\label{eq:type}
+ \widehat\nu(s_t n)=U_t\nu(n),\qquad
+ a_\nu(t)=\frac1d\sum_{n\in N} f_X(s_t n)\tr(U_t\nu(n)).
+\end{equation}
+The two operators \(U_tU_u\) and \(U_{tu}\nu(s_{tu}^{-1}s_ts_u)\) implement the same conjugation. Their ratio \(\alpha(t,u)\) is scalar of modulus one. Moving kernel elements through the intertwiners shows that this is also the multiplier of \(\widehat\nu\). Associativity gives the cocycle identity. A change of lifts permits the same coset maps and a change of intertwiners changes them only by phases. In particular \(a_\nu(1)=I_{\chi_\nu}^N(X)\).
+
+\begin{lemma}[Inertia formula]\label{lem:inertia}
+For \(\rho\in\Irr(H)\) let \(\mathcal O\) be the orbit of kernel types in \(\rho|_{N_1\times N_2}\). For each pair write \(E=Q_{\nu_1}\cap Q_{\nu_2}\). There is an irreducible unitary projective multiplicity representation \(\mu\) of \(E\), with multiplier \((\alpha_1\alpha_2)^{-1}\), such that
+\begin{equation}\label{eq:cliff}
+ L(H,\rho,X_1\oplus X_2)=
+ \frac1{|\mathcal O|}\sum_{(\nu_1,\nu_2)\in\mathcal O}
+ \sum_{t\in E}a_{\nu_1}(t)a_{\nu_2}(t)\frac{\tr\mu(t)}{\dim\mu}.
+\end{equation}
+The stabilizer and the projective representation in the inner sum belong to the indicated pair.
+\end{lemma}
+\begin{proof}
+The isotypic subspaces form a single orbit, since a union of orbits spans an invariant subspace. They have equal dimension. In the space \(V_{\nu_1}\otimes V_{\nu_2}\otimes M\) only stabilizing elements give diagonal blocks. Dividing their action by the two coset maps leaves an operator commuting with both kernel actions and constant on each coset. By Schur's lemma it acts on \(M\) alone. Its multiplier cancels the other two. A proper invariant multiplicity subspace would give a proper submodule by taking its translates. Tracing, summing over the independent kernels, and dividing by the dimension proves \eqref{eq:cliff}. The three phase choices cancel.
+\end{proof}
+
+\subsection{A square which is a trace}\label{sec:energy}
+For an orbit \(\Lambda\) of \(N\)-types define
+\begin{equation}\label{eq:energy}
+ E(B,N,\Lambda,X)=\frac1{|\Lambda|}\sum_{\nu\in\Lambda}
+                  \sum_{t\in Q_\nu}|a_\nu(t)|^2 .
+\end{equation}
+This is the self-pair criterion of \cite[Theorem G]{WuPeng2026LogWreath}. We prove it here because the type average is essential to the iteration.
+
+\begin{lemma}\label{lem:self}
+For the two marginal orbits \(\Lambda_i\) in Lemma~\ref{lem:inertia},
+\begin{equation}\label{eq:cs}
+ L(H,\rho,X_1\oplus X_2)^2
+ \le E(B_1,N_1,\Lambda_1,X_1)\,E(B_2,N_2,\Lambda_2,X_2).
+\end{equation}
+Each energy is the normalized trace of a genuine representation of \(C=B\times_Q B\) on \(X\oplus\bar X\). Consequently \(\Ddom(C)\) is equivalent to \(E(B,N,\Lambda,X)\le P(X)^2\) for every \(\Lambda,X\).
+\end{lemma}
+\begin{proof}
+The normalized multiplicity trace has modulus at most one. Apply Cauchy--Schwarz on the common inertia, enlarge the squared sums to the individual stabilizers, then apply Cauchy--Schwarz on \(\mathcal O\). Its uniform probability projects to the uniform probabilities on the marginal orbits by equivariance.
+
+For the converse construction choose \(\nu\in\Lambda\) and let \(J\) be the preimage of \(Q_\nu\) in \(C\). On \(J\) take \(\widehat\nu(x)\otimes\overline{\widehat\nu(y)}\). The multipliers cancel, and its normalized sum is \(\sum_{Q_\nu}|a_\nu|^2\). Induce to \(C\). In the space indexed by \(uJ\) only elements fixing that coset contribute, with action evaluated at \(u^{-1}gu\). Representatives can be chosen as diagonal lifts. Transporting the intertwiners therefore gives the sum for the conjugated type on the original input. Dividing by dimension cancels the index exactly once and gives \eqref{eq:energy}. Apply trace dominance to this induction for necessity and \eqref{eq:cs} to two independent inputs for sufficiency.
+\end{proof}
+
+For an unequal pair the two energy bounds are sufficient. Necessity here concerns pairings that include each self-pair. In particular no step isolates a single type from an orbit average.
+
+\subsection{Folding orbit labels and amplifying}\label{sec:fold}
+\begin{proof}[Proof of Theorem~\ref{thm:transitive}]
+Suppose trace dominance fails. Separate the original orbits orthogonally and assign a distinct label to each. As long as there is more than one label, partition the \emph{labels} into two nonempty families. Keep every copy with the same label on the same side. By \eqref{eq:cs}, one side has energy greater than the square of its permanent. Replace the group by the self-pair on that side, using the input and its conjugate. Lemma~\ref{lem:self} and dimension averaging give a violating irreducible. The number of surviving labels strictly decreases.
+
+After \(s\) steps the copies of each surviving orbit are indexed by \(V=\F_2^s\). Every coordinate still projects onto its original transitive image. The input on a copy is the original Gram or its conjugate according to the parity of the index. Simultaneous translations of \(V\) normalize the current group. Indeed the old translations preserve the cut, hence normalize both projections and preserve their axes. They act diagonally on the next self-pair, while the swap of its two halves supplies the new translation. This argument explains the need to cut whole labels.
+
+At termination we have \(C\le B^V\) subdirect on copies of one transitive image \(B\), the orthogonal input \(Y\), and a violating \(\sigma\in\Irr(C)\). More precisely \(C\) is obtained from \(B\) by successive self-pairings over normal subgroups invariant under all preceding translations. For projection \(\pi\) to the surviving label,
+\[
+ (\pi\times\pi)(D\times_{D/N}D)=
+ \{(x,xz):x\in\pi D,\ z\in\pi N\}.
+\]
+Indeed one lifts \(x\) and \(z\) independently and multiplies their lifts. In particular the diagonal \(B\) lies in \(C\).
+
+If \(s=0\) we already have a transitive failure. Otherwise set
+\(x=L(C,\sigma,Y)/P(Y)>1\) and \(y=L(C,\sigma,\bar Y)/P(Y)\ge0\).
+For \(q=2^h\) define
+\begin{equation}\label{eq:amp}
+ G=C^q\rtimes(V\times\F_2^h),\qquad
+ \tau=\Ind_{C^q}^{G}\sigma^{\boxtimes q}.
+\end{equation}
+The translations act on the pair of indices \((v,w)\in V\times\F_2^h\), using the \emph{same} translation of \(V\) in all \(q\) factors. They act faithfully on the copies and transitively among them. The base acts faithfully on their union and transitively within each. Hence the resulting permutation group is transitive.
+
+The induced character vanishes off the base. On the base its normalized character is the mean over translations. Permuting the \(q\) factors has no effect, and exactly half of the \(V\)-translations reverse every orientation simultaneously. Thus
+\begin{equation}\label{eq:ratio}
+ \frac{L(G,\tau,Y^{\oplus q})}{P(Y)^q}=\frac{x^q+y^q}{2}.
+\end{equation}
+Independent swaps would instead give \(((x+y)/2)^q\), which need not detect \(x>1\). Here \(x^q>2\) for large \(h\), so an irreducible constituent violates the transitive test. The reverse implication is immediate.
+\end{proof}
+
+\subsection{The ordering for the finer reduction}\label{sec:order}
+If universal PDC fails, choose a failure minimizing
+\begin{equation}\label{eq:order}
+ \max_{\Delta\ \mathrm{orbit}}\bigl(|\Delta|,\ |H^\Delta|\bigr)
+ \quad\text{in lexicographic order}.
+\end{equation}
+Stop the preceding construction before amplification. Its terminal image \(B\) has exactly the chosen pair, since a smaller one would contradict minimality. Any group whose orbit pairs are all smaller has trace dominance, whatever its total degree. This includes joint kernels in smaller cells and proper subgroups of \(B\) on its original letters. The larger degree in \eqref{eq:amp} will never be used as an induction parameter.
+
+\begin{proposition}[A fixed quotient already tests the conjecture]\label{prop:lower}
+Fix any finite \(Q\). Universal trace dominance for fibers over \(Q\) with transitive projections implies trace dominance for every transitive action. With unrestricted projections the same assertion implies universal PDC directly.
+\end{proposition}
+\begin{proof}
+For an action \(B\) take \(B_1=B^Q\rtimes Q\) on copies indexed by the regular \(Q\)-set and \(B_2=Q\) regular. Match their visible quotients. Transitivity of \(B\) implies transitivity of both projections. On the first list take \(|Q|\) orthogonal copies of \(A\), and on the second take the identity. The external power of any \(\rho\in\Irr(B)\) extends by permuting its tensor factors, since this conjugates the base by the required shifts. The identity input kills every nonidentity shift. The comparison becomes \(L(B,\rho,A)^{|Q|}\le P(A)^{|Q|}\). Take roots using nonnegativity. This calculation also applies without transitivity.
+\end{proof}

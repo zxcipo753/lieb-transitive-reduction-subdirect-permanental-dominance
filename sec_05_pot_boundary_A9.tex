@@ -1,0 +1,321 @@
+\section{Vector dominance and an alternating-group obstruction}\label{sec:pot}
+We prove Theorem~\ref{thm:pot}. For the positive results we give the matching and frame arguments of \cite{PengWu2026Supersolvable} and the order-four argument of \cite{PengWu2026Solvable}, including the exact polynomial identities in the form of reproducible rational certificates. We use no general solvable-group dominance theorem here. The negative result will use a positive test operator supported on matchings.
+
+\subsection{Regular actions and the polygon estimates}\label{sec:regular}
+We first prove absolute dominance in every regular action. Normalize the roots to unit length and let \(b\) be the degree. On singleton cells in \eqref{eq:matching}, \(2^{\lceil b/3\rceil}\ge b\) for \(b\ge10\) by checking \(10,11,12\) and stepping by three, and also for \(2,4,7,8\). For \(b=6,9\) each element in a regular group has all cycles of the same length dividing \(b\). Except for length three, \(2^k\ge b\). For a triangle of unit roots put \(s=\sum_{i<j}|A_{ij}|^2\), \(t=|A_{12}A_{23}A_{31}|\). Then
+\begin{equation}\label{eq:tri}
+ P_3\ge\max(1+2s/3,2s),\qquad 1/P_3\le1-5s/18.
+\end{equation}
+The second lower bound is \(P_3-\det A=2s\). When \(s\le3/4\), \(2t\le2(s/3)^{3/2}\le s/3\), proving the first bound, and otherwise \(2s\) suffices. For the reciprocal bound use \(1-(1+2s/3)^{-1}\ge4s/9\) on the first interval and check the concave quadratic \(2s(1-5s/18)\ge1\) at \(3/4,3\). Thus \(P_3\ge1+2t\), since \(t\le(s/3)^{3/2}\le s/3\). Cutting out all triangles gives \(P\ge1+(3^{b/3}-1)|f(g)|\) as in \eqref{eq:matching}, sufficient also for \(b=3\). The case \(b=5\) follows from the dihedral calculation just below. The singleton group is immediate. An abelian transitive faithful action is regular. For several orbits use the independent product of the orbit images and subgroup compression. This proves the abelian vector claim in all permutation actions.
+
+\subhead{Prime polygons}We next prove vector dominance for every dihedral action. Start with the polygon actions for odd primes \(p\ge5\). In degree \(p\ge11\) every nonidentity element admits \((p-1)/2\) matching edges and \(2^{(p-1)/2}\ge2p\) by induction in steps of two. Use \eqref{eq:matching}. For \(p=5,7\) put \(x_e=|A_{ij}|^2\) on an unordered edge \(e\), and let \(s\) be their sum, \(m_2\) the sum of \(x_ex_f\) over unordered disjoint pairs of edges. Normalize the diagonal to one. Write \(E_j\) for the sum of order-\(j\) principal minors of \(2I-A\). On a subset \(U\) of size four or five, respectively, the cycle expansion gives
+\[
+ P_U-1=1-\det(2I-A_U)+2m_{2,U},\qquad
+ P_U-1\ge1-\det(2I-A_U)+6m_{2,U}-2s_U .
+\]
+Indeed in the determinant each nontrivial cycle changes sign relative to the permanent. The surviving extra type in size five consists of a pair and triangle. Its doubled contribution is at least \(2\sum_e x_e(s_{U\setminus e}-1)=4m_{2,U}-2s_U\) by the triangle determinant.
+
+For \(p=5\) the five reflections use distinct two-edge matchings. For each of the two inverse rotation pairs, AM--GM on the five adjacent two-edge matchings bounds the two monomials by \(2/5\) times the sum of those products, since their geometric mean is the cycle modulus to power \(4/5\). The two pentagons use disjoint edge classes. Hence the total nonidentity cost is at most \(7m_2/5\). Average the four-subset inequality, using \(P\ge P_U\), and combine with the five-subset inequality with weights \(23/28,5/28\). The coefficient is \(7/5\) and the remaining term is
+\[
+ H_5=[23(1-E_4/5)+5(1-E_5-2s)]/28.
+\]
+
+For \(p=7\) write \(t=P,\ u=\min(1,t^{1/3}-1)\). For a reflection or translation with \(l=6,7\) moved points respectively set \(z=|f(g)|^{2/l}\). A three-edge matching with product at least \(z^3\) is obtained directly on a reflection and by geometric averaging of rotations on a heptagon. Thus \(P\ge(1+z)^3\) by the pair cuts and AM--GM on the elementary symmetric sums. Also the uniform two-edge matching products on this element have geometric mean \(z^2\). It follows that \(|f(g)|\le u\) times their arithmetic mean. Each matching lies in at most one reflection, where its coefficient is \(1/3\), as both edges have a prescribed common midpoint modulo seven. A translation uses edges of a single difference up to sign, so a matching can be used only by the two inverse translations of that difference, with total coefficient \(2/14\). Two distinct edges with equal midpoint cannot have that same difference up to sign. The sum is thus at most \(um_2/3\), in particular at most \(4um_2/9\).
+
+Cut off the complement in the four- and five-subset averages, using \eqref{eq:tri} and \(1/(1+x)\le1-x/2\) respectively. Counting subsets containing each edge and each matching gives
+\[
+ \begin{aligned}
+ P-1&\ge1-E_4/35+(2/35)m_2+5ts/126,\\
+ P-1&\ge1-E_5/21+(6/7)m_2+(t/42-20/21)s .
+ \end{aligned}
+\]
+For \(1\le t\le8\) weight the second by \(w=5(t+4)/108-1/14\in[0,1]\) and the first by \(1-w\). The matching coefficient \((t+4)/27\ge4u/9\) by \((y-2)^2(y+4)\ge0\) at \(y=t^{1/3}\). The residual
+\[
+ H_7(t)=(1-w)(1-E_4/35+5ts/126)+w(1-E_5/21+(t/42-20/21)s)
+\]
+is concave in \(t\) holding the spectral data fixed. For \(t>8\) use the bound with \(t\) reduced to 8 on the right sides.
+
+\subhead{The residual inequalities}We verify all three signs by a reduction to equal nonzero eigenvalues. In the eigenvalues \(\lambda_i\ge0\) of \(A\) with sum \(p\), \(s=\binom{p}{2}-e_2(\lambda)\), \(E_j=e_j(2-\lambda_i)\). Each of \(H_5,H_7(1),H_7(8)\) is symmetric multiaffine. Among minimizers on the simplex choose one of smallest support. At fixed sum of two positive coordinates the expression is constant plus a multiple of their product. If the coordinates are unequal, stationarity forces the multiple to vanish, allowing a reduction of support. Thus the positive entries are all \(p/k\) for some \(1\le k\le p\). Substitute \(s=p(p-k)/(2k)\) and
+\(E_j=[X^j](1+(2-p/k)X)^k(1+2X)^{p-k}\).
+The residuals in increasing \(k\) are
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(k\)&1&2&3&4&5&6&7\\
+\midrule
+\(H_5\)&\(134/7\)&\(1/8\)&\(17/126\)&\(411/7168\)&0&--&--\\
+\(H_7(1)\)&\(6383/324\)&\(7327/3888\)&\(1033/1458\)&\(29821/82944\)&\(558659/3037500\)&\(15743/209952\)&0\\
+\(H_7(8)\)&\(761/27\)&\(143/162\)&\(25/81\)&\(2555/13824\)&\(26072/253125\)&\(95/2187\)&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves absolute dominance on the pentagon and heptagon, in particular for \(D_{10}\) and \(D_{14}\).
+
+\subhead{Three letters}For \(S_3=D_6\) use the following direct argument. For \(C\succeq0\), \(M_{S_n}(f_C)\succeq\det(C)I\). Factor \(C=T^*T\) with \(T\) upper triangular, by Gram--Schmidt or a positive definite limit. In the ordered tensor Gram of permuted columns, the bijective coordinate words each occur only on their own corresponding permutation by upper triangularity and equality of the sums of the indices. They contribute \(\det C\) on the diagonal, with the other words giving a positive Gram. Concretely, for label \(g\) take the conjugate column tensor in order \(g^{-1}(1),\ldots,g^{-1}(n)\). Its inner product with the corresponding tensor for \(h\) is \(f_C(g^{-1}h)\), as in \sref{sec:positive}. For a correlation \(A\) of order three put \(C=2I-A\). If \(C\succeq0\), conjugating \(M(f_C)-\det(C)I\) by the diagonal signs gives \(P(A)I-M(f_A)\), since all nonidentity permutations have one nontrivial cycle. Otherwise \(C\) has exactly one negative eigenvalue and nonnegative others by \(\tr A=3\). The standard two-dimensional block satisfies
+\[
+ P(A)-\tr F_{\rm std}=(\det A-3\det C)/2\ge0
+\]
+by the character values \(2,0,-1\) on identity, transpositions and three-cycles (subtract constants from the point action). This block is positive, so its norm is bounded. Trivial and sign give \(P,\det A\le P\), respectively, and the squared degrees exhaust six.
+
+\subhead{Composite polygons}For a composite \(m\) in the polygon action take residue classes modulo the smallest prime \(p\mid m\), of size \(a=m/p\). The cell kernel embeds in a disjoint product of smaller polygon groups since its maps are translations or reflections in each residue class. Use induction. For \(p=2\) the image is regular. For \(p\ge5\), \((1+a)^{(p-1)/2}\ge 2p\) since \(a\ge p\). For \(p=3\), \(a\ge5\) also suffices by \eqref{eq:matching}. The only residual case is \(m=9\). Here the quotient can have order six and the one-edge estimate gives only four. We prove the frame bound for \(D_{18}\) inside the full wreath action.
+
+\subhead{The nonagon}Take three cells of size three, allowing the full \(S_3\) internally and on cells. Two cells already have the vector bound by \eqref{eq:matching}. Use conjugated roots throughout this frame calculation, so the marginal is taken on the same space as the frame. The frame \(X=\sum_g |v_g\rangle\langle v_g|\) of ordered permuted tensors has the same nonzero spectrum as its Gram (the products of a synthesis matrix and its adjoint in the two orders). Distinguish one cell with normalized first marginal \(\rho\), permanent \(P_0\), and normalized internal frame \(U=X_0/P_0\preceq I\). Put \(S=(I+18\rho)^{1/6}\), \(B=(S^{-1})^{\otimes3}\). For the complementary six roots, applying \(S^{1/2}\) increases their permanent by a factor at most \(1+18\tr (\rho\rho_{\rm rest})\) by the slot arithmetic mean in the eigenbasis of \(\rho\). By the one-slot term in the expansion preceding \eqref{eq:cut} the new permanent is at most \(P/P_0\). Undoing this scaling in the two-cell frame therefore bounds the full frame divided by \(P\) by \(\sum_i U_{(i)}\prod_{j\ne i}B_{(j)}\), on grouping by the position of the distinguished cell.
+
+For \(l\ge1\), \(\|U^{1/2}B^lU^{1/2}\|=\|B^{l/2}UB^{l/2}\|\le\tr (\rho S^{-3l})\) by the \(S_3\) bound on the transformed roots and the same slot arithmetic mean. The sum of these majorants is
+\[
+ \sum_{\lambda>0}\frac{\lambda}{\sqrt{1+18\lambda}-1}
+ =\sum_{\lambda>0}\frac{1+\sqrt{1+18\lambda}}{18}
+ \le (1+\sqrt7)/6<1
+\]
+by concavity after padding to three eigenvalues. Thus \(U\) annihilates the \(B=1\) subspace by summability. Summing the geometric series including \(l=0\) on its complement gives \(U\preceq2(I-B)\) by conjugation with \((I-B)^{-1/2}\) and equality of the two product norms. Replacing \(B\) in distinct tensor factors by \(I-U/2\) bounds the frame ratio by the maximum of \(\sum_i u_i\prod_{j\ne i}(1-u_j/2)\) on the unit cube. At its maximizing vertex the value is zero or \(k2^{1-k}\le1\), by multi-affinity. This settles \(m=9\).
+
+Finally every transitive action of a dihedral group is a coset action. If its point stabilizer lies in the rotations it is normal and the image regular. Otherwise the rotations act transitively modulo their intersection with the stabilizer, and a stabilizing reflection inverts their cyclic order, giving the polygon action. The one- and two-point images are immediate. Apply disjoint products and compression to conclude for arbitrary actions.
+
+\subsection{Order four and the point representation}\label{sec:four}
+We claim \(\|M_{S_4}(f_A)\|=P(A)\) for every PSD input. The constant vector gives the lower bound. It suffices to treat singular correlations \(E\). Indeed subtract \(\lambda_{\min}(A)I\), then add back the diagonal increments one at a time. In \(P I-F_R\), writing \(F_R=F_{f_A}(R)\), an increment at \(i\) contributes that increment times the same difference on the deleted minor under the restricted point-stabilizer representation. This follows by collecting permutations fixing \(i\), and is positive by \sref{sec:regular}. A zero row is immediate and diagonal scaling multiplies all monomials by the same factor.
+
+The irreducibles are trivial, sign, the standard point complement \(V\), its sign twist \(V'\), and the two-dimensional point complement \(U\) on the three partitions into two pairs. The two actions are doubly transitive, so their permutation character has squared norm two by counting orbits on ordered pairs (the average number of fixed pairs counts each orbit once by orbit-stabilizer). Removing constants gives norm one. The transposition distinguishes \(V,V'\), and the squared degrees sum to 24. If \(2I-E\succeq0\), the signed diagonal-complement identity in \sref{sec:regular} for three letters works with the added nonnegative correction
+\[
+ 2\sum_{d\text{ double transposition}} f_E(d)(I-R(d))
+\]
+to the signed conjugate of \(M(f_{2I-E})-\det(2I-E)I\) in the regular model, where \(R\) denotes right translation. Indeed the double transpositions account for exactly the extra even number of nontrivial cycles. Each is an involution with nonnegative weight. The sign character has sum \(\det E\le D(E)\le P(E)\) by the triangular factorization, since a column norm is at least the modulus of its diagonal entry.
+
+Otherwise write the eigenvalues as \(a\ge b\ge c\ge0,0\), with \(a>2,\ a+b+c=4\). Set \(m=\sum_{\{ij,kl\}}|E_{ij}E_{kl}|^2\) on the three pairings and \(D_2=\det(2I-E)\le0\). Then
+\begin{equation}\label{eq:capfour}
+ \begin{aligned}
+ P-\tr F_U&=-3D_2/2,\\
+ P-\tr F_{V'}&=\tr E^2-6+2m-D_2/2,\\
+ P-\tr F_V&=4m+4-\tr E^2-3D_2/2 .
+ \end{aligned}
+\end{equation}
+For \eqref{eq:capfour}, let \(1,q,m,h,l\) be the sums of monomials over the identity, transpositions, double transpositions, three-cycles and four-cycles, respectively. Then \(2q=\tr E^2-4\). In this order the character rows of \(U,V',V\) are
+\[
+ (2,0,2,-1,0),\qquad (3,-1,-1,0,1),\qquad (3,1,-1,0,-1).
+\]
+Substitute \(0=\det E=1-q+m+h-l\) and \(D_2=1-q+m-h-l\). The eigenvalues give
+\[
+ \begin{aligned}
+  2(\tr E^2-6)&=(a-2)(3a-2)+(b-c)^2,\\
+  4-\tr E^2-3D_2/2&=4(a-3)(a-1)+(3a-4)bc.
+ \end{aligned}
+\]
+Positivity of each Fourier matrix proves the bounds for \(U,V'\), and for \(V\) when \(a\ge3\). The one-dimensional blocks are immediate.
+
+In \(2<a<3\) it remains to prove \(N(E)\succeq0\) for
+\[
+ F_{ij}=E_{ji}\per E[\widehat j,\widehat i],\qquad N(E)=P(E)I-F.
+\]
+The minor deletes row \(j\), column \(i\). This is the point action by fixing the arrow \(j\to i\), so \(N\) is Hermitian and kills constants. Permuting labels, conjugating the whole matrix and changing individual phases preserve the question. Put \(r_i=\sum_{j\ne i}|E_{ij}|^2\) and let a two-pair cut be the sum of squared moduli across its two sides.
+
+\subhead{A two-pair cut of size at most \(1/5\)}
+
+Relabel and rephase so that \(E=\left(\begin{smallmatrix}B_h&C\\C^*&B_t\end{smallmatrix}\right)\), \(B_x=\left(\begin{smallmatrix}1&x\\x&1\end{smallmatrix}\right)\), \(0\le h\le t\le1\), \(s=\|C\|_F^2\le1/5\). We have
+\begin{equation}\label{eq:cutfour}
+                      (1-h^2)(1-t^2)\le(1+ht)s.
+\end{equation}
+If \(t=1\) this holds. Otherwise singular positivity and indefiniteness of \(2I-E\) imply that \(B_h^{-1/2}CB_t^{-1/2}\) has norm one and \(B_{-h}^{-1/2}CB_{-t}^{-1/2}\) has norm greater than one by the Schur complement. Their squared Frobenius norms sum to more than two. In simultaneous eigenbases the coefficient of each squared cross entry in this sum is \(2(1\pm ht)/((1-h^2)(1-t^2))\), proving \eqref{eq:cutfour}.
+
+Write \(K=CB_t C^*,\,p=\per C,\ C^\sharp_{ij}=C_{1-i,1-j},\ J=\operatorname{diag}(1,-1)\), with local indices 0 and 1. Expanding the minors in the point action by the number of crossings gives
+\[
+ \begin{aligned}
+ F_{01}&=h^2(1+t^2)+h K_{01},&
+ F_{23}&=t^2(1+h^2)+t(C^*B_hC)_{01},\\
+ F_{01\mid23}&=\bar C\circ(B_h C B_t+p\bar C^\sharp).
+ \end{aligned}
+\]
+where the last subscript indicates the upper right block. In the latter formula fixing a crossing leaves either one reverse crossing with the two internal weights, or the other forward entry and both reverse entries. Write \(u=(1,1,0,0)^T,v=(1,-1,0,0)^T,w=(0,0,1,-1)^T\) and \(\langle X,Y\rangle_B=\tr (X^*B_h Y B_t)\). Summing and differencing rows and columns in the displayed formulas, using \(N\mathbf1=0\), yields
+\[
+ \begin{aligned}
+ q:=u^*Nu&=\|C\|_B^2+2|p|^2,&
+ v^*Nu&=\langle JC,C\rangle_B,\\
+ w^*Nu&=-\overline{\langle CJ,C\rangle_B},&
+ v^*Nv&=q+4\Re F_{01},\\
+ w^*Nw&=q+4\Re F_{23},&
+ v^*Nw&=-\langle JCJ,C\rangle_B-2p\,\overline{\det C}.
+ \end{aligned}
+\]
+
+If \(h\ge1/2\), \eqref{eq:cutfour} implies \(t>2/3\), since otherwise one would have \(25/81\le13/45\). Eliminate \(q\) in this three-vector form by the Schur complement. For \(q=0\) both couplings vanish by Cauchy--Schwarz, and take the lower block directly. From \(\|C\|_B^2-\|JC\|_B^2=4h\Re K_{01}\), \(|K_{01}|\le(1+t)s/2\), the first remaining diagonal is at least \(4h[h(1+t^2)-(1+t)s]\), using \(|v^*Nu|^2/q\le\|JC\|_B^2\) when \(q>0\). Exchange pairs for the other diagonal. The mixed entry is bounded in modulus by \(2(1+h)(1+t)s+s^2/2\) since each of the four squared \(B\)-seminorms is at most \((1+h)(1+t)s\) and \(|p|,|\det C|\le s/2\). Dividing by \((1+h)(1+t)\) gives diagonal lower bounds \(14/45,128/225\) and off-diagonal upper bound \(51/125\) by increasing \(x/(1+x)\) and \((1+x^2)/(1+x)\) for \(x\ge1/2\). The product exceeds the squared upper bound.
+
+If \(h\le1/2\), \eqref{eq:cutfour} gives \(t^2\ge3/5\). Modulo constants write the vector as \((x_0,x_1,0,0)+zw\), \(x=(x_0,x_1)^T\). Let \(M\) be the leading two-by-two block of \(N\), and \(C_i\) the rows of \(C\). Put \(m_i=K_{ii},\,m_i'=C_i JB_t JC_i^*,\,m=\sum m_i,\,m'=2s-m\). Define
+\[
+ U^2=\sum m_i|x_i|^2,\qquad V=h\sqrt{1+t^2}|x_0-x_1|,\quad
+ L=|p|\|x\|,\qquad k=\sqrt{m/(1+t^2)} .
+\]
+The point formulas give
+\[
+ \begin{aligned}
+ x^*Mx&=x^*(B_h\circ\bar K)x+
+ (h^2(1+t^2)+2h\Re K_{01})|x_0-x_1|^2+L^2\\
+ &\ge(1-h)U^2-2kUV+V^2+L^2.
+ \end{aligned}
+\]
+Use \(\sqrt{m_0m_1}|x_0-x_1|\le\sqrt m U\) and \(|K_{01}|\le\sqrt{m_0m_1}\). The signed two-crossing sum on row \(i\) is \((C_i+h C_{1-i})B_t JC_i^*\). Its modulus is at most \(\sqrt{m'_i}(\sqrt{m_i}+h\sqrt{m_{1-i}})\). In the \(h\) term use \(|x_i|\le|x_{1-i}|+|x_0-x_1|\). Summing by Cauchy--Schwarz and bounding the four-crossing term by \(|p\det C||x_0-x_1|\) gives
+\[
+ |(x,0,0)^*Nw|\le \sqrt{m'}((1+h)U+kV)+sL/\sqrt2.
+\]
+The preceding quadratic form in \(U,V,L\) is positive definite since \(k^2\le5m/8,\ m\le2/5\). Inverting its two-dimensional block bounds the squared mixed entry by
+\[
+ \left(m'\frac{(1+h)^2+(3+h)k^2}{1-h-k^2}+s^2/2\right)x^*Mx\le(91/50)x^*Mx .
+\]
+For the last step use \(m'\le2/5-m\) and
+\((9/5)(1/2-5m/8)-(2/5-m)(9/4+35m/16)=m/4+35m^2/16\).
+Meanwhile \(w^*Nw\ge4t^2(1+h^2)-2t(1+h)s\ge2+(12h^2-2h)/5\ge119/60>91/50\). Completing the square in \(z\) proves the claim.
+
+\subhead{A weakly coupled singleton}
+
+Now every two-pair cut is at least \(1/5\). If the smallest \(r_i\le1/5\), label that vertex 0. Put \(G=E[\{1,2,3\}]\), \(\gamma_i=E_{0i}\) for \(i>0\), and let \(u_i\) be unit Gram vectors. For \(\{i,j,l\}=\{1,2,3\}\) form \(t_i=\gamma_i u_j u_l\) in symmetric polynomial space, \(v=\sum_i t_i\), and \(b_i=u_i\otimes(\gamma_j u_l+\gamma_l u_j)\) in ordinary tensor space. The polarized single-root identity of \sref{sec:chollet} gives, for \(H=\overline{N(E)}\),
+\[
+ H_{00}=\|v\|^2,\quad H_{i0}=-\langle t_i,v\rangle,\qquad
+ H_{\{1,2,3\}}=\overline{N(G)}+\|v\|^2I-\operatorname{Gram}(b_i).
+\]
+Indeed differentiating \(u_1u_2u_3\) in direction \(u_0\) gives \(v\), and differentiating the product missing \(i\) gives the second factor of \(b_i\). Apply this to the permanent minors in the point formula. The trace bounds \(\sum\|t_i\|^2\le2r_0,\ \sum\|b_i\|^2\le4r_0\) follow by the two-vector permanent and the squared triangle inequality. Shift a test vector by constants to have its last three entries in \(\mathbf1^\perp\). Eliminating its first coordinate costs at most \(2r_0\) times the squared norm of these three entries by the projection onto \(v\), with zero cost if \(v=0\). Thus the assertion holds when the smaller eigenvalue of \(N(G)\) on \(\mathbf1^\perp\) is at least \(6r_0\).
+
+\subsection{Two rational sum-of-squares certificates}\label{sec:sos}
+
+Let \(W\) have rows \((1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1)\), divided by two. It is an isometry from \(\mathbf1^\perp\) onto three-space. The target polynomial matrix is \(W N(E) W^T\). The first region has all pair cuts and singleton degrees at least \(1/5\). The second has minimum \(r_0\le1/5\), all pair cuts at least \(1/5\), and in the preceding singleton calculation the smaller eigenvalue \(x<6r_0\). With the other eigenvalue \(y\ge x\ge0\) by the \(S_3\) proof, the polynomial
+\[
+ g_0=6r_0\tr N(G)-3\det N(G)[\{1,2\}]
+     =6r_0(x+y)-xy
+\]
+is nonnegative. Here the displayed minor uses the first two of the three labels and the identity follows by diagonalizing with normalized constant null vector, also when the rank is at most one.
+
+The two certificates in \texttt{verify.py} use the following polynomial identity. Use independent formal variables on the six upper edges in lexicographic order and the six reverse edges, with conjugation swapping the halves. In both regions the allowed positive matrices or scalar polynomials are
+\[
+ 1,\ E,\ 3I-E,\ E(3I-E),\ \tr E^2-6,\ -\det(2I-E),
+ \ \det(3I-E),\ c_{01\mid23}-1/5 .
+\]
+Here \(c\) denotes the cut. Positivity follows from the spectral window and \eqref{eq:capfour}. In the first region also use the two second compounds of \(E,3I-E\), positive as exterior powers of positive operators, and \(r_0-1/5\). In the second use \(1/5-r_0,r_1-r_0,g_0\). The two symmetry groups consist of permutations of all labels or of the last three respectively, each also allowing simultaneous complex conjugation. They act on \(E\) by relabelling and on \(\xi\in\mathbb C^3\) by \(W P_\pi W^T\), with conjugation on both when selected.
+
+Each embedded block supplies a real symmetric rational matrix \(M\), a choice \(C\) of one of the listed matrices and a list \((u_i,m_i,a_i)\) of matrix indices, formal monomials and test-coordinate indices. Its polynomial is
+\[
+             \sum_{i,j} M_{ij}\overline{m_i\xi_{a_i}}\,
+                            C_{u_i u_j}\,m_j\xi_{a_j}.
+\]
+This is nonnegative by the Schur product theorem once \(M\succ0\). Add the stored free terms \(\det(E)c\,m\bar\xi_a\xi_b\), zero on the singular locus. The average of the resulting polynomial over the indicated symmetries equals \(\xi^*W N(E)W^T\xi\).
+
+The function \texttt{order\_four} checks this last identity by expanding every term, including all free terms, and comparing all coefficients after multiplying the target by the group order. No sampling or optimization occurs. The exact data are embedded in \texttt{SOS\_DATA}. The following counts specify the two identities.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Region & Blocks & Bareiss pivots & Symmetries & Before averaging & After\\
+\midrule
+All cuts large & 80 & 1,065 & 48 & 1,810 & 108\\
+Small singleton & 149 & 1,527 & 12 & 1,818 & 108\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count nonzero coefficients. To check strict positivity clear denominators by a positive common multiple. The symmetric fraction-free update \(A_{jl}\gets(A_{ii}A_{jl}-A_{ij}A_{il})/p\) on the trailing upper triangle uses the preceding pivot \(p\), initially one. Inductively the entries are bordered minors of the eliminated leading block, since for an invertible leading block each such minor is its determinant times the corresponding Schur complement entry. Taking the next Schur complement gives exactly the update. Thus positive successive pivots are positive leading minors, proving strict positivity by elimination. This proves the asserted \(S_4\) inequality and, by compression, all subgroups through degree four.
+
+\subsection{The singleton estimate in degree five}\label{sec:five}
+For every Gram matrix of order five we have
+\[
+                 \|M_{S_5}(f_A)\|\le(3/\sqrt5) P(A).
+\]
+Distinguish a unit root \(u\). Set \(s=5^{1/4}\), \(T=I+(s-1)uu^*\). Expand the polynomial of the other four roots in powers of the coordinate along \(u\). A component of degree \(j\) in that coordinate has its squared norm multiplied by \(s^j\le1+j\) under \(T^{1/2}\), by the endpoint chord on \(0\le j\le4\). Multiplication by \(u\) costs exactly \(1+j\). Apply the four-letter bound to the transformed list and undo the change in the frame, grouping by the position of \(u\). Just as in \sref{sec:regular} the normalized frame is at most \(\sum_i(uu^*)_{(i)}\prod_{j\ne i}(T^{-1})_{(j)}\). On a tensor with \(j\) positions in the line it has eigenvalue \(js^{1-j}\), with maximum \(3/\sqrt5\) by successive ratios.
+
+If the projectors \(v_i v_i^*\) are linearly dependent, the even frame is exactly half the full one. Twice the former minus the latter is the alternating sum of the tensor products of the five projectors, zero by multilinearity. This applies at rank at most two because their span has dimension at most four. Hence \(A_5\) has the vector bound in that range. The diagonal-increment argument of \sref{sec:four} using \(A_4\) reduces the remaining \(A_5\) question to singular ranks three and four. The violating example on \(S_5\) in \sref{sec:spectra} has rank two, so restriction to \(A_5\) removes its violation.
+
+\subsection{A nine-point obstruction}\label{sec:nine}
+For \(n\) plane vectors \(v_i=(a_i,b_i)\) and \(k\le n/2\), sum over unordered matchings of \(k\) disjoint pairs of distinct indices. Define
+\[
+ R_k=\sum_M\ \prod_{\{i,j\}\in M}|a_i b_j-a_j b_i|^2
+                 \prod_{h\ {\rm unmatched}}|a_h|^2 .
+\]
+In the tensor space take the product \(y_M\) of \(e_0\otimes e_1-e_1\otimes e_0\) at each pair and \(e_0\) at each unmatched position. Choose either orientation consistently within each pair. The sum \(Y=\sum_M y_M y_M^*\) commutes with every slot permutation, since reorientation changes only a sign. Its trace is \(n!/[k!(n-2k)!]\), by multiplying the matching count by \(2^k\). For the frame \(X\) from the \(G\)-orbit of the ordered tensor of conjugate vectors, \(\tr (YX)=|G|R_k\) by this invariance and contraction with each \(y_M\). Thus
+\[
+            \|M_G(f_A)\|=\|X\|\ \ge\ |G|\,k!(n-2k)!\,R_k/n!.
+\]
+The matrix \(Y\) is supported on the permutation module \(C_k\) spanned by coordinate words with \(k\) ones. The argument uses only its positivity and invariance.
+
+Take \(n=9,\ k=4\) and the nine vectors
+\[
+              (1,0),\qquad (3,2z),\ (1,2z)\quad(z=1,i,-1,-i).
+\]
+Their polynomial is \(81X^9-1312X^5Y^4+256XY^8\), giving \(P=9980737920\). Here \(R_4=915898368\). One explicit evaluation sums over each choice of unmatched index with weight \(|a_h|^2\), then over partners of the least remaining index recursively, multiplying by the displayed squared determinants. There are \(9\cdot7\cdot5\cdot3=945\) terms. An independent computation expands in the four-subset coordinates \(w_S=\prod_{i\in S}b_i\prod_{i\notin S}a_i\). For \(j=|S\setminus T|\) the entry \(Y_{S,T}\) is \((-1)^j j!(5-j)!\). Indeed the \(j\) elements on each side of the symmetric difference must be matched to each other across the two sides, and the \(4-j\) common elements inject into the \(5-j\) outside the union. Each differing pair reverses sign. Both integer sums and an independent permanent recurrence are checked by the verifier. Hence
+\[
+             \|M_{A_9}(f_A)\|\ \ge\ 12R_4=10990780416
+                      =\frac{9540608}{8663835}P>P.
+\]
+Embedding \(A_9\) on nine letters and padding by orthogonal singletons proves failure on every natural \(A_n\) for \(n\ge9\). In fact the ratios are unbounded, since \(r\) disjoint copies give a subgroup \(A_9^r\le A_{9r}\), the principal matrix on this subgroup is the tensor power, and the permanent of the disjoint sum multiplies. This is a lower bound for the single-copy norm. The graph bound of Theorem~\ref{thm:square} still holds for all these examples.
+
+\subsection{Exact spectral comparisons}\label{sec:spectra}
+To compare the norm on a single group with the two norms on the diagonal subgroup, we compute all three on explicit inputs. The five-letter example realizes the failure discovered by Shchesnovich \cite{Shchesnovich2016}. We use the small matrices from \cite{WuPeng2026ImprimTrace}. Drury's order-seven counterexample \cite{Drury2016} concerns the Bapat--Sunder question \cite{BapatSunder1986}.
+
+Use the following inputs. In degree three take \(3I-J\), where \(J\) is all ones. In degree five use
+\[
+ A_{ij}=2+3\bar\alpha_i\alpha_j,\quad
+ \alpha=(0,1,i,-1,-i),\qquad A'=1000A+e_0e_0^* .
+\]
+In degree four delete index 0 of \(A\), and in degree six use \(A\oplus[1]\). For the explicit order-seven fifth-root-of-unity Gram matrix use the vectors
+\[
+ (1,0),\quad (0,1),\quad (1,\zeta^j)\quad(0\le j<5),\qquad
+                  \zeta=\exp(2\pi i/5).
+\]
+These are positive by construction. For \(A'\) take monomial units \(10^{12}\) and squared units \(10^{24}\). Each monomial is divisible by the indicated unit since at least four entries are multiples of 1000. Other units are one.
+
+Write \(L=\|M_G(f_A)\|,\ U=\|M_G(f_A^2)\|,\ V=\sum_G|f_A|^2,\ W=\sum_G f_A^2\) for the matrix in a row. For the conjugate pair \(V\) is the norm by the positive constant row sum and the triangle inequality. Thus \(U/P^2,V/P^2\) are the two paired norm ratios, with common Schur upper bound \(DL/P^2\). Use \(q(b,c)=(b+\sqrt{b^2-4c})/2\) and abbreviate
+\[
+ \begin{aligned}
+ u&=q(3543552,2792778891264),\\
+ l&=q(8066304,5972963328),\\
+ u'&=q(3546725401152,2798425995042196035182592).
+ \end{aligned}
+\]
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single-copy and paired spectra. The last column is the constant-vector eigenvalue for the equal pair.}\label{tab:spectral}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Group & \(P\) & \(D\) & \(L\) & \(U\) & \(V\) & \(W\)\\
+\midrule
+\(S_3\) & 12 & 8 & 12 & 78 & 78 & 78\\
+\(S_4\) & 2328 & 625 & 2328 & 847896 & 963096 & 847896\\
+\(A_4\) & 2328 & 625 & 1164 & 459648 & 481548 & 423948\\
+\(S_5\) & 7728 & 1250 & 8064 & 4319328 & 7706208 & 4319328\\
+\(A_5\) & 7728 & 1250 & 4032 & \(u\) & 3853104 & 2159664\\
+\(S_5,A'\) & 7730328 & 1250625 & \(l\) & 4322720431896 & 7710061347096 & 4322720431896\\
+\(A_5,A'\) & 7730328 & 1250625 & \(l/2\) & \(u'\) & 3855030673548 & 2161360215948\\
+\(S_6\) & 7728 & 1250 & 8064 & 4319328 & 7706208 & 4319328\\
+\(S_7\) & 1440 & 32 & 2100 & 11880 & 49480 & 11880\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \(S_5\) row gives \(8064>7728\). Padded by orthogonal singletons, the same violation is a principal submatrix in every \(S_n\) for \(n\ge5\), with unchanged permanent. In contrast, the two paired ratios on \(S_5\) are \(44993/622104\) and \(80273/622104\). In the \(S_7\) row, \(V=49480>32\cdot1440=DP\), so even \(M^2\preceq PM\) would be false on the diagonal entries. The \(A_4\) row has \(U>W\), showing why a computation of the trivial eigenvalue alone would miss a paired maximum.
+
+\subhead{Compression without loss of the top eigenvalue}
+For a Gram of rank at most \(r\), the coefficient in \sref{sec:positive} comes from the slot action on words of length \(n\) over \(r\) letters. If the Fourier matrix on an irreducible \(R\) is nonzero, the averaging projection for the slot action tensored with \(R\) is nonzero. Its invariant tensors are intertwiners from the dual of \(R\) into the slot space by contraction on \(R\). Thus that dual occurs, and \(R\) occurs too by complex conjugation of the real slot matrices. All statements apply after restriction to any \(G\).
+
+In fact one need only use words whose counts are as equal as possible in one fixed order. Projection to some count space is nonzero on an occurring irreducible and hence injective there. If a letter occurs \(a\) times and another \(b\) times with \(a-b\ge2\), the equivariant sum \(E\) of all single replacements from the former to the latter is injective on this count space. Its adjoint reverses the replacement and \(E^*E-EE^*=(a-b)I\), since replacements at distinct sites cancel. Iterate, strictly decreasing the sum of squares of the counts, and permute the alphabet. This proves the assertion without any dimension truncation of an active Fourier block.
+
+In the resulting matrix the term in row \(w\), column \(w\circ g\), is \(f_A(g)\), summed over \(g\). For \(L\) use \(r=2\) except \(r=3\) on \(A'\). For \(U\) use the Gram \(A\circ A\), of rank at most three for the unperturbed inputs by the symmetric square of a plane, and at most four for \(A'\) since only the first diagonal changes relative to a multiple of \(A\circ A\). In degree six both calculations reduce directly to degree five. Terms outside the stabilizer of the last point vanish, so the full regular matrix splits into copies on left cosets, with the same norm.
+
+\subhead{Cyclotomic arithmetic and Hessenberg reduction}
+
+In degree seven, and for the square of \(A'\), split further by the rotation \(h\) of the last \(m=5,4\) labels respectively. The weight is invariant under conjugation by \(h\), checked on every group element. The balanced word orbits are free, also checked. In the mode in which the slot action of \(h\) has eigenvalue \(\xi^k\) for \(\xi=\exp(2\pi i/m)\), a vector takes values at \(v\circ h^j\) equal to its value at \(v\) times \(\xi^{kj}\). Thus an entry in representative coordinates is
+\(\sum_j H_{w,v\circ h^j}\xi^{kj}\), where \(H\) is the word matrix. Both basis normalization factors cancel because all orbit sizes are equal. In particular each resulting block is Hermitian positive semidefinite.
+
+All characteristic polynomials here are integral. The Gaussian integer case follows from reality of the coefficients. For the pentagon, the automorphism \(\zeta\mapsto\zeta^2\) permutes the weights by relabelling the pentagon \(j\mapsto2j\). This permutation \(s\) conjugates \(h\) to \(h^2\), and the weight covariance is verified term by term on \(S_7\). Applying the automorphism sends the mode \(k\) subspace to mode \(2k\) and the full matrix to its conjugate by the slot permutation \(s\). Undoing that conjugation sends mode \(2k\) back to mode \(k\), since \(2\) is invertible modulo five. The polynomial is therefore fixed by the generator of the four automorphisms. Indeed \(1+X+\cdots+X^4\) is irreducible by translating \(X\) by one and reducing modulo five (a monic integral factorization would make both constants divisible by five although their product is five). In the basis \(1,\zeta,\zeta^2,\zeta^3\) the fixed integral combinations are exactly the integers.
+
+The verifier computes the characteristic polynomial of each block over a finite ring using a root of the corresponding cyclotomic polynomial. It verifies the root equation and every pivot inverse is a unit. No primality assertion enters. For dimension \(d\) and trace \(t\) the coefficients in absolute value are bounded by \(\prod_i(1+\lambda_i)\le(1+t)^d\) by positivity. The modulus is greater than twice this bound, so lifting each coefficient to the centered interval recovers it uniquely.
+
+For clarity, simultaneous row and inverse column operations give an upper Hessenberg matrix \(B\) by clearing below the first subdiagonal. For the leading characteristic polynomials \(p_j\) of size \(j\), expansion down the last column with indices starting at zero gives
+\[
+ p_0=1,\qquad p_{i+1}(X)=Xp_i(X)-
+       \sum_{j=0}^i B_{ji}\,p_j(X)\prod_{a=j+1}^i B_{a,a-1}.
+\]
+Indeed the minor after deleting row \(j\) is block upper triangular with the leading \(j\) block and diagonal entries \(-B_{a,a-1}\) in the other block. Cofactor signs cancel these latter signs. This is the recurrence used in \texttt{characteristic}. The trace and squared trace moment are also compared with direct sums.
+
+For a real-rooted monic polynomial \(p\), all roots are at most \(t\) precisely when \(p(X+t)\) has nonnegative coefficients. Factorization proves necessity and positivity on \(X>0\) proves sufficiency. At an integer maximum the verifier requires this on every block and a zero constant term on at least one. At a quadratic maximum it checks the signs of \(X^2-bX+c\) at consecutive integers enclosing the larger root, removes all exact copies of the quadratic by monic division with zero remainder, requires at least one such copy, and bounds all remaining roots by the lower integer. For \(u,l,l/2,u'\) the respective lower integers are \(2360343,8065563,4032781,2361911146119\). This proves every entry in the table by finite integer operations. The same computation checks \(U\le V\le DL\) and \(V^{250}\le P^{499}D\) directly. For a second input \(I\) or \(J\), the exact norm ratios are \(D/P\) and \(L/(n!P)\), respectively. For the additional relabelled and shifted conjugate inputs in the verifier, only the trivial ratios and upper bounds on the squared norm ratios by Cauchy--Schwarz are computed.
+
+This completes the proof of Theorem~\ref{thm:pot}. It also shows that the vector version of Proposition~\ref{prop:lower} fails for every prescribed quotient. Use \(B=S_5\) there, insert the violating Gram on one copy, and give all remaining letters mutually orthogonal unit roots orthogonal to that copy. The subgroup supported on the chosen copy has the violating principal matrix.
+
+\begin{remark}[Computational exploration of \(S_m\) and \(A_m\) for \(4\le m\le8\)]
+A floating-point search comprising 884,160 evaluations found ratios about \(1.0617\) on \(S_5\) in \((3,2)\), \(1.4\) on \(S_6\) in \((3,3)\), \(1.5062\) on \(S_7\) in \((4,3)\), and \(1.9639\) on \(S_8\) in the four-subset module \(C_4\). No violation appeared in the tested cases on \(A_4,\ldots,A_8\). For comparison, the exact witness of \sref{sec:nine} gives lower bounds of approximately \(1.1012\) on \(A_9\) and \(2.2024\) on \(S_9\) in \(C_4\). The search gives heuristic guidance only and proves no unrestricted assertion for \(A_5,\ldots,A_8\).
+\end{remark}

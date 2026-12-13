@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx,enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,67,92}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdftitle={Transitive reduction, subdirect permanental dominance, and the local-degree boundary for Lieb's conjecture}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=*}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\widowpenalty=7000
+\clubpenalty=7000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Ddom}{\mathsf D}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\I}[3]{I^{#1}_{#2}(#3)}
+\newcommand{\avg}{\mathbb E}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\title{Transitive reduction, subdirect permanental dominance, and the local-degree boundary for Lieb's conjecture}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that Lieb's permanental dominance conjecture for all finite permutation groups is equivalent to its restriction to transitive groups in all degrees. A failed character inequality on several orbits yields a failed square inequality on two copies of a smaller collection of orbits. Iteration and a common translation of tensor powers turn this failure into a transitive one. Under specified companion estimates and permutation-group classification results, only four families of tests remain, with local degrees two through five and unbounded numbers of blocks. We also sharpen the square form of Chollet's inequality by a factor involving the diagonal product, establish absolute dominance for all multi-orbit diagonals with at least two faithful projections, prove a balanced binary tree operator reduction yielding vector dominance for all multi-orbit subdirect products with solvable coordinate axes (and trace dominance for all mixed-degree subdirect products of natural symmetric and alternating groups), classify the abelian quotients for which subgroup traces imply fiber-product traces on arbitrary positive-type data, and prove such a transfer for the symmetric group of degree three. An explicit rank-two Gram matrix violates vector-state dominance on the alternating group of degree nine.
+\end{abstract}
+\input{sec_01_intro}
+\input{sec_02_transitive_reduction}
+\input{sec_03_quant_chollet_square}
+\input{sec_04_goursat_abelian_s3}
+\input{sec_05_pot_boundary_A9}
+\input{sec_korbit}
+\input{sec_06_grand_unification_wall}
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\bibliographystyle{plain}
+\begingroup
+\small
+\bibliography{references}
+\endgroup
+\end{document}

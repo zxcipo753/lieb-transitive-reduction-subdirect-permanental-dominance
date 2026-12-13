@@ -1,0 +1,75 @@
+{
+  "title": "Transitive reduction, subdirect permanental dominance, and the local-degree boundary for Lieb's conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-13",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>We prove that Lieb's permanental dominance conjecture for every finite permutation group in every degree is equivalent to its restriction to transitive groups. A character inequality on a subdirect product reduces to an average of squares of projective Fourier coefficients. Each average is a genuine character value on a self-fiber product. Iterating this construction and translating tensor powers simultaneously produces a transitive witness to any failure.</p><p>Assuming specified companion results and permutation-group classification inputs, we reduce the conjecture to four families of inequalities with local degrees two through five. The number of blocks remains unbounded. For every complex Hermitian positive semidefinite matrix A we bound the permanent of its entrywise squared modulus by the permanent of A to the power 499/250 times the diagonal product to the power 1/250. This yields absolute dominance on graphs of isomorphisms between permutation groups of possibly different degrees and on all multi-orbit diagonals with at least two faithful projections.</p><p>We establish a balanced binary tree operator reduction for arbitrary multi-orbit subdirect products, deduce vector dominance whenever every coordinate axis is solvable (allowing arbitrary arity, arbitrary nonsolvable projections, and arbitrary couplings), and settle trace dominance for all mixed-degree subdirect products of natural symmetric and alternating groups. We further characterize the finite abelian quotients for which intermediate subgroup trace bounds imply the fiber-product bound for arbitrary positive-type functions, establish a corresponding theorem for the symmetric group on three letters, and exhibit an explicit rank-two Gram matrix violating vector-state dominance on the alternating group on nine letters, lowering the alternating-group failure threshold to every degree at least nine.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "permanental dominance",
+    "immanants",
+    "positive semidefinite matrices",
+    "permutation groups",
+    "subdirect products",
+    "Chollet's inequality",
+    "permanent-on-top conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25080811",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25082742",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25091733",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25112484",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25080257",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25073668",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25080716",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

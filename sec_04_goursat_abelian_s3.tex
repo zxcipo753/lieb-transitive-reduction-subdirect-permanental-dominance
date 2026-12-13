@@ -1,0 +1,264 @@
+\section{What subgroup trace tests imply on a fiber product}\label{sec:goursat}
+A graph has no kernel sum. In a general fiber product, the sums over the two kernels precede the pairing on the quotient. We first determine the consequences of positivity and subgroup tests alone. We then recover an additional reduction from the geometry of the permutation action.
+
+\subsection{Quotient Fourier transforms and the extension question}
+For \(X,Y\succeq0\), the Schur product is positive by tensoring Gram vectors pointwise. Apply this to \(X\) and \(\|Y\|I-Y\), and interchange the two roles, to obtain
+\begin{equation}\label{eq:schur}
+ X\circ Y\preceq \|Y\|\operatorname{diag}(X),\qquad
+ \|X\circ Y\|\le\min\{\max_i X_{ii}\|Y\|,\max_iY_{ii}\|X\|\}.
+\end{equation}
+For the graph the convolution is exactly the entrywise product after relabelling. Its two diagonal factors are \(D_i\). Theorem~\ref{thm:square} supplies a separate bound independent of the one-copy norms. A Loewner comparison with \((\max X_{ii})Y\) fails already at \(X=I_2,Y=J_2\).
+
+For a genuine representation on \(B_i\) let \(t_i\) be its normalized character. Write \(f_i=f_{A_i}\) for now, and put
+\[
+ z_i(q)=\sum_{\phi_i(g)=q}t_i(g)f_i(g),\qquad X_i(R)=\sum_q z_i(q)R(q).
+\]
+Each \(z_i\) is of positive type. For a coefficient of \(\pi\), summation over a coset gives \(|N_i|\langle Pv,\pi(g)Pv\rangle\), with \(P\) the kernel average, commuting with \(\pi\) by normality. This descends to the quotient. Thus the diagonal of \(M_Q(z_i)\) is exactly \(z_i(e)=I^{N_i}_{t_i|_{N_i}}(A_i)\), using the normalized character as weight, with no extra index. Equivalently it is the dimension-weighted average of the kernel constituent immanants. For the restriction of the external product, the regular character identity on \(Q\) gives
+\begin{equation}\label{eq:peter}
+ \sum_q z_1(q)z_2(q)=
+ \frac1{|Q|}\sum_{R\in\Irr Q}d_R
+       \tr \big(X_1(R)X_{\bar z_2}(R)^*\big).
+\end{equation}
+Indeed insert \(\sum_R d_R\tr (R(q)R(t)^*)/|Q|=\mathbf1_{q=t}\). The bar on the second \emph{function} is necessary with these conventions. The expression is the constant-vector eigenvalue of \(M_Q(z_1)\circ M_Q(z_2)\). It is bounded by the smaller of \(z_i(e)\|M_Q(z_j)\|\) in the two orders, or by \(\|z_1\|_2\|z_2\|_2\) using counting norms. A small kernel need not produce any strict slack, as \(A_i=I\) shows.
+
+If \(Q\) is abelian, \eqref{eq:peter} is the mean of \(I^{B_1}_{\psi_1(\lambda\circ\phi_1)}I^{B_2}_{\psi_2(\bar\lambda\circ\phi_2)}\) over its linear characters \(\lambda\), where \(\psi_i\) denotes the original character. Each term belongs to \([0,P_1P_2]\) under factor PDC. It treats an individual irreducible when the restriction is that irreducible. More generally, an ambient-invariant irreducible of this normal fiber is bounded even if extension fails. Indeed the normalized character of its induction to the product is its normalized character extended by zero. This follows by tracing the permutation of coset spaces in the induced representation. Without invariance the formula is the uniform mean of the conjugates on the normal subgroup. Invariance alone does not ensure extension.
+
+The fiber is normal in the product precisely when \(Q\) is abelian. In the quotient \(Q\times Q\), conjugation of \((q,q)\) by \((x,1)\) must preserve the diagonal for every \(x,q\), which is equivalent to commutation.
+
+\begin{example}[An invariant character without extension]Even for an abelian quotient, full inertia need not mean extendibility. Take \(B\) of order \(27\) on triples \((a,b,c)\) modulo three with product \((a+x,b+y,c+z+bx)\) against \((x,y,z)\). Map to \((a,b)\). With \(X,Z\) the ternary shift and clock and \(\omega\) the clock root, the fiber of order \(81\) has a representation
+\[
+       ((a,b,c),(a,b,d))\longmapsto\omega^{c+d} X^a Z^{2b}.
+\]
+It is multiplicative since \(ZX=\omega XZ\). Its character has modulus three on the nine central pairs and vanishes elsewhere by the clock and shift traces. Its squared character norm is \(81/81=1\), and it is invariant under independent conjugations since these preserve \((a,b)\) and fix central elements. An extension would be an irreducible product in which both central characters are nontrivial. Each degree is divisible by three since the central generator is a commutator and its determinant must be one. Their product cannot be three.
+\end{example}
+
+\begin{example}[Two different traces under a single restriction]\label{ex:split}
+Let \(H=S_3\times_{C_2} S_3\) with the sign maps. Write \(r=(123)\) and \(\omega=e^{2\pi i/3}\). On \(\langle r\rangle^2\) the characters \((r^a,r^b)\mapsto\omega^{a\pm b}\) induce two irreducibles of \(H\). Their values are \(2\) for \(a\pm b=0\bmod 3\), and \(-1\) otherwise, with value zero on odd pairs. Each has squared character norm one by summation. Together they give the restricted product of the standard characters. Odd conjugation on one side interchanges them, so neither extends. Take \(C,\bar C\) with
+\[
+ C=\begin{pmatrix}4&1&-i\\1&4&1\\i&1&4\end{pmatrix}.
+\]
+This matrix is positive definite by strict diagonal dominance. Its monomials are \(64\), three copies of \(4\), and \(i,-i\). Thus \(P(C)=76\), and the two normalized sums are \(4099,4093\), with average \(4096\). Indeed on the rotations the two nontrivial Fourier values are \(64\pm\sqrt3\), giving the mean of their squares and their product respectively. The coset sums of the trivial character are \(64,12\), with squared sum \(4240>Z(C)=4146\). This illustrates both the loss from averaging and the distinction between \eqref{eq:energy} and \eqref{eq:bessel}.
+\end{example}
+
+\begin{lemma}[Projection with a vector bound]\label{lem:projection}
+Suppose a group has image \(B_1\) on an invariant part and kernel \(N_2\) on the complement. Vector dominance of \(B_1\) and trace dominance of \(N_2\) imply trace dominance of the group. If both hypotheses are vector bounds the conclusion is a vector bound.
+\end{lemma}
+\begin{proof}
+On \(H\) multiply the normalized character by \(f_2\) and take its coset sum over \(1\times N_2\). This gives a positive-type function on \(B_1\) with value at the identity at most \(P_2\). Pairing its coefficient with \(f_1\) costs at most \(P_1P_2\). Starting with a unit-vector coefficient and vector dominance of \(N_2\) gives the vector conclusion.
+\end{proof}
+
+\subsection{The twisted spectral test}\label{sec:twisted}
+In \eqref{eq:type} and \eqref{eq:cliff} we can replace the two monomial functions by arbitrary positive-type functions. The proof of the energy identity uses the complex conjugate function in the second coordinate. We keep the same notation for normalized traces, denoting the bound on a factor by \(P_i\). On any \(E\le Q_\nu\), take unitary projective representations \(R\) of multiplier \(\alpha^{-1}\). The matrices
+\[
+                    T_R=\sum_{t\in E} a_\nu(t)R(t)
+\]
+are positive. To see this write \(f(g)=\langle v,\pi(g)v\rangle\). On the \(N\)-fixed space of \(\pi\otimes\nu\), the operators \(\pi(s_t)\otimes U_t\) act with multiplier \(\alpha\). The space is invariant by the intertwining relation. Project \(v\otimes e_j\) onto it and sum the resulting coefficients with weight \(|N|/d\) over an orthonormal basis of \(V_\nu\). This gives \(a_\nu(t)\) by expanding the kernel projection. Tensoring with \(R\) cancels the multiplier, proving positivity by averaging. In particular \(a_\nu(e)=I_\nu^N\) and \(|a_\nu(t)|\le a_\nu(e)\).
+
+Let \(\Lambda_\nu(E)=\max_R\|T_R\|\) over irreducible projective representations with this inverse multiplier. Orthogonal complements again give complete reducibility. Each inner sum of \eqref{eq:cliff} is bounded by
+\begin{equation}\label{eq:spec}
+       \min\{\Lambda_{\nu_1}(E)a_{\nu_2}(e),\
+              \Lambda_{\nu_2}(E)a_{\nu_1}(e)\}.
+\end{equation}
+Indeed multiplying the second coefficient by the multiplicity trace gives a coefficient of multiplier \(\alpha_1^{-1}\) with squared vector norm \(a_{\nu_2}(e)\). This proves \eqref{eq:spec} without assuming either coordinate extends. Also
+\[
+ \sum_{t\in E}|a_\nu(t)|^2\le \Lambda_\nu(E)a_\nu(e).
+\]
+Use the conjugate coefficient in the same argument. A trace hypothesis on the preimage of \(E\) bounds \(\tr T_R/\dim R\), since \(\widehat\nu\otimes R\) is genuine there. Generally this gives only \(\|T_R\|\le(\dim R)P\).
+
+\subsection{Abelian inertia and the twisted algebra}\label{sec:abel}
+By homogeneity normalize the two bounds to one. If the kernel bound is zero, its regular trace forces \(f_i(1)=0\), hence \(f_i=0\). We will prove the following equivalent forms of the first assertion of Theorem~\ref{thm:fiber}.
+
+\begin{proposition}\label{prop:abel}
+For an abelian group \(Q\) the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The intermediate tests imply all fiber tests, for every pair of presentations and all positive-type inputs.
+\item The conclusion holds under the tests on all subgroups of each factor.
+\item The odd part of \(Q\) is cyclic. The \(2\)-primary part has at most five nontrivial cyclic factors, at most one of order greater than two.
+\end{enumerate}
+\end{proposition}
+
+For example the result includes every elementary abelian binary quotient of rank at most five, with no assumption on the kernel types or extension obstructions. For any abelian \(Q\) one may instead check that each \emph{individual} alternating commutator, restricted to each common stabilizer in \eqref{eq:cliff} and divided by its radical, has elementary binary rank at most four, including rank zero. The trace hypotheses are needed only over inverse images of isotropic subgroups used below. If just one type extends on \(E\), its \(\Lambda\) in \eqref{eq:spec} is at most one by abelian Fourier twisting, so the trace bound on the opposite kernel suffices.
+
+There is a sharper component test. Take \(J\) to be the radical of the commutator of \(\alpha_1\alpha_2\) on \(E\). In \eqref{eq:cliff} conjugation by \(\mu(y)\) changes \(\mu(t)\) by the commutator scalar, so the trace vanishes off \(J\). It suffices to run both square bounds on \(J\), allowing a different radical there for each multiplier. In particular, if one multiplier is trivial up to phases on \(J\), the other is too. In that case only trace tests above \(J\) are needed, since the identity values in \eqref{eq:spec} are means of the linear twists there by Fourier inversion. This includes the isotropic test in \cite{WuPeng2026LogWreath}. The classification for all presentations stays sharp, since the obstructions below have cancelling multipliers.
+
+\subhead{Reduction to a matrix algebra}
+
+Let \(E\) be abelian and use additive notation. Put \(\beta=\alpha^{-1}\) and use formal symbols \(U_x\) with \(U_xU_y=\beta(x,y)U_{x+y}\), \(U_0=1\), \(U_x^*=U_x^{-1}\). These act faithfully by left multiplication on the orthonormal basis of symbols, since their images on \(U_0\) are the distinct basis symbols and multiplication is associative. The commutator \(b(x,y)=\beta(x,y)/\beta(y,x)\) is alternating and multiplicative in both inputs by commuting past a product. Set \(R=\{x:b(x,E)=1\}\). An isotropic subgroup is one on which all these commutators equal one.
+
+On an isotropic subgroup commuting symbols can be rephased to multiply genuinely. Take cyclic direct-factor generators, correct each lift by a root of its scalar power, and then take products. The elementary finite abelian decomposition used here follows, for example, by separating the primary parts using B\'ezout and splitting off an element of maximum prime-power order. A character faithful on its cyclic span extends to the whole primary group by adjoining one generator at a time and taking a root of the first power lying in the previous subgroup. Its image has order equal to the exponent, so its kernel is a direct complement. Iterate. In particular this proves the extension of invariant types across cyclic inertia quotients.
+
+Choose such phases on \(R\), adjusting the coefficients inversely. The functional \(\tau\) taking the identity coefficient is a tracial state by inspection of products, with \(\tau(T^*T)=\sum|a(x)|^2\) for \(T=\sum a(x)U_x\). In left multiplication it is the normalized trace. The projections
+\[
+ e_\lambda=|R|^{-1}\sum_{r\in R}\bar\lambda(r)U_r
+\]
+are central, orthogonal and sum to one. Each has trace \(1/|R|\). The corner \(e_\lambda\) has a basis \(e_\lambda U_x\) for one representative of each coset of \(R\), since their supports are disjoint and all other symbols there are scalar multiples. With the normalized corner trace these unitaries are orthonormal. They multiply projectively on \(E/R\). Positivity of \(T\) follows from \sref{sec:twisted} in the left regular projective representation.
+
+For each isotropic \(L\) containing \(R\), deleting terms outside \(L\) from \(T\) gives an operator between zero and identity. Indeed in the commutative algebra on \(L\) every simultaneous eigenvalue is a twisted linear-character sum. This is the normalized ordinary immanant of \(\widehat\nu\) tensored with that one-dimensional inverse-multiplier representation on \(B(L)\). This proves the assertion also in every corner. In each corner deleting terms outside an isotropic subspace of \(E/R\) is exactly restriction to its full preimage. In particular the identity coefficient in the corner lies in \([0,1]\).
+
+When condition (iii) holds, the odd part of every subgroup is cyclic and contributes no commutators. Pairings of elements of coprime orders are trivial. The 2-primary subgroup has at most five generators because its subgroup killed by two has dimension at most five. Its double is cyclic because it lies in the double of the ambient 2-primary part, which is cyclic. Thus at most one cyclic factor has order exceeding two. Every commutator has order at most two, since distinct cyclic generators include one of order two. Consequently \(E/R\) is elementary binary of rank at most five. Its nondegenerate alternating form makes that rank even. Indeed choose a pair pairing to \(-1\), split off its plane by subtracting the two pairing coordinates, and continue on the orthogonal complement. The possibilities are \(0,2,4\).
+
+\subsection{Third moments on the fifteen isotropic planes}\label{sec:planes}
+We show in each such corner, with normalized trace denoted again by \(\tau\), that \(\tau(T^2)\le1\). Rank zero is scalar. In positive rank make the nonidentity basis symbols Hermitian involutions by adjusting phases. Write \(T=xI+\sum_{v\ne0}a_v U_v\) with real coefficients. Restriction to a line gives \(0\le x\pm a_v\le1\). In rank two the bound follows from \(x^2+3\min(x,1-x)^2\le1\) by convexity on the two half intervals.
+
+\subhead{The rank-four step}In rank four we need the joint restrictions to isotropic planes. If \(x=1\) the line inequalities suffice. Otherwise write
+\[
+ I-T=(1-x)(I+B),\qquad B=\sum_{v\ne0}b_vU_v,\qquad
+ z=\tau(B^2)=\sum b_v^2,\qquad L=\lambda_{\max}(B).
+\]
+If \(z=0\) there is nothing to show. Otherwise \(L>0\) since \(\tau(B)=0\). Positivity of \(T\) gives \((1-x)(1+L)\le1\). It will suffice that \(z\le1+2L\), since then \((1-x)(1+z)\le2\), exactly the inequality obtained by expanding \(\tau(T^2)\le1\).
+
+For an isotropic plane \(J\) write \(B_J=\sum_{0\ne v\in J}b_v U_v\) and \(z_J=\tau(B_J^2)\). Its spectrum is at least \(-1\) by the upper bound on the restriction of \(T\). Taking traces of \((1+B_J)(B_J-z_J)^2\succeq0\) gives \(\tau(B_J^3)\ge z_J^2-z_J\). Each nonzero vector belongs to three such planes, since its orthogonal space has eight elements, with six choices outside its line and two choices per plane. Thus there are fifteen planes. In the cubic trace only ordered triples of distinct nonzero vectors summing to zero occur. If two anticommute their contributions cancel by interchanging the first two, since in such a triple every pair has the same commutation sign. Otherwise the triple spans a unique isotropic plane. Therefore
+\[
+ \tau(B^3)=\sum_J\tau(B_J^3)\ge\frac{(3z)^2}{15}-3z.
+\]
+On the other hand \(\tau((LI-B)(B+zI/L)^2)\ge0\) gives \(\tau(B^3)\le Lz-z^2/L\). For \(z\le1\) we are done. For \(z>1\) the function \(t-z/t\) increases on \(t>0\), and
+\[
+ \frac35z-3-\left(\frac{z-1}{2}-\frac{2z}{z-1}\right)
+       =\frac{(z-3)^2+16}{10(z-1)}>0 .
+\]
+Hence \(L>(z-1)/2\), as required. Averaging the corners proves \(\sum_E|a_\nu(t)|^2\le1\) on each common stabilizer. Applying \eqref{eq:cliff} and Cauchy--Schwarz proves \textup{(iii)}\(\Rightarrow\)\textup{(i)}. The implication \textup{(i)}\(\Rightarrow\)\textup{(ii)} is immediate.
+
+\subsection{Sharp obstructions for abelian quotients}\label{sec:counter}
+The following construction turns matrix examples into counterexamples to condition (ii). These are abstract functions, with no assertion that they are permutation monomials of PSD matrices.
+
+Suppose \(W\) has \(d^2\) elements and unitary matrices \(U_w\) forming an orthonormal basis for the normalized matrix trace, with \(U_0=I\), multiplication up to a root-of-unity cocycle \(\beta\), and nondegenerate commutator. Let
+\begin{equation}\label{eq:obst}
+ T=\sum_w a(w)U_w\succeq0,\qquad
+ \tau(T^2)>1,\qquad
+ 0\preceq \sum_{w\in J}a(w)U_w\preceq I
+ \quad\text{for every isotropic }J.
+\end{equation}
+For a surjection \(\pi:Q\to W\) pull back the cocycle to the twisted algebra on \(Q\), whose radical is \(R=\ker\pi\). In the corner for \(\lambda\in\widehat R\), identify \(e_\lambda U_q\) with \(\widetilde\lambda(q) U_{\pi q}\), using any ordinary extension of \(\lambda\) to \(Q\). This respects multiplication, adjoints and the normalized corner trace by the disjoint-support basis. Put a copy of \(T\) in \textbf{every} corner and write the resulting operator as \(\widetilde T=\sum_q c_q U_q\). Its normalized squared trace moment is unchanged. For \(L\) isotropic, the projection of this operator to the symbols over \(L+R\) lies in \([0,I]\) by \eqref{eq:obst}, since it is coordinate deletion to \(\pi L\) in each corner. Further deletion to \(L\) is the average of the automorphisms \(U_q\mapsto\gamma(q)U_q\) over characters of \(Q/L\). Thus the same interval bound holds on every isotropic subgroup. Merely pulling back the scalar coefficients with normalized counting measure would lose a factor \(|R|\) in the energy.
+
+Let \(C\) be any finite circle subgroup containing the cocycle values. Form \(B=C\times Q\) with multiplication
+\[
+      (u,q)(v,t)=(uv\beta(\pi q,\pi t),q+t),\qquad f(u,q)=\bar u\,c_q/|C|.
+\]
+This is of positive type since \(c_q=\tau(\widetilde T U_q^*)\), and \((u,q)\mapsto uU_q\) in the left regular algebra is genuine. Diagonalizing \(\widetilde T\) expresses \(f\) as a positive sum of conjugate coefficients. On the preimage of \(L\le Q\), a different central character gives zero on summing over \(C\). A matching irreducible is \(uR(q)\) with multiplier \(\pi^*\beta\). Its character vanishes off the radical \(L_0\) of the restricted commutator, since conjugation there multiplies it by a scalar different from one. On \(L_0\) its normalized character is a projective linear character by Schur's lemma. Its sum therefore lies in \([0,1]\) by the isotropic restriction. To see that all such eigenvalues are tested in the regular algebra, restrict left multiplication to the span of the subgroup symbols and rephase there to the ordinary abelian regular action.
+
+For an arbitrary subgroup \(K\le B\), a mismatch on \(K\cap C\) again gives zero. Otherwise a representation \(\sigma\) on \(K\) extends to \(KC\) by \(\sigma(ku)=u\sigma(k)\), well-defined by the matching condition. The sum on \(K\) is the sum on \(KC\) divided by \([KC:K]\), by central translation. Thus all subgroup traces pass.
+
+Pair this function with its complex conjugate on a second copy. On the fiber the phases in the product law cancel in \(((u,q),(v,q))\mapsto u\bar v\), a linear character. The normalized value is \(\sum_q|c_q|^2=\tau(T^2)>1\). Increasing \(|C|\) also makes the raw squared norm \(\sum_B|f|^2\) arbitrarily small.
+
+We now construct the three required matrices. In the clock and shift examples, \(X e_j=e_{j+1}\), \(Z e_j=\omega^j e_j\) with cyclic indices and a primitive root \(\omega\). The matrices \(X^aZ^b\) are orthonormal since a nonzero shift has trace zero and a nonconstant clock sums to zero. The commutator is the standard nondegenerate alternating pairing. Rephasing preserves these facts. In such a basis deletion to \(J\) is also the average of conjugations by the symbols in \(J^\perp\), since each symbol transforms by its commutator character and \((J^\perp)^\perp=J\) by character extension and nondegeneracy.
+
+\subhead{\(C_p^2\), \(p\) odd prime}Take \(U_{a,b}=\omega^{ab/2}X^a Z^b\) with division in the field. Then \(\sum_{a,b}U_{a,b}=pF\), \(F e_j=e_{-j}\), since summation in \(b\) requires \(j+a/2=0\). Put \(T=I-F\). Its second moment is \(2(1-1/p)>1\). On each line deletion gives \(I-p^{-1}\sum_{\text{line}}U_{a,b}\), the complement of a projection, since these phased matrices multiply genuinely along a line. All proper isotropic subgroups lie on lines.
+\subhead{\(C_4^2\)}Use the unphased \(X^a Z^b\) and \(\omega=i\). In the basis \(u_{p,t}=(e_p+(-1)^t e_{p+2})/\sqrt2\), \(p,t=0,1\), take \(v\) with coordinates \((1,\eta,\eta,1)\) in lexicographic order, \(\eta=e^{\pi i/4}\). Put \(T=4vv^*/7\). Its second moment is \(64/49\). The even subgroup \(2W\) is diagonal in this basis, with distinct joint characters, so deletion to it has diagonal \(4/7\). A primitive \((a,b)\) generates its own orthogonal complement, since it has order four and that complement has order four. Thus all other isotropic groups are contained in such a cyclic line. This generator sends \(u_{p,t}\) to \(u_{p',t'}\) times \(\eta^r\), where \(p'=p+a,\ t'=t+b\) modulo two and \(r=2bp+4t'\lfloor(p+a)/2\rfloor\). It exchanges two pairs. The square is a scalar times the nontrivial even symbol at \((2a,2b)\), so its two pair eigenvalues for the square are distinct, each occurring twice.
+
+Each pair gives two simple eigenlines with relative exponent \((r-r')/2\) modulo four, \(r'\) the reverse exponent. This exponent has parity \(ab\). The phase difference in \(v\) has parity \(a+b\), so the difference from the eigenline phase is odd in all three nonzero parity classes. The squared projection of \(v\) onto either line is \(1\pm1/\sqrt2\). Deletion to this cyclic subgroup is averaging conjugation by its generator, hence diagonal in those eigenlines, with maximum at most \(4(1+1/\sqrt2)/7<1\).
+\subhead{\(C_2^6\)}Use three tensor factors of the binary clock and shift, with Hermitian phases. Write \(Y=iXZ\). The seven matrices \(Z^{\otimes j}\otimes V\otimes I^{\otimes(2-j)}\) for \(j=0,1,2\), \(V=X,Y\), together with \(Z^{\otimes3}\), are involutions anticommuting in pairs by their first differing active slot. Their sum \(G\) has \(G^2=7I\). For \(T=(8I+3G)/11\), positivity follows from \(64>63\). Isotropic deletion keeps at most one of the seven, hence the norm is at most one. The second moment is \(127/121\).
+
+Failure of condition (iii) gives one of these quotients by the primary cyclic decomposition. This proves \textup{(ii)}\(\Rightarrow\)\textup{(iii)}, completing the classification. In particular the two-dimensional binary estimate cannot be extrapolated to arbitrary elementary abelian groups just by using more subgroup characters. The actual Gram problem outside condition (iii) is a separate question.
+
+\subsection{Testing only the endpoints}\label{sec:endpoints}
+For arbitrary finite \(Q\), with positive-type functions allowed, the tests on the full groups and the two kernels alone suffice universally if and only if \(Q=1\) or \(Q\) has prime order. Here the two ambient tests refer to all irreducibles on each factor, and likewise for the kernels.
+
+For prime order every stabilizer is trivial or full cyclic, so \eqref{eq:spec} and cyclic extension suffice. Trivial \(Q\) gives a product. If \(Q\) is nonabelian take a nonlinear irreducible of degree \(d\), which exists by completeness of linear characters only on the abelianization. In Fourier inversion prescribe \(I\) at all blocks except this one, where the first two diagonal entries become \(1\pm\epsilon\), \(0<\epsilon<1\). Inversion here means \(v(q)=|Q|^{-1}\sum_R d_R\tr (T_R R(q)^*)\). Orthogonality proves the prescription, positivity follows by diagonalization, and \(v(e)=1\). All normalized traces equal one but
+\(\sum|v|^2=1+2d\epsilon^2/|Q|>1\) by the same orthogonality. Use \(B=Q\), \(N=1\), the conjugate partner and trivial diagonal character. Even the extendible case thus fails formally.
+
+A noncyclic abelian \(Q\) has a quotient \(C_p^2\). Use the corner construction above with \(T\) equal to \(p\) times a rank-one projection. Its normalized trace is one, its second moment \(p\), and only the radical and identity restrictions are needed for the full group and kernel. Each corner is the full \(p\)-by-\(p\) algebra, so the normalized trace of its irreducible is the matrix trace divided by \(p\). This last fact follows directly from the matrix units, whose diagonal projections have equal rank and give equivalent copies of the defining module.
+
+Let \(Q\) be cyclic of composite order, \(p\) its least prime factor, \(E\) its subgroup of order \(p\), \(d=[Q:E]\ge p\). Let \(Q/E\) rotate \(d\) coordinates of \(N=C_2^d\) regularly and \(B=N\rtimes Q\). For its distinct coordinate sign characters \(\nu_j\), assign each character \(\lambda\) of \(E\) to \(\lfloor d/p\rfloor\) different indices, using disjoint sets. Put
+\[
+ f(n,t)=|N|^{-1}\sum_{j\ {\rm assigned}}\bar\nu_j(n)\bar\lambda_j(t)
+ \quad(t\in E),\qquad f=0\quad(t\notin E).
+\]
+This is positive type since \(N\times E\) is a subgroup and zero extension gives disjoint Gram blocks on its cosets. On \(N\) all traces are zero or one. For an irreducible of \(B\) only the orbit of the \(\nu_j\) can contribute, by orthogonality. On it the \(d\) spaces have equal size and \(E\) acts by a single scalar character by centrality. Its normalized sum is \(p\lfloor d/p\rfloor/d\le1\). In the conjugate self-pair construction of \eqref{eq:energy} the energy is \(p^2\lfloor d/p\rfloor/d>1\), since \(d<p(\lfloor d/p\rfloor+1)\le p^2\lfloor d/p\rfloor\).  This completes the endpoint classification.
+
+Even the kernel hypotheses matter formally. For any nontrivial \(Q\) let it permute \(|Q|\) independent binary coordinates regularly in the same semidirect construction and use just one coordinate character on \(N\), multiplied by \(|Q|/|N|\) and extended by zero. The full-group trace bound holds by orbit averaging, while the self-pair energy is \(|Q|\).
+
+\subsection{Nonabelian transfer}\label{sec:s3}
+\begin{proposition}\label{prop:s3}
+If \(Q=S_3\), trace dominance on the preimages of the cyclic subgroups on both sides suffices for the fiber. No factor vector inequality is needed. More generally for \(S_3\times C_m\), \(\gcd(m,6)=1\), trace dominance on the intermediate preimages suffices.
+\end{proposition}
+\begin{proof}
+For \(S_3\) the proper stabilizers are cyclic. Any multiplier on \(S_3\) can be removed by phases. In the scalar extension of the algebra take lifts \(R,S\) of a three-cycle and a reflection, normalized to \(R^3=S^2=1\). Then \(SRS^{-1}=\zeta R^{-1}\) with \(\zeta^3=1\). Replacing \(R\) by \(\zeta R\) makes the conjugation exact. These relations give a section by the six normal forms. This is a calculation in the quotient multiplier algebra and requires no section of the physical group.
+
+Consequently a local function \(a_\nu\), after rephasing, is positive type on \(S_3\) by \sref{sec:twisted}. Write \(x=a_\nu(e)\), \(u=\min(x,1-x)\), and \(b_j=a_\nu(r^js)\) for \(0\le j<3\). The three Fourier values on the rotations are \(a,d,e'\) with \(a\) trivial. All lie in \([0,1]\), \(a+d+e'=3x\), and \(|b_j|\le u\) with \(b_j\) real by the order-two tests. Each nonidentity rotation value also has modulus at most \(u\), by Fourier inversion applied both to the three values and to their complements. Put \(B=\sum b_j,\ F=\sum b_j\exp(2\pi i j/3)\). The trivial and sign sums are \(a\pm B\) and the two-dimensional block in the rotation eigenbasis has diagonal \(d,e'\), off-diagonal \(F,\bar F\). Positivity gives \(|B|\le a\), \(|F|^2\le de'\).
+
+Plancherel gives the energy
+\begin{equation}\label{eq:rot}
+ E_2=(a^2+d^2+e'^2)/3+\sum b_j^2
+ \le [2a^2+(3x-a)^2]/3,
+\end{equation}
+using \(3\sum b_j^2=B^2+2|F|^2\) and \(B^2\le a^2\). For \(x\le1/2\) the right side is at most one by maximizing the convex expression over \(0\le a\le1\) for fixed \(x\). For \(x\ge2/3\) use \(x^2+5(1-x)^2\le1\).
+
+For \(1/2\le x\le2/3\), one has
+\begin{equation}\label{eq:slab}
+ E_2\le [a^2+1+(3x-a-1)^2]/3+2(1-x)^2+a^2.
+\end{equation}
+Indeed \(d^2+e'^2\le1+(d+e'-1)^2\) since \((1-d)(1-e')\ge0\). Also \(\sum b_j^2\le 2u^2+a^2\). For \(a\ge u\) this is immediate. For \(a<u\), intersect the cube with the slab \(|\sum b_j|\le a\). At an extreme point at least two coordinates saturate the cube, necessarily with opposite signs, and the third has magnitude at most \(a\). A convex function attains a maximum at an extreme point. On the middle strip use \eqref{eq:slab} for \(a\le 1/3\) and \eqref{eq:rot} for \(a\ge1/3\). Both are convex in \((x,a)\). At \(x=1/2,2/3\) respectively the pairs of values for \eqref{eq:slab} at \(a=0,1/3\) are \((11/12,107/108),(8/9,23/27)\). For \eqref{eq:rot} at \(a=1/3,1\) they are \((19/36,3/4),(1,1)\). Thus \(E_2\le1\) throughout and \eqref{eq:cliff} gives the fiber comparison.
+
+For the stated product, every stabilizer splits over the coprime factors by taking powers extracting the coordinates. Commutators between the two lifted factors are scalars whose orders divide both factor orders, hence trivial. Rephase the cyclic and \(S_3\) factors separately, then take products. For any character of the cyclic factor, summing the coefficient against it gives a positive-type function on the first factor by the kernel averaging argument. Its subgroup traces on the first factor are ordinary traces of twists on the preimages of the products. Apply the preceding result or abelian Fourier inversion and then average the squared norms by cyclic Plancherel.
+\end{proof}
+
+\begin{lemma}[Small quotient lemma]\label{lem:small}
+Let \(B\to F\) be onto and suppose every preimage in \(B\) of a subgroup of \(F\) satisfies trace dominance. If \(F\) is cyclic, elementary abelian of order at most eight in characteristic two, or \(S_3\), then for every \(r\) the preimage of any subgroup of \(F^r\) in \(B^r\) satisfies trace dominance on the disjoint copies.
+\end{lemma}
+\begin{proof}
+Induct on \(r\), separating the first coordinate. Both projections contain the corresponding products of the original kernel, as do the two axes. Thus every preimage of a subgroup of the new common quotient is again a preimage in one or \(r-1\) coordinates. The trace hypotheses follow by induction. The common quotient is a section of \(F\), so it is covered by Proposition~\ref{prop:abel} or Proposition~\ref{prop:s3}. Apply the appropriate result and \eqref{eq:cut}.
+\end{proof}
+
+\subhead{Two nonabelian obstructions}
+Even all subgroup trace tests on arbitrary positive-type data do not always suffice. On \(Q=D_{22}\) of order 22 set \(v(1)=10/13\), set the other rotations to zero, and set the values on \(r^js\) to \(b_j/13\) with
+\[
+             b=(0,3,-3,3,3,3,-3,-3,-3,3,-3).
+\]
+The cyclic autocorrelations are \(90\) at zero and \(-9\) elsewhere by direct addition. The regular matrix in rotation and reflection order has diagonal blocks \(10I/13\) and off-diagonal block with rows cyclic shifts of \(b/13\), up to reversal. The squared norm of the unscaled off-diagonal block is 99 from the Gram \(99I-9J\). Hence the regular matrix is positive. On each proper subgroup the tests hold since such a subgroup consists only of rotations or is generated by one reflection (the product of distinct reflections generates the rotations). In the full group all reflections are conjugate and their values sum to zero, so every normalized trace is \(10/13\). Yet \(\sum|v|^2=190/169\). With a conjugate partner this defeats the abstract diagonal transfer. Tensoring with the constant function \(1/k\) on a central kernel of order \(k\ge2\) makes even the raw squared norm at most one without changing the quotient sums. The subgroup argument in \sref{sec:counter}, with trivial central character, preserves all tests.
+
+For \(A_4=V_4\rtimes C_3\), let \(\rho\) have diagonal action by the three nontrivial characters of \(V_4\) and cyclic permutation of their coordinates by \(C_3\). It is irreducible by transitivity on the three weights. The three linear characters and \(\rho\) exhaust the degree squares. Set
+\[
+ F=\begin{pmatrix}1&i&0\\-i&1&0\\0&0&1/10\end{pmatrix},
+ \qquad v(g)=\tfrac14\tr(F\rho(g)^*).
+\]
+Only the transform \(F\succeq0\) at \(\rho\) is nonzero, so \(v\) is positive type and passes the full-group tests. On \(V_4\) its four transforms are \(0,1,1,1/10\), which also give all smaller subgroup tests by averaging twists. A proper subgroup projecting onto \(C_3\) intersects \(V_4\) trivially, since the three nonidentity elements are cycled. Now \(v(1)=21/40\) and on the eight three-cycles the values are \(\pm i/4\). The cyclic sums are at most \(21/40+\sqrt3/4<1\). Nevertheless the trivial diagonal test with the conjugate partner is
+\(\sum|v|^2=\tr(F^2)/4=401/400\).
+These two constructions use arbitrary coefficients. Neither supplies permutation monomials violating PDC.
+
+\subsection{Removing the action on kernel orbits}\label{sec:metric}
+We return to Gram matrices. A coset moving an entire orbit must use cross entries in every one of its monomials. Reciprocal changes of metric exploit this constraint while leaving the relevant inner product unchanged.
+
+\begin{proposition}\label{prop:metric}
+Assume \(B_i\) transitive. Let \(R_i\le Q\) be the kernel of the action on the set of \(N_i\)-orbits. Suppose both induced images are regular, allowing a single point. This is automatic for abelian \(Q\), since stabilizers in a transitive abelian group all coincide. Put \(R=R_1\cap R_2\). Then it suffices to prove PDC for
+\begin{equation}\label{eq:orbitmetric}
+                     B_1(R)\times_R B_2(R).
+\end{equation}
+Consequently all abelian quotients with \(R\) satisfying Proposition~\ref{prop:abel} are covered by trace bounds on preimages of subgroups of \(R\). If \(R=1\), just PDC of the two kernels suffices. There is no rank restriction on the part of the abelian quotient acting on these orbit sets. If one axis is trivial and its projection regular, the other kernel's trace bound alone suffices.
+\end{proposition}
+
+Suppose a group \(G\) permutes a family of disjoint cells of size \(a\) and fixes the remaining set globally. Let \(K\) be the kernel of this particular cell action. Use a separate additional cell for the remaining set if nonempty. Denote the root list of cell \(i\) by \(x_i\), its permanent by \(P_i\) and write
+\[
+ W_{ij}=\inf_{D\succ0}\sqrt{P(D^{1/2}x_i)P(D^{-1/2}x_j)},\qquad
+ w_{ij}=W_{ij}/\sqrt{P_iP_j}.
+\]
+These symmetric weights are at most one, with \(w_{ii}=1\) by Cauchy--Schwarz on the reciprocally scaled symmetric tensors. Assume all roots nonzero.
+
+\begin{lemma}[Coset and matching estimates]\label{lem:metric}
+For each cell action \(\tau\) write \(v_\tau=\prod_i w_{i,\tau i}\), including the fixed remaining set as a cell when necessary. If the kernel has trace dominance, the absolute value of the normalized character sum on the coset is at most \(v_\tau\prod_i P_i\). The analogous statement holds for a unit-vector coefficient under a kernel vector bound. For a permutation of the cells, let \(k\) be the sum of \(\lfloor l/2\rfloor\) over its nontrivial cycle lengths \(l\). Then
+\[
+ \frac{P(A)}{\prod_i P_i}-1\ \ge\ \big((1+a)^k-1\big)v_\tau .
+\]
+\end{lemma}
+\begin{proof}
+Let \(v\) be the ordered tensor of conjugate roots, \(\pi\) the slot action, \(\sigma\) the testing representation, \(E\) the kernel average of \(\pi\otimes\sigma\). On a representative \(u\), the sum of the coefficients on \(uK\) for \(v\otimes e_j\) equals \(|K|\langle E(v\otimes e_j),(\pi\otimes\sigma)(u)E(v\otimes e_j)\rangle\). Allow an independent positive scaling on the destination slots of each cell on the left and its inverse pulled back to the source on the right. They commute with \(E\) because \(K\) fixes every cell, and cancel in the inner product. Apply Cauchy--Schwarz, taking the direct sum over \(e_j\) with equal weights for a trace, or a single unit vector in the vector case. The two squared norms times \(|K|\) are the kernel comparisons for the two scaled lists. Each may be made cell-orthogonal, since kernel monomials never use other entries. Their permanent bounds therefore multiply over cells. Optimizing independently gives the claim. The same calculation works with a subgroup of the cell permutation group, without choosing multiplicative representatives.
+
+When the image permutes singleton cells and the kernel is trivial, \(v_\tau=\prod_i w_{i,\tau i}\) is exactly the normalized monomial modulus. In fact \(W_{ij}\ge|\langle x_i,x_j\rangle|\) by Cauchy--Schwarz, while \(D=x_jx_j^*+\epsilon I\) gives the reverse bound in the limit.
+
+Let \(\rho_i\) be the one-slot marginal of a normalized symmetric cell tensor. Then
+\begin{equation}\label{eq:onebody}
+          w_{ij}^2\le a\tr (\rho_i\rho_j),\qquad
+          P_{ij}^{\rm union}/(P_iP_j)\ge1+a w_{ij}^2.
+\end{equation}
+Indeed trial \(D=(\rho_j+\epsilon I)^{1/a}\) bounds the two permanent ratios by \(\tr (\rho_i(\rho_j+\epsilon I))\) and \(\tr (\rho_j(\rho_j+\epsilon I)^{-1})\), respectively. In an eigenbasis the geometric mean of the \(a\) slot eigenvalues is at most their arithmetic mean. The second trace is at most \(a\) since the marginal is supported on at most \(a\) root directions. Let \(\epsilon\) decrease to zero and use the expansion preceding \eqref{eq:cut} with \(j=1\) for the second inequality.
+
+For a permutation moving \(b\) cells, put \(k=\sum \lfloor l/2\rfloor\) over its nontrivial cycles of lengths \(l\). On each cycle rotate a maximum adjacent matching uniformly. The geometric mean of the matching products of squared weights is the cycle product raised to \(2\lfloor l/2\rfloor/l\), hence at least the cycle product. A transposition uses its one edge, and a zero cycle product is immediate. Some union of the matchings thus has product at least \(v_\tau=\prod_iw_{i,\tau i}\). Applying \eqref{eq:cut} to cut out these pairs and using \eqref{eq:onebody} gives
+\begin{equation}\label{eq:matching}
+      P(A)/\prod_i P_i -1\ge ((1+a)^k-1)v_\tau .
+\end{equation}
+In the product expansion every nonempty subproduct of the selected squared weights is at least their full product. If every nonidentity element moves all \(b\) cells and \(a\ge2\), the image has order at most \(b\) by freeness, while \(3^k\ge3^{b/3}\ge b\) for integers \(b\ge2\) (check \(2,3\), then the successive ratio). Summing \eqref{eq:matching} bounds all nonidentity cosets. A trivial cell action requires no argument.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:metric}]
+For \eqref{eq:orbitmetric} first remove the cell action on the first family, then on the second within the first kernel. The second image is a subgroup of a regular group and is still free. Transitivity gives constant orbit sizes on each side. If the cell size is one, faithfulness gives \(N_i=1\), so \(B_i\) itself is regular. The regular-action argument in \sref{sec:regular} and Lemma~\ref{lem:projection} give the conclusion directly if the kernel on the other side has PDC. Under \eqref{eq:orbitmetric} alone with \(N_i=1\) we have \(R_i=1\), so \eqref{eq:orbitmetric} is exactly that kernel.
+\end{proof}
+This proves the remaining assertion of Theorem~\ref{thm:fiber}.

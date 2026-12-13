@@ -1,0 +1,284 @@
+\section{The quantitative square inequality}\label{sec:chollet}
+
+\subsection{Graphs and the distribution of kernel energy}
+On the graph of an isomorphism \(\phi:B_1\to B_2\), Cauchy--Schwarz gives
+\begin{equation}\label{eq:graph}
+ \sum_{g\in B_1}|f_{A_1}(g) f_{A_2}(\phi(g))|
+ \le \sqrt{Z(A_1) Z(A_2)} .
+\end{equation}
+In particular the unquantified square inequality \(Z(A)\le P(A)^2\) implies Chollet's mixed inequality, by taking the identity graph of \(S_n\). Conversely take \(A_2=\bar A_1\). On this graph the trivial trace is \(P(A_1\circ A_2)\), so the square inequality and the trivial, all-character, vector and absolute tests on \(\Delta S_n\) are equivalent in each degree. For at least two faithful projections the same argument bounds the remaining factors by their diagonal products.
+
+For general quotients, a kernel coset contains several monomials. The square inequality controls a \emph{weighted} mean of energies. For each orbit in \eqref{eq:energy} put \(p_\Lambda=|\Lambda|d^2/|N|\). The weights sum to one. For fixed \(t\), the functions \(n\mapsto\tr(U_t\nu(n))\) on the stable types are orthogonal with squared norms \(|N|\), by matrix-coefficient orthogonality. Apply Bessel's inequality to their conjugates and sum over \(t\). With the square bound proved below, this gives
+\begin{equation}\label{eq:bessel}
+ \sum_\Lambda p_\Lambda E(B,N,\Lambda,A)
+ \le\sum_{g\in B}|f_A(g)|^2
+ \le P(A)^2\bigl(D(A)/P(A)\bigr)^{1/250}.
+\end{equation}
+Thus for the pair of orbits in \eqref{eq:cliff} it suffices by \eqref{eq:cs} that
+\[
+ \frac{D_1D_2}{P_1P_2}\le (p_{\Lambda_1}p_{\Lambda_2})^{250}.
+\]
+Replacing \(p_{\Lambda_i}\) by \(1/|N_i|\) suffices for every character. A bound on the unweighted energy of each type by \(Z\) would be false. For the all-ones matrix of order \(n\), the trivial kernel type in \(B=S_n\) gives \(n!|N|\), while \(Z=n!\).
+
+\subsection{Relaxed deletion and balanced variables}
+The proof of Theorem~\ref{thm:square} follows Zhang's Gaussian and random-order entropy argument \cite{Zhang2026}. A smaller exponent weakens the marginal bound from deleting two letters. We retain this loss in a factor \(s\) and absorb it by rescaling the moving mass in \sref{sec:entropy}. Put
+\begin{equation}\label{eq:constants}
+       \delta=1/500,\qquad s=5007/5000,\qquad k=s^2,\qquad
+       \lambda=21/20.
+\end{equation}
+We have \(s^{500}>2\) by integer powering. Normalize the Gram to unit diagonal. This divides \(P\) by \(D\) and \(Z\) by \(D^2\), so it suffices to prove \(Z\le P^{2(1-\delta)}\). Let \(A\) be a violation of least order, \(C=A\circ\bar A=(c_{ij})\). Its entries belong to \([0,1]\), it is a Gram of unit vectors, and it has no isolated row, since deleting one would keep both quantities unchanged.
+
+\subhead{Deletion of a pair}
+
+Give a permutation the probability \(f_C(\pi)/Z\). Write \(p_{ij}=\Pr(\pi i=j)\), \(m_i=1-p_{ii}\). This marginal matrix is symmetric by inversion and doubly stochastic. Identity and transposition masses give \(0<m_i<1\). For \(i\ne j\) set \(c=c_{ij}\), \(q=\per C[\widehat{i,j}]/Z\) with both rows and columns removed. By minimality and \eqref{eq:cut} in the form \(P(A)\ge(1+c)P(A[\widehat{i,j}])\),
+\begin{equation}\label{eq:deletion}
+ \begin{aligned}
+ q&<(1+c)^{-2(1-\delta)},\\
+ m_i+m_j-2p_{ij}&\ge1-(1+c^2)q
+ \ge (1-4\delta)\frac{2c}{(1+c)^2}.\end{aligned}
+\end{equation}
+The number of arrows leaving the pair has the expectation on the left. The probability that there are none is \((1+c^2)q\). For the final bound use \((1+c)^{2\delta}\le1+2\delta c\) by concavity and \(1+c^2\le2\).
+
+Take linear forms \(L_h\) for the Gram \(C\) and \(F=\prod_{h\ne i,j} L_h\). Multiplication by a unit linear form \(L\) has adjoint differentiation in its direction in the Gaussian polynomial norm. Expanding in powers of a coordinate along that direction gives
+\(\|LG\|^2=\|G\|^2+\|M_L^*G\|^2\).
+Now \(\|L_iL_jF\|^2=Z,\ \|L_jF\|^2=Z(1-m_i),\ \|F\|^2=Zq\). The inner product of \(M_{L_i}^*(L_jF)\) with \(F\) is a cross permanent, which multiplied by \(c\) equals \(Zp_{ij}\) by fixing the arrow. Applying Cauchy--Schwarz and then swapping indices gives
+\begin{equation}\label{eq:cross}
+ p_{ij}^2\le c^2 m_iq,\qquad
+ p_{ij}^2\le c^2\min\{m_i(1-m_j),m_j(1-m_i)\}.
+\end{equation}
+Indeed \(q\le\min(1-m_i,1-m_j)\) by the single-root identity.
+
+\subhead{Balancing the off-diagonal rows}
+The same variables will enter the covariance of the Gaussian lower bound and the column scaling of the entropy upper bound. Define \(x=x(r)>0\) by \(r=x^2/(1+x)\), and \(u(r)=x/(1+r)=1-1/(1+x+x^2)\). Choose \(r_i>0\) such that
+\begin{equation}\label{eq:balance}
+              r_i u_i=\sum_{j\ne i} c_{ij}u_j,\qquad u_i=u(r_i).
+\end{equation}
+Start every \(r_i\) at the smallest off-diagonal row sum and invert the increasing function \(r u(r)\) on the updated right sides. The initial vector is a subsolution and the largest row sum is a constant supersolution. The monotone bounded iterates converge to a solution.
+
+\begin{lemma}\label{lem:arrows}The balanced variables satisfy
+\begin{equation}\label{eq:arrows}
+ \begin{aligned} m_i&\le\frac{r_i^2}{1+r_i^2} &&(r_i\le2),\\
+ \frac{p_{ij}}{s\sqrt{m_i}}&\le\min\left(\frac12,\frac{r_i}{r_i+\lambda}\right) &&(i\ne j).\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}For the first bound, \(r/(u(r)\sqrt{1+r^2})\) increases up to 2. Indeed
+\[
+ (1+r)r\,u'/u=\frac{2x+1}{(1+x)(2+x)}<4/7
+\]
+by \(4x^2-2x+1>0\), and \(3+7r-4r^2>0\) on this interval. Maximize \(\sqrt{m_i(1+r_i^2)}/r_i\) over \(r_i\le2\) if any. For \(r_j\le r_i\), \(\sqrt{m_j/m_i}\le u_j/u_i\). For \(r_j>r_i\) the smaller product in \eqref{eq:cross} is at most \(m_i(1-m_i)\) by splitting at \(m_j=m_i\). In both cases \(p_{ij}\le c\sqrt{m_i(1-m_i)}u_j/u_i\). Summation yields the claim at the maximizing index and hence throughout.
+
+For \(c>0\) put \(w=p_{ij}/(s\sqrt{m_i})\). Equations \eqref{eq:deletion} and \eqref{eq:cross} give \(w<c/(1+c)\le1/2\), since \((1+c)^\delta\le2^\delta<s\). Suppose \(w\ge r/(r+\lambda)\), \(r=r_i\). Then \(r<\lambda,\ c>r/\lambda\), and
+\[
+        w\le \sqrt{m_i}\le(29/20)w
+\]
+since \(p_{ij}\le m_i\) and \(\sqrt{1+r^2}/(r+\lambda)\ge1/\sqrt{1+\lambda^2}=20/29\).
+From \eqref{eq:deletion} and monotonicity of \(t(1-t)\) up to \(1/2\),
+\[
+ \begin{split}
+ m_j&\ge 2(1-4\delta)w(1-w)+2w\sqrt{m_i}-m_i\\
+    &\ge(2-8\delta)w-w^2-(\sqrt{m_i}-w)^2>4w/3.
+ \end{split}
+\]
+The last inequality uses \(2-8\delta-(1+(9/20)^2)/2>4/3\).
+
+For \(r<\lambda\) we have \(u(4r/3)>\lambda u(r)\). On the interval of integration the displayed logarithmic derivative factor exceeds \(2/5\) because \(r\le7/5\) implies \(x<11/5\) and \(3-2(x-1)^2>0\). Integrating \(2/(5r(1+r))\) gives a ratio at least \((41/36)^{2/5}>\lambda\). Thus \(u_j\le r u_i/c<\lambda u_i<u(4r/3)\), so \(r_j<4r/3<2\). The first bound in \eqref{eq:arrows} gives
+\[
+             m_j<16r^2/(9+16r^2)<4r/[3(r+\lambda)]\le4w/3.
+\]
+The strict middle comparison follows from \(4r^2-12\lambda r+9\ge9-8\lambda^2>0\) on \(0<r<\lambda\). This contradiction proves \eqref{eq:arrows}, including the immediate zero-edge case.
+\end{proof}
+
+\subsection{The Gaussian lower bound}
+
+Write \(x_i=x(r_i)\), \(D_0(x)=x-\log(1+x)\), \(\beta=1/(x(1+x))\), and
+\begin{equation}\label{eq:gain}
+ g(r)=2\left[\frac r{1+r}D_0(x)-
+             \int_0^x \left(\frac{t}{1+t}\right)^2 e^{-1/(t(1+t))}\,dt\right].
+\end{equation}
+We show
+\begin{equation}\label{eq:gauss}
+                         2\log P(A)\ge \sum_i g(r_i).
+\end{equation}
+For \(x>0\) replace a squared linear modulus \(t\) by
+\begin{equation}\label{eq:replacement}
+ F_x(t)=
+ \begin{cases}
+ e^{xt/(1+x)}/(1+x),&0\le t\le 1/x,\\
+ xt e^{1/(1+x)}/(1+x),&t\ge1/x .
+ \end{cases}
+\end{equation}
+The pieces agree. Their integrals against \(e^{-t}dt\) are \(1-e^{-\beta}\) and \(e^{-\beta}\). The ratio \(F_x(t)/t\) decreases until the join and is constant thereafter, so \(t-F_x(t)\) has zero exponential mean and a single change from negative to positive. Its integral against any increasing multiplier in that measure is nonnegative by subtracting the multiplier at the crossing.
+
+For the original unit roots \(v_i\), use the linear forms \(v_i^*z\), whose Gram is conjugated without changing the permanent. For each \(i\), condition a standard circular Gaussian on the orthogonal complement of \(v_i\) and take the circular mean in the remaining coordinate. The product of the other factors has increasing circular mean, even when some have been replaced. To see this, for a radial logarithm \(h(|z|^2)\) its Laplacian is \(4(th'(t))'\). For \(h=\log F_x\), \(th'(t)\) increases from zero to \(1/(1+x)\), then jumps to one and stays constant. For \(\log(t+\epsilon)\) it is increasing as well. Under affine holomorphic substitution the Laplacian is multiplied by the squared slope. Add the logarithms and exponentiate, preserving nonnegative Laplacian by the chain rule.
+
+At the join the outward radial derivative jumps upward, so integrating the Laplacian over a disk, with the boundary integrals on either side of each join counted, gives a nonnegative flux on its boundary. This makes the circular mean nondecreasing since its derivative is that flux divided by the circumference. Equivalently one may smooth the continuous piecewise radial logarithms by convolution with nonnegative smooth approximate identities before exponentiation. Let \(\epsilon\) tend to zero for unreplaced moduli. Polynomial growth permits all integrations. The single-crossing inequality therefore permits successive replacements as a lower bound.
+
+Change Gaussian covariance to \(I+T\) with \(T=\sum_i u_i v_iv_i^*\). Then \(v_i^*Tv_i=(1+r_i)u_i=x_i\). By Jensen applied to the product of replacements times the standard-to-tilted density ratio,
+\begin{equation}\label{eq:tilt}
+ \log P(A)\ge \sum_i \Phi(x_i)-\tr T+\log\det(I+T),\qquad
+ \Phi(x)=\int_0^\infty e^{-t}\log F_x((1+x)t)\,dt .
+\end{equation}
+The expected log density ratio is \(\log\det(I+T)-\tr[(I-(I+T)^{-1})(I+T)]\), giving the last two terms. Integrating the derivative of \(\log\det(I+yT)\) from zero to one gives the lower bound \(\sum_i\log(1+x_i)/(1+r_i)\) on the log determinant, since \(v_i^*(I+yT)^{-1}v_i\ge1/(1+yx_i)\) by Cauchy--Schwarz. Splitting the integral at \(\beta\) and integrating the logarithmic part by parts gives
+\[
+ \Phi(x)=-\log(1+x)+x(1-e^{-\beta})+\int_\beta^\infty e^{-t}\,dt/t.
+\]
+It tends to zero at zero, and \(\Phi'(x)=x/(1+x)-(x/(1+x))^2e^{-\beta}\). Thus \(2[\Phi(x)-D_0(x)/(1+r)]=g(r)\), proving \eqref{eq:gauss}.
+
+\subsection{Random order and the rescaling of moving mass}\label{sec:entropy}
+
+Let \(h(t)=-t\log t-(1-t)\log(1-t)\) with \(0\log0=0\). Expose rows of the permutation sampled from \(f_C/Z\) in an independent uniformly random order. At a given row the entropy of the conditional law is at most its expected negative log probability under the trial law proportional to that row's marginal on the columns still available. This follows from \(\log t\le t-1\), and the support of the actual conditional law is included. Summing by the entropy chain rule (expand the joint probability into successive conditional probabilities), the correction to \(-\sum_{ij}p_{ij}\log p_{ij}\) is
+\begin{equation}\label{eq:random}
+ \sum_i T(p_{i\bullet}),\qquad
+ T(y)=\sum_j y_j\,\mathbb E\log\left(y_j+\sum_{h\ne j:\xi_h\le\xi_j}y_h\right)
+\end{equation}
+as an upper bound. Here the \(\xi\)'s are independent uniforms on \([0,1]\), and zero-weight terms are omitted. Indeed conditional on the permutation the reversed exposure times of the preimages of columns are still independent uniforms. Add \(\sum_{ij}p_{ij}\log c_{ij}\) on positive entries to pass from entropy to \(\log Z\). Multiplying \(c_{ij}\) by \(u_j/u_i\) does not change this sum by double stochasticity. On off-diagonal entries the adjusted row sum is \(r_i\), so applying the same entropy inequality with their normalized weights gives
+\begin{equation}\label{eq:entropy}
+               \log Z\le\sum_i[m_i\log r_i+h(m_i)+T(p_{i\bullet})].
+\end{equation}
+
+The function \(T\) is symmetric, unchanged by adding zeros and convex. Indeed for \(S_t=\sum_{\xi_j\le t}y_j\) it equals \(\int_0^1\mathbb E[S_t\log S_t]dt/t\), by expanding the first \(S_t\) and conditioning the remaining clocks, and \(z\log z\) is convex. Put
+\begin{equation}\label{eq:theta}
+ m=m_i,\quad r=r_i,\quad y=m/k,\quad
+ \theta=\min\{1,\ 1/(2\sqrt y),\ r/((r+\lambda)\sqrt y)\}.
+\end{equation}
+By \eqref{eq:arrows} every off-diagonal marginal is at most \(m\theta\), and \(\theta\ge1/2\). For \(r\le\lambda\) use \(y\le r^2/(1+r^2)\) and \(\sqrt{1+r^2}/(r+\lambda)\ge20/29\). For larger \(r\) this follows from \(y\le1\). The maximum with fixed diagonal \(1-m\) is bounded by the value at off-diagonal masses \(m\theta,m(1-\theta)\). In the fixed-sum box an extreme point has at most one entry strictly between its bounds by perturbing any two such entries. Append zeros if necessary.
+
+Write \(b(m,\theta)=h(m)+T(1-m,m\theta,m(1-\theta))\). For three weights integrating the subset probabilities in \(T\) gives coefficients \(1/3,1/6\) on singleton and doubleton values of \(t\log t\), respectively. Hence
+\begin{equation}\label{eq:diff}
+ \frac{h(m)}2-b(m,\theta)=
+ \frac{m h(\theta)}3+\frac16\int_0^{m\theta}\int_0^{m(1-\theta)}
+              \frac{dt\,dv}{1-m+v+t}.
+\end{equation}
+The integral is the mixed finite difference of \(t\log t\) at \(1-m\) with increments \(m\theta,m(1-\theta)\), since its second derivative is \(1/t\).
+
+We now compare the same three masses at two scales. The function \(-(1-m)\log(1-m)\) is concave and vanishes at zero. Consequently \(h(ky)\le k h(y)-ky\log k\). Scaling both integration variables by \(k\) in \eqref{eq:diff} increases the integral by a factor of at least \(k\), since \(1-ky+k(v+t)\le k(1-y+v+t)\). Thus the contribution of this row to \eqref{eq:entropy} is at most
+\begin{equation}\label{eq:mass}
+          m\log r+b(m,\theta)\le k\,[y\log(r/s)+b(y,\theta)].
+\end{equation}
+Keeping \(r/s\) for large \(r\) is useful at the junction of the estimates.
+
+\subsection{Two scalar upper bounds}
+
+Put \(\alpha=r/(r+\lambda)\) and
+\begin{equation}\label{eq:UK}
+ U(r)=h(\alpha^2)/2+\alpha^2\log r,\qquad
+ K(r)=13/140+\tfrac12\log(1+9r^2/20).
+\end{equation}
+An upper bound for the bracket in \eqref{eq:mass} is the following piecewise function.
+\begin{equation}\label{eq:piece}
+  V(r)=\begin{cases}
+ U(r),&0<r<\lambda,\\
+ \max\{U(\lambda),K(r/s)\},&\lambda\le r<s\lambda,\\
+ K(r/s),&r\ge s\lambda.
+ \end{cases}
+\end{equation}
+The short middle interval arises because the entropy bound uses \(r/s\) while the cap uses \(r\).
+
+\subhead{Small radii}For \(0<r\le\lambda\) replace \(\log(r/s)\) by \(\log r\). The derivative of \(h(y)/2+y\log r\) at \(\alpha^2\) is \(\log\lambda+\operatorname{arctanh}\alpha>0\). Concavity and \eqref{eq:diff} prove the bound for \(y\le\alpha^2\). Otherwise \(\theta=\alpha/\sqrt y>2/3\). Use the tangent of \(-(1-y)\log(1-y)\) at \(\alpha^2\), retain \(-y\log y\) exactly, and lower-bound the integrand of \eqref{eq:diff} by one. Substitution of \(\alpha^2=y\theta^2\) gives
+\[
+ \begin{aligned}
+ \frac{b(y,\theta)+y\log r-U(r)}y
+ &\le (1-\theta^2)(1/2+\log\lambda+\operatorname{arctanh}\alpha)\\
+ &\quad+\log\theta-h(\theta)/3-\frac{\alpha^2(1-\theta)}{6\theta}.
+ \end{aligned}
+\]
+At fixed \(\theta\) the right side increases up to \(\alpha=1/2\), since its derivative divided by \(1-\theta\) is \((1+\theta)/(1-\alpha^2)-\alpha/(3\theta)>0\). The first parenthesis there is less than \(11/10\). Put \(z=1-\theta\in(0,1/3)\). Use \(-\log\theta\ge2z/(2-z)\) by differentiation and \(-\log z\ge\log5+1-5z>13/5-5z\) by convexity. The negative of the resulting upper bound divided by \(z\) is at least
+\[
+ \frac{2z}{3(2-z)}-\frac{17z}{30}+\frac1{24(1-z)}
+ =\frac{(1-3z)(10-21z)}{120(2-z)}+\frac{z^2}{24(1-z)}>0 .
+\]
+
+\subhead{Large radii and the transition}For \(r\ge\lambda\) set \(c_0=\tfrac12\log(20/9)\), \(t=r/s\). When \(y\ge1/3\), put \(z=1/\sqrt y-1\), so \(\theta=(1+z)/2\). Jensen's inequality in the rectangle in \eqref{eq:diff}, at average denominator \(1-y/2\), gives
+\[
+ \frac{h(y)/2-b(y,\theta)}y\ge
+ h((1+z)/2)/3+\frac{1-z^2}{12H},\qquad H=1+4z+2z^2 .
+\]
+Here \(0\le z\le\sqrt3-1\), \(z^2\le3/5\) and \(H\le5\). Integrating \(\sum_{j\ge0}z^{2j}=1/(1-z^2)\) twice gives
+\[
+ \log2-h((1+z)/2)\le z^2/2+z^4/12+z^6/[30(1-z^2)]
+                     \le z^2/2+2z^4/(3H).
+\]
+For the second step use \(1/12+z^2/(30(1-z^2))\le2/15\). Using \(\log2-3c_0>-101/200\), we find
+\[
+ \frac{h(y)/2-b(y,\theta)-c_0 y+13/140}{y}>
+ \frac{(1-z)(33+29z)(22z-3)^2+z^2(195+988z+56z^2)}{37800H}>0.
+\]
+In fact the fraction is the expansion of
+\(13(1+z)^2/140-101/600-z^2/6+(3-3z^2-8z^4)/(36H)\).
+Maximizing \(h(y)/2+y(\log t-c_0)\) by differentiation gives \(K(t)-13/140\), proving the \(K\) bound.
+
+For \(y\le1/3\), use the first range at \(r=\lambda\), with the same \(\theta\), as \(1/3\le\lambda^2/(1+\lambda^2)\). If \(t\le\lambda\) the bracket is at most \(U(\lambda)\). If \(t\ge\lambda\) it is at most \(U(\lambda)+\log(t/\lambda)/3\). The preceding variational bound evaluated at \(y=1/3\) covers this expression, since
+\[
+ 13/140+h(1/3)/2-c_0/3-h(1/4)/2+(\log\lambda)/12>0.
+\]
+This proves \eqref{eq:piece}.
+
+\subsection{The strict scalar comparison}\label{sec:scalar}
+
+We need \((1-\delta)g(r)>kV(r)\). Differentiation using \(dx/dr=(1+x)^2/(x(x+2))\) gives
+\begin{equation}\label{eq:gprime}
+ \frac{(1+r)^2g'(r)}2=D_0(x)+
+  \frac{x^2(1+r)}{x+2}[1-(1+\beta)e^{-\beta}]=D_0(x)+E .
+\end{equation}
+Thus \(g\) increases.
+
+\subhead{The lower tail}For \(r\le1/2\) we have \(x\le1\). The maximum of \((1+\beta)^2e^{-\beta}\) on \([0,\infty)\) is \(4/e<3/2\) by differentiation and the exponential series. Hence \(1-(1+\beta)e^{-\beta}>(2\beta-1)/(2(1+\beta))\), yielding \(E/r>(1-x)/2\). Also
+\[
+ D_0(x)-\frac{x^2(x+5)}{10(1+x)}
+       =\frac15\int_0^x\frac{v^2(1-v)}{(1+v)^2}\,dv\ge0 .
+\]
+Therefore \((D_0+E)/r>1-2x/5\ge9/[10(1+r)]\), the last difference being \((1-x)(4x^2-2x+1)/(10(1+x+x^2))\). Integration from zero in \eqref{eq:gprime} gives \(g(r)>(9/10)(r/(1+r))^2\). The identity
+\begin{equation}\label{eq:uchord}
+ U(r)/\alpha^2=\log\lambda+\operatorname{arctanh}\alpha+
+                 \tfrac12\int_0^1\frac{dv}{1-v\alpha^2}
+\end{equation}
+gives a convex function of \(\alpha\) on \([0,1/2]\) by positive power series. Its endpoint chord is bounded by \(11/20+5\alpha/4\), using \(\log\lambda<1/20\) and \(5\log2-3\log(3/2)-1<5/4\). Here \(\alpha\le10/31\), \(\alpha(1+r)/r\le30/31\), and
+\(k(30/31)^2(11/20+25/62)<(1-\delta)9/10\).
+This settles the small range.
+
+\subhead{The upper tail}For \(r\ge8\), \(r<x<r+1\) and \(\log(r+2)\le r/3\) by the value at eight and the derivatives. Hence \(D_0(x)\ge2r/3\), and \((1-\delta)4/3>k(9/8)^2\). By \eqref{eq:gprime}, \((1-\delta)g'(r)>k/r>k\,dK(r/s)/dr\), so only a starting value is needed.
+
+\subhead{The compact interval}We describe the rational calculation in \texttt{logint}, \texttt{interval} and \texttt{scalars} of \texttt{verify.py}. All logarithms are natural. For a rational argument \(a/b\ge1\), reduce by powers of two to \([1,2]\), adding back the same enclosure of \(\log2\). With \(w=(a-b)/(a+b)\) on the reduced interval, the first ten terms \(2w^{2i+1}/(2i+1)\), \(0\le i<10\), leave a remainder between zero and \(2w^{21}/(21(1-w^2))\) by integration of the geometric series. In units of \(10^{-15}\), sum the floors of the terms for a lower bound. Add eleven units and the floor of the remainder bound in these units for the upper bound. Invert arguments below one and reverse signs. The same enclosures certify all fixed logarithmic signs used above.
+
+Put \(h=2048,\ x=j/h,\ t=(j+1)/h\). Starting with zero at \(j=0\), accumulate an upper integral through \(x\) by right rectangles of width \(1/h\). At each right endpoint \(t\) use
+\[
+ \left(\frac{t}{1+t}\right)^2
+ \left(\sum_{i=0}^{12}\frac{[1/(t(1+t))]^i}{i!}\right)^{-1}
+\]
+rounded upward in units of \(10^{-15}\). This dominates the increasing integrand by the exponential series. For \(h\le j<9h\) evaluate a lower bound on \(g(r(x))\) using the integral \textbf{through \(x\)} and an upper logarithm for \(1+x\).
+
+At \(r(t)\) use the upper bound for \(U\) if \(r(x)\le\lambda\), and the upper bound for \(K(r(t)/s)\) if \(r(t)\ge\lambda\), also including \(U(\lambda)\) in the latter case if \(r(x)<s\lambda\). These bound \eqref{eq:piece} over the whole interval by monotonicity. For \(U\) use
+\(\alpha^2[\log\lambda+\tfrac12\log((1+\alpha)/(1-\alpha))]+\tfrac12\log(1/(1-\alpha^2))\).
+Subtract \(k\) times the largest applicable upper bound from \(1-\delta\) times the lower bound. Among 16,384 intervals the minimum has floor \(234832\) in units of \(10^{-9}\), at \(j=3433\), and one interval straddles \(\lambda\). This verifies strict positivity from \(r(1)=1/2\) to \(r(9)=81/10\), including the start of the derivative range. All operations are rational or integer.
+
+Combining \eqref{eq:gauss}--\eqref{eq:piece} now gives
+\[
+ \log Z\le\sum_i kV(r_i)<(1-\delta)\sum_i g(r_i)
+                   \le 2(1-\delta)\log P(A),
+\]
+contradicting the least violation. Undoing the diagonal normalization proves the square estimate. Now \eqref{eq:graph} and the row-sum bound give both graph conclusions. Strictness follows from \eqref{eq:cut} applied first to a nonorthogonal pair. Diagonal matrices attain the constant one. This completes the proof of Theorem~\ref{thm:square}.
+
+\subsection{Comparison with the generalized quadratic energy}\label{sec:lavi}
+The Bessel estimate \eqref{eq:bessel} averages over types. A different compression preserves an individual type. Work in \(\C[S_n]\) with involution \(g^*=g^{-1}\), coefficient trace \(\tau\) at the identity, and inner product \(\tau(x^*y)\). For \(N\triangleleft B\le S_n\) and \(\nu\in\Irr(N)\), put
+\[
+ e=\frac d{|N|}\sum_{n\in N}\overline{\chi_\nu(n)}n,\qquad
+ T=\sum_{g\in S_n}f_A(g)g,\qquad
+ C_{N,\nu}(A)=\frac{\|eTe\|_2^2}{\tau(e)} .
+\]
+This is Lavi's self-form \cite[Eq.~(1.3)]{Lavi2026GenQuad}, after coefficientwise conjugation since \(f_A(g^{-1})=\overline{f_A(g)}\).
+
+\begin{proposition}\label{prop:lavi}
+For every \(B\) normalizing \(N\) and containing it,
+\begin{equation}\label{eq:lavi}
+ \sum_{t\in Q_\nu}|a_\nu(t)|^2\le C_{N,\nu}(A).
+\end{equation}
+The inequality still holds with \(T\) restricted to \(B\), in which case equality holds for \(d=1\).
+\end{proposition}
+\begin{proof}
+The central projection \(e\) onto \(\nu\) in the kernel algebra has trace \(d^2/|N|\) by orthogonality. Left and right multiplication by \(e\) are commuting orthogonal projections. For each stabilizing coset take the vector supported there with coefficients
+\[
+ w_t(s_tn)=|N|^{-1/2}\overline{\tr(U_t\nu(n))}.
+\]
+These are orthonormal by the same calculation as in \eqref{eq:bessel}. Translating by \(s_t^{-1}\) gives a vector in the \(\nu\)-block since the transform at every inequivalent irreducible vanishes. Since \(s_t\) commutes with \(e\), we have \(ew_te=w_t\). Thus \(\langle w_t,eTe\rangle=d\,a_\nu(t)/\sqrt{|N|}\). Bessel's inequality proves \eqref{eq:lavi}. The vectors are supported on \(B\). Within \(B\) nonstabilizing cosets vanish on compression by orthogonality of distinct central projections. For \(d=1\) each surviving coset contributes just the line spanned by \(w_t\).
+\end{proof}
+In particular Lavi's bound on the two sets of kernel types suffices for the fiber by Lemma~\ref{lem:self}. Invoking \cite[Theorem~1]{Lavi2026GenQuad} gives every pair of degrees at most five, including nonextendible characters. Only this last application uses the external order-five certificates.
